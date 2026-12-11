@@ -1,0 +1,97 @@
+// 추천 엔진: 답변(ans) + 제품 DB → 취향 유형 1종 + 추천 3종. ans[id] = 선택값 배열, 빈 배열이면 '잘 모르겠음'
+const REL={yakju:{pyakju:.75,cheongju:.6,takju:.3},pyakju:{yakju:.75,cheongju:.6},cheongju:{yakju:.6,pyakju:.6},soju:{spirit:.5,whisky:.25},spirit:{soju:.5,liqueur:.3,whisky:.3},whisky:{brandy:.5,spirit:.3},brandy:{whisky:.5,soju:.2},takju:{yakju:.35,etc:.2},fruit:{liqueur:.35,etc:.25},liqueur:{fruit:.35,spirit:.2},etc:{takju:.2,fruit:.3}};
+const rng=s=>s.split('-').map(Number);
+const has=(a,k)=>a[k]&&a[k].length;
+const near=(x,y,s=4)=>Math.max(0,1-Math.abs(x-y)/s);
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)/4294967296}
+function rangeSim(x,[lo,hi],over,under){if(x==null)return .3;if(x>=lo&&x<=hi)return 1;return x>hi?Math.exp(-Math.log(x/Math.max(hi,1))/over):Math.exp(-Math.log(Math.max(lo,1)/Math.max(x,.5))/under)}
+function wants(a){ // 원하는 향 {코드:가중치}
+  const w={};for(const g of a.group||[]){const G=GROUPS.find(x=>x.k===g);if(G)for(const c of G.a)w[c]=.45}
+  for(const c of a.detail||[])w[c]=1;return w}
+function aromaSim(p,a){const w=wants(a),f=(p.flavor&&p.flavor.aroma)||{};
+  if(!Object.keys(w).length)return null;
+  if(has(a,'detail')){let s=0;for(const c of a.detail)s+=Math.min(1,f[c]||0);s/=a.detail.length;
+    let g=0;for(const c in w)if(w[c]<1)g=Math.max(g,f[c]||0);return Math.min(1,.92*s+.1*g)}
+  let s=0;for(const k of a.group){const G=GROUPS.find(x=>x.k===k);if(G)s+=Math.max(0,...G.a.map(c=>f[c]||0))}return Math.min(1,s/a.group.length)}
+// 기분·음식 등 상황(v)과 술의 어울림 0~1
+function fit(p,v){const f=p.flavor||{};let n=0,w=0;const add=(x,k)=>{n+=x*k;w+=k};
+  if(v.a)add(Math.max(0,...v.a.map(c=>(f.aroma||{})[c]||0)),1);
+  if(v.f){const K=Object.keys(v.f);add(K.reduce((t,k)=>t+(f[k]==null?.4:near(f[k],v.f[k],k==='sparkle'?2:3)),0)/K.length,1.2)}
+  if(v.c)add(v.c[p.cat]||0,1.2);
+  if(v.abv)add(rangeSim(p.abv,v.abv,.3,.4),.8);
+  if(v.ml)add(rangeSim(p.ml,v.ml,.4,.4),.8);
+  if(v.price)add(rangeSim(p.price,v.price,.4,.4),.8);
+  return w?Math.min(1,n/w*1.15):.5}
+const pickV=(L,ks)=>L.filter(x=>ks.includes(x.k));
+const menus=a=>has(a,'menu')?a.menu.map(MENU).filter(Boolean):[];
+function scoreProduct(p,a){
+  const f=p.flavor||{},parts=[];const conf=/추정/.test(p.flavor_basis||'')?.8:1;
+  const add=(k,w,s,soft)=>parts.push({k,w,s:soft?.45+(s-.45)*conf:s});
+  if(has(a,'cat'))add('cat',30,Math.max(...a.cat.map(c=>c===p.cat?1:((REL[c]||{})[p.cat]||0))));
+  if(has(a,'price'))add('price',18,rangeSim(p.price,rng(a.price[0]),.18,.5));
+  if(has(a,'ml'))add('ml',6,rangeSim(p.ml,rng(a.ml[0]),.4,.4));
+  if(has(a,'abv'))add('abv',16,rangeSim(p.abv,rng(a.abv[0]),.3,.4));
+  const as=aromaSim(p,a);if(as!=null)add('aroma',26,as,1);
+  const num=(id,key,w)=>{if(has(a,id))add(id,w,f[key]==null?.4:near(+a[id][0],f[key],3.2),1)};
+  num('sweet','sweet',10);num('acid','acid',6);num('heat','heat',4);
+  if(has(a,'bitter')){const v=+a.bitter[0],b=Math.max(f.bitter||0,f.tannin||0);add('bitter',5,near(v,b,3.2),1)}
+  if(has(a,'umami')){const v=a.umami[0],u=f.umami==null?1:f.umami,e=((f.aroma||{}).earth)||0;add('umami',3,v==='umami'?u/4:v==='mineral'?e:(1-u/4)*.6+(f.finish==null?.2:(1-f.finish/4)*.4),1)}
+  if(has(a,'body')){const[b,t]=a.body[0].split('|');add('body',8,(f.body==null?.4:near(+b,f.body,3))*.65+(f.texture===t?.35:0),1)}
+  if(has(a,'sparkle')){const v=+a.sparkle[0],x=f.sparkle||0;add('sparkle',9,v===x?1:Math.abs(v-x)===1&&v>0&&x>0?.7:0)}
+  if(has(a,'finish'))add('finish',4,f.finish==null?.4:near(+a.finish[0],(f.finish+(f.complexity==null?f.finish:f.complexity))/2,3.2),1);
+  const ctx=(id,w,L)=>{if(has(a,id)){const vs=pickV(L,a[id]);if(vs.length)add(id,w,vs.reduce((t,v)=>t+fit(p,v),0)/vs.length,1)}};
+  ctx('mood',8,MOODS);ctx('who',6,WHOS);ctx('crave',6,CRAVES);
+  const ms=menus(a);if(ms.length)add('menu',14,ms.reduce((t,v)=>t+fit(p,v),0)/ms.length,1);
+  else if(has(a,'food')){const F=pickV(FOODS,a.food)[0];if(F)add('menu',7,F.m.reduce((t,v)=>t+fit(p,v),0)/F.m.length*1.2>1?1:F.m.reduce((t,v)=>t+fit(p,v),0)/F.m.length*1.2,1)}
+  const W=parts.reduce((n,x)=>n+x.w,0);
+  const s=W?parts.reduce((n,x)=>n+x.w*x.s,0)/W:.5;
+  // 꼭 지켜야 할 조건(주종·예산 상한·탄산)을 어기면 순위를 크게 낮춘다. 조건에 맞는 술이 모자랄 때만 올라온다
+  let pen=0;
+  if(has(a,'cat')&&!a.cat.includes(p.cat))pen+=.35;
+  if(has(a,'price')){const hi=rng(a.price[0])[1];if(p.price>hi*1.03)pen+=.2+Math.min(.4,(p.price/hi-1)*.4)}
+  else if(p.price>70000&&!(has(a,'who')&&a.who[0]==='gift'))pen+=Math.min(.2,Math.log(p.price/70000)*.1); // 예산을 안 골랐으면 지나치게 비싼 술은 뒤로
+  if(has(a,'sparkle')&&(+a.sparkle[0]>0)!==((f.sparkle||0)>0))pen+=.2;
+  if(has(a,'abv')&&rangeSim(p.abv,rng(a.abv[0]),.3,.4)<.3)pen+=.12;
+  return{p,s,parts,W,pen}}
+const SUP={takju:'ferm',yakju:'ferm',pyakju:'ferm',cheongju:'ferm',soju:'dist',spirit:'dist',whisky:'dist',brandy:'dist',fruit:'fruit',liqueur:'fruit',etc:'etc'};
+function recommend(a,db){
+  const key=QUESTIONS.map(q=>(a[q.id]||[]).join(',')).join('|')+(a.salt||'');
+  if(!QUESTIONS.some(q=>has(a,q.id))){const easy=db.filter(p=>p.price<=30000&&p.abv<=20);if(easy.length>=20)db=easy}
+  const L=db.map(p=>{const r=scoreProduct(p,a);const jit=hash(key+p.id);r.rank=r.s-r.pen+jit*(r.W?.012:.4)-(/추정/.test(p.flavor_basis||'')?.01:0);return r});
+  const out=[];L.sort((x,y)=>y.rank-x.rank);
+  const rest=L.slice();
+  while(out.length<3&&rest.length){let bi=0,bv=-9;const N=Math.min(rest.length,120);
+    for(let i=0;i<N;i++){const r=rest[i];let v=r.rank;
+      for(const o of out){if(o.p.maker&&o.p.maker===r.p.maker)v-=.08;if(o.p.name.slice(0,3)===r.p.name.slice(0,3))v-=.06;
+        if(!has(a,'cat')&&o.p.cat===r.p.cat)v-=.05;else if(has(a,'cat')&&a.cat.length>1&&o.p.cat===r.p.cat)v-=.03;
+        if(!has(a,'cat')&&SUP[o.p.cat]===SUP[r.p.cat])v-=.02}
+      if(v>bv){bv=v;bi=i}}
+        // 모험파: 세 번째 자리는 고른 주종 밖에서 예산·탄산 조건을 지키는 술 하나를 소개
+    if(out.length===2&&has(a,'brave')&&a.brave[0]==='new'&&has(a,'cat')){const j=rest.findIndex(r=>!a.cat.includes(r.p.cat)&&r.pen<.4&&!out.some(o=>o.p.cat===r.p.cat));if(j>=0){const x=rest.splice(j,1)[0];x.wild=true;out.push(x);break}}
+    out.push(rest.splice(bi,1)[0])}
+  return out.sort((x,y)=>!!x.wild-!!y.wild||(y.s-y.pen)-(x.s-x.pen))}
+function typeScores(a){
+  const w=wants(a),v={};
+  for(const k of['sweet','acid','bitter','sparkle','heat','finish'])if(has(a,k))v[k]=+a[k][0];
+  if(has(a,'body'))v.body=+a.body[0].split('|')[0];
+  if(has(a,'umami'))v.umami=a.umami[0]==='umami'?4:a.umami[0]==='mineral'?1:0;
+  if(has(a,'abv'))v.abv={0:0,9:1,15:2,21:3,40:4}[rng(a.abv[0])[0]];
+  if(has(a,'umami')&&a.umami[0]==='mineral')w.earth=Math.max(w.earth||0,.7);
+  if(has(a,'body')&&/creamy/.test(a.body[0]))w.dairy=Math.max(w.dairy||0,.35);
+  if(has(a,'mood'))for(const m of pickV(MOODS,a.mood))for(const c of m.a||[])w[c]=Math.max(w[c]||0,.15);
+  return TYPES.map(t=>{
+    if(t.id==='t20')return{t,s:-1};
+    let s=0,top=0;for(const c in t.a){const x=(w[c]||0)*t.a[c];top=Math.max(top,x);s+=x*.35}
+    s+=top*2.2;
+    let n=0,r=0;for(const k in t.r){n++;if(v[k]!=null)r+=(near(v[k],t.r[k],k==='sparkle'?2:4)-.6)}
+    s+=r/Math.max(n,3)*3.2;
+    if(has(a,'cat')){const b=Math.max(...a.cat.map(c=>t.c[c]||0));s+=b*1.1/Math.sqrt(a.cat.length)}
+    if(t.id==='t18'&&v.abv===4&&v.heat>3)s+=.7;
+    return{t,s:s+(TYPE_BIAS[t.id]||0)}})}
+const TYPE_BIAS={t18:.75,t19:.8,t01:.5,t02:.4,t05:.4,t03:.4,t04:.35,t09:.2,t15:.15,t12:.15,t13:-.2,t17:-.2,t07:-.15,t08:-.15,t06:-.12,t11:-.1};
+function pickType(a){
+  const unk=QUESTIONS.filter(q=>q.s!=='오늘의 나'&&!has(a,q.id)).length;
+  const S=typeScores(a).sort((x,y)=>y.s-x.s);
+  if(unk>=9||S[0].s<.75)return TYPES[19];
+  return S[0].t}
+if(typeof module!=='undefined')module.exports={recommend,pickType,typeScores,scoreProduct};

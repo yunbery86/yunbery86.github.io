@@ -1,0 +1,124 @@
+// 설문 문항·향 분류·취향 유형 20종 (테이스팅 분류표 기준)
+const AROMA={citrus:'시트러스',orchard:'사과·배',stone:'복숭아·살구',tropical:'열대과일',berry:'베리',dried:'건과일',whiteflower:'흰 꽃',redflower:'장미·제비꽃',blossom:'사과꽃·배꽃',grass:'신선한 풀',herb:'허브',hay:'마른 풀·차',sweetspice:'시나몬·정향',hotspice:'후추·생강',licorice:'감초·아니스',honey:'꿀',caramel:'캐러멜',vanilla:'바닐라',rawwood:'소나무·삼나무',toastoak:'구운 오크',nut:'견과',cocoa:'초콜릿',roast:'커피·구운 빵',smoke:'훈연·피트',yeast:'빵 반죽·효모',dairy:'요거트·버터',grain:'쌀·누룩·몰트',earth:'미네랄·젖은 돌',forest:'버섯·낙엽',animal:'가죽',oxidized:'셰리·숙성'};
+const GROUPS=[
+ {k:'fruit',t:'과일',d:'레몬, 사과, 복숭아, 베리',a:['citrus','orchard','stone','tropical','berry','dried']},
+ {k:'flower',t:'꽃',d:'아카시아, 장미, 사과꽃',a:['whiteflower','redflower','blossom']},
+ {k:'green',t:'풀·허브',d:'민트, 갓 벤 풀, 찻잎',a:['grass','herb','hay']},
+ {k:'spice',t:'향신료',d:'시나몬, 후추, 감초',a:['sweetspice','hotspice','licorice']},
+ {k:'sweet',t:'달콤한 향',d:'꿀, 캐러멜, 바닐라',a:['honey','caramel','vanilla']},
+ {k:'wood',t:'오크·나무',d:'소나무, 구운 오크통',a:['rawwood','toastoak']},
+ {k:'nutty',t:'견과·초콜릿',d:'아몬드, 헤이즐넛, 카카오',a:['nut','cocoa']},
+ {k:'fire',t:'로스팅·스모키',d:'커피, 구운 빵, 모닥불',a:['roast','smoke']},
+ {k:'ferment',t:'발효·곡물',d:'쌀, 누룩, 빵, 요거트',a:['yeast','dairy','grain']},
+ {k:'aged',t:'흙·숙성',d:'젖은 돌, 버섯, 가죽',a:['earth','forest','animal','oxidized']}];
+const DETAIL={citrus:'레몬, 자몽, 오렌지 껍질',orchard:'풋사과, 배, 모과',stone:'복숭아, 살구, 자두',tropical:'파인애플, 망고, 리치',berry:'딸기, 라즈베리, 블랙베리',dried:'건포도, 무화과, 대추',whiteflower:'아카시아, 재스민',redflower:'장미, 제비꽃',blossom:'사과꽃, 배꽃',grass:'갓 벤 풀, 풋고추',herb:'민트, 로즈마리',hay:'건초, 찻잎',sweetspice:'시나몬, 정향, 팔각',hotspice:'후추, 생강',licorice:'감초, 아니스',honey:'아카시아꿀, 밤꿀',caramel:'토피, 흑설탕',vanilla:'바닐라, 커스터드',rawwood:'삼나무, 소나무',toastoak:'토스트, 코코넛, 오크',nut:'아몬드, 호두',cocoa:'밀크·다크초콜릿',roast:'커피, 구운 빵',smoke:'모닥불, 피트',yeast:'빵 반죽, 비스킷',dairy:'버터, 요거트, 크림',grain:'쌀, 누룩, 몰트',earth:'젖은 돌, 부싯돌',forest:'버섯, 낙엽',animal:'가죽, 사향',oxidized:'셰리, 오래된 사과'};
+const CATS={fruit:'과실주·와인',soju:'증류식소주',spirit:'일반증류주',whisky:'위스키',brandy:'브랜디',takju:'탁주',yakju:'약주',cheongju:'청주',pyakju:'살균약주',liqueur:'리큐르',etc:'기타주류'};
+const CATD={fruit:'와인, 사과주, 복분자주',soju:'안동소주 같은 전통 소주',spirit:'진, 럼, 데킬라',whisky:'싱글몰트, 버번',brandy:'코냑, 칼바도스',takju:'막걸리',yakju:'맑은 우리 술',cheongju:'청주, 사케',pyakju:'실온 보관되는 약주',liqueur:'매실주, 과일 리큐르',etc:'맥주, 하이볼, 벌꿀술'};
+const opt=(v,t,d)=>({v,t,d});
+// 오늘의 기분·자리·음식. v: a=어울리는 향, f=맛 구조 목표, c=어울리는 주종, abv=도수 범위
+const MOODS=[
+ {k:'joy',t:'신나고 들떠요',d:'뭐든 축하하고 싶은 날',a:['citrus','berry','tropical'],f:{sparkle:2,acid:3,sweet:2},c:{etc:.6,fruit:.6}},
+ {k:'love',t:'설레고 몽글몽글해요',d:'꽃향기가 어울리는 날',a:['redflower','whiteflower','blossom','stone','berry'],f:{sweet:2.6,heat:.8,body:1.6},c:{fruit:.6,liqueur:.4,yakju:.4}},
+ {k:'calm',t:'편안하게 쉬고 싶어요',d:'아무 생각 없이 느긋하게',a:['grain','honey','dairy'],f:{heat:.6,body:2,bitter:.3},c:{yakju:.7,takju:.6,cheongju:.5},abv:[0,16]},
+ {k:'tired',t:'지쳐서 위로가 필요해요',d:'달콤하고 따뜻한 게 필요한 날',a:['honey','caramel','vanilla','cocoa'],f:{sweet:3,body:2.8,bitter:.4},c:{liqueur:.6,takju:.4,brandy:.4}},
+ {k:'angry',t:'스트레스를 날리고 싶어요',d:'속이 뻥 뚫려야 하는 날',a:['hotspice','herb','citrus'],f:{heat:3.2,sweet:.6},c:{soju:.7,spirit:.7,whisky:.4},abv:[21,60]},
+ {k:'deep',t:'생각이 많은 밤이에요',d:'천천히 오래 마시고 싶은 날',a:['toastoak','smoke','dried','oxidized'],f:{finish:3.5,complexity:3.2,body:3},c:{whisky:.8,brandy:.8,soju:.4}}];
+const WHOS=[
+ {k:'solo',t:'나 혼자',d:'조용한 혼술',f:{finish:2.6},ml:[0,400]},
+ {k:'lover',t:'연인과 둘이',d:'분위기 있는 자리',a:['berry','redflower','whiteflower','stone'],f:{sweet:2,acid:2},c:{fruit:.8,cheongju:.5},ml:[375,760]},
+ {k:'friend',t:'친구들과 왁자지껄',d:'넉넉하게 나눠 마시는 자리',c:{takju:.8,etc:.6,soju:.4,fruit:.4},ml:[500,2000],price:[0,40000]},
+ {k:'family',t:'가족, 어른과 함께',d:'편안하고 정갈한 자리',a:['grain','orchard'],c:{yakju:.9,cheongju:.6,soju:.6,fruit:.4,pyakju:.7},ml:[375,1000]},
+ {k:'gift',t:'선물하려고요',d:'받는 사람이 기억할 한 병',f:{finish:3,complexity:3},c:{soju:.7,whisky:.7,brandy:.7,yakju:.6,cheongju:.5},price:[35000,9999999]}];
+const FOODS=[
+ {k:'ko',t:'한식',d:'고기구이, 전, 찌개',m:[
+  {k:'ko1',t:'삼겹살·고기구이',w:'기름진 고기에는 맑고 힘 있는 술이 입안을 씻어줘요.',a:['grain','earth','citrus'],f:{sweet:.8,heat:2.6,acid:1.5},c:{soju:1,yakju:.6,cheongju:.4}},
+  {k:'ko2',t:'전·부침개',w:'고소한 기름 맛에는 새콤하고 부드러운 술이 짝이에요.',a:['dairy','grain','yeast'],f:{acid:2.2,body:2.6,sparkle:1},c:{takju:1,yakju:.4}},
+  {k:'ko3',t:'회·해산물',w:'담백한 바다의 맛은 깔끔하고 산뜻한 술이 살려줘요.',a:['earth','citrus','orchard'],f:{sweet:.8,body:1,finish:1.4,acid:2},c:{cheongju:1,yakju:.8,soju:.6,fruit:.4}},
+  {k:'ko4',t:'찌개·국물',w:'뜨끈한 국물에는 깔끔하게 끊어주는 곡물 술이 좋아요.',a:['grain','earth'],f:{heat:2.4,sweet:.8,body:1.6},c:{soju:1,yakju:.7,cheongju:.4}},
+  {k:'ko5',t:'제육·닭갈비·떡볶이',w:'매콤한 양념에는 달큰하고 부드러운 술이 불을 꺼줘요.',a:['dairy','grain','orchard'],f:{sweet:2.8,heat:.6,body:2.6,acid:2},c:{takju:1,fruit:.5,liqueur:.3},abv:[0,14]},
+  {k:'ko6',t:'갈비찜·한정식',w:'간장 양념의 감칠맛은 잘 익은 약주가 받아줘요.',a:['grain','dried','honey'],f:{umami:3,body:2.4,sweet:1.8},c:{yakju:1,pyakju:.9,cheongju:.5,fruit:.4}}]},
+ {k:'cn',t:'중식',d:'마라, 탕수육, 양꼬치',m:[
+  {k:'cn1',t:'마라탕·훠궈',w:'얼얼한 마라에는 과일 향 나는 달콤하고 시원한 술이에요.',a:['tropical','stone','orchard'],f:{sweet:2.8,acid:2.4,heat:.6,sparkle:1},c:{fruit:.8,takju:.6,etc:.6},abv:[0,14]},
+  {k:'cn2',t:'탕수육·꿔바로우',w:'바삭하고 새콤한 튀김에는 산미와 기포가 잘 맞아요.',a:['orchard','citrus','tropical'],f:{acid:2.6,sparkle:1.5,sweet:1.6},c:{fruit:.8,etc:.6,yakju:.4}},
+  {k:'cn3',t:'짜장·짬뽕',w:'진한 소스에는 향이 센 증류주가 뒤를 정리해줘요.',a:['grain','tropical','hotspice'],f:{heat:3,sweet:.8},c:{spirit:.8,soju:.8}},
+  {k:'cn4',t:'양꼬치',w:'향신료 입은 고기에는 화끈한 고도주가 제격이에요.',a:['hotspice','sweetspice','herb'],f:{heat:3.2,finish:2.6},c:{spirit:1,soju:.8,whisky:.4},abv:[25,60]},
+  {k:'cn5',t:'딤섬·만두',w:'촉촉한 만두에는 은은한 꽃과 차 향의 술이 어울려요.',a:['hay','whiteflower','blossom','orchard'],f:{sweet:1.2,body:1.4,bitter:.8},c:{yakju:.8,cheongju:.8,fruit:.4}}]},
+ {k:'jp',t:'일식',d:'스시, 튀김, 라멘',m:[
+  {k:'jp1',t:'스시·사시미',w:'생선의 단맛은 맑고 섬세한 술이 가장 잘 살려요.',a:['earth','orchard','whiteflower','grain'],f:{sweet:.8,body:1.2,acid:1.6},c:{cheongju:1,yakju:.7,fruit:.4}},
+  {k:'jp2',t:'튀김·돈카츠',w:'바삭한 튀김에는 톡 쏘는 기포가 최고의 소스예요.',a:['citrus','herb'],f:{sparkle:2,acid:2.6,body:1},c:{etc:.9,fruit:.5,whisky:.4}},
+  {k:'jp3',t:'라멘·우동',w:'진한 국물에는 가볍고 시원한 술로 쉼표를 찍어요.',a:['citrus','grain'],f:{body:1,sparkle:1,heat:1,sweet:1},c:{etc:.8,cheongju:.6,soju:.4}},
+  {k:'jp4',t:'야키토리·꼬치구이',w:'불 향 입은 꼬치에는 구수하고 힘 있는 술이에요.',a:['smoke','toastoak','grain','roast'],f:{heat:2.4,body:2.2},c:{whisky:.8,soju:.8,cheongju:.5,etc:.4}},
+  {k:'jp5',t:'스키야키·나베',w:'달큰한 간장 국물에는 쌀의 감칠맛이 잘 붙어요.',a:['grain','honey','orchard'],f:{umami:2.8,sweet:1.8,body:2},c:{cheongju:1,yakju:.8}}]},
+ {k:'we',t:'양식',d:'스테이크, 파스타, 치즈',m:[
+  {k:'we1',t:'스테이크',w:'육즙 가득한 고기에는 떫은맛과 묵직함이 필요해요.',a:['berry','toastoak','hotspice'],f:{tannin:3,body:3.4,sweet:.5,finish:3},c:{fruit:.9,whisky:.6}},
+  {k:'we2',t:'파스타',w:'소스가 있는 파스타에는 산뜻한 산미가 균형을 잡아요.',a:['berry','citrus','herb'],f:{acid:2.6,body:2,sweet:.6},c:{fruit:1}},
+  {k:'we3',t:'피자',w:'짭짤한 치즈와 도우에는 기포와 과일 향이 신나요.',a:['berry','citrus','grain'],f:{sparkle:1.6,acid:2.2,body:1.8},c:{fruit:.8,etc:.8}},
+  {k:'we4',t:'치즈·하몽',w:'짭짤하고 진한 맛에는 달콤하고 묵직한 술이 멋져요.',a:['dried','honey','nut','oxidized'],f:{sweet:2.4,body:3,finish:3},c:{fruit:.8,brandy:.6,liqueur:.4,whisky:.3}},
+  {k:'we5',t:'굴·새우 요리',w:'짭조름한 바다 향에는 미네랄과 시트러스예요.',a:['citrus','earth','orchard'],f:{acid:3.2,sweet:.4,body:1.2},c:{fruit:1,cheongju:.5}},
+  {k:'we6',t:'샐러드·브런치',w:'가벼운 한 접시에는 가벼운 한 잔이 맞아요.',a:['grass','herb','citrus','blossom'],f:{body:.8,acid:2.6,heat:.6},c:{fruit:.9,etc:.5},abv:[0,14]}]},
+ {k:'sea',t:'동남아',d:'쌀국수, 팟타이, 커리',m:[
+  {k:'se1',t:'쌀국수·분짜',w:'고수와 라임에는 허브와 시트러스 향이 친구예요.',a:['herb','citrus','grass'],f:{acid:2.6,body:1,sweet:1},c:{spirit:.6,fruit:.6,etc:.6}},
+  {k:'se2',t:'팟타이·볶음면',w:'새콤달콤한 볶음면에는 열대과일 향이 흥을 올려요.',a:['tropical','citrus','stone'],f:{sweet:2.2,acid:2.6,sparkle:1},c:{fruit:.8,takju:.5,etc:.6}},
+  {k:'se3',t:'똠얌·커리',w:'향신료 강한 요리에는 달콤한 술이 매운맛을 감싸요.',a:['tropical','dairy','honey','stone'],f:{sweet:3,heat:.6,acid:2},c:{takju:.8,fruit:.8,liqueur:.4},abv:[0,14]},
+  {k:'se4',t:'꼬치·바비큐',w:'달콤짭짤한 숯불에는 럼이나 위스키의 캐러멜 향이에요.',a:['caramel','smoke','sweetspice'],f:{heat:2.6,body:2.6},c:{spirit:.9,whisky:.8}}]},
+ {k:'etc',t:'그 밖에',d:'치킨, 디저트, 마른안주',m:[
+  {k:'et1',t:'치킨',w:'바삭하고 짭짤한 치킨에는 시원한 기포가 정답이에요.',a:['citrus','grain'],f:{sparkle:2,acid:2,body:1.2},c:{etc:1,fruit:.5,takju:.4}},
+  {k:'et2',t:'버거·감자튀김',w:'기름지고 짭짤한 맛에는 톡 쏘거나 캐러멜 향 도는 술이에요.',a:['caramel','vanilla','citrus'],f:{sparkle:1.4,body:2.2},c:{etc:.9,whisky:.7,fruit:.3}},
+  {k:'et3',t:'케이크·초콜릿',w:'디저트 옆에는 디저트만큼 달콤한 술을 놓아야 해요.',a:['cocoa','vanilla','berry','caramel','dried'],f:{sweet:3.6,body:3},c:{liqueur:.9,fruit:.6,brandy:.6}},
+  {k:'et4',t:'과일',w:'상큼한 과일에는 꽃과 과일 향 나는 술이 이어달리기를 해요.',a:['stone','orchard','whiteflower','berry'],f:{sweet:2.4,acid:2.4,body:1.2},c:{fruit:.8,liqueur:.5,yakju:.5}},
+  {k:'et5',t:'육포·견과·마른안주',w:'오래 씹는 안주에는 오래 남는 술이 어울려요.',a:['nut','toastoak','dried','animal'],f:{finish:3.4,heat:2.4},c:{whisky:.9,brandy:.8,soju:.4}},
+  {k:'et6',t:'안주 없이 술만',w:'안주가 없는 날은 향이 풍부한 술이 곧 안주예요.',f:{complexity:3.4,finish:3.2},c:{whisky:.6,brandy:.6,cheongju:.4,soju:.4}}]}];
+const CRAVES=[
+ {k:'sweet',t:'달콤한 것',a:['honey','caramel','vanilla','cocoa'],f:{sweet:3.4},c:{liqueur:.6,fruit:.5}},
+ {k:'spicy',t:'매운 것',a:['dairy','stone','tropical'],f:{sweet:2.6,heat:.6,acid:2},c:{takju:.8,fruit:.5},abv:[0,16]},
+ {k:'salty',t:'짭짤한 것',a:['earth','citrus','dried'],f:{acid:2.4,sparkle:1},c:{etc:.6,cheongju:.6,fruit:.5}},
+ {k:'sour',t:'새콤한 것',a:['citrus','berry'],f:{acid:3.4,body:1},c:{fruit:.7,etc:.4}},
+ {k:'nutty',t:'고소한 것',a:['nut','grain','roast','yeast'],f:{body:2.4,umami:2},c:{takju:.6,yakju:.5,whisky:.4,soju:.4}},
+ {k:'fatty',t:'기름진 것',a:['citrus','herb','grain'],f:{acid:2.6,heat:2.4,sweet:.6},c:{soju:.7,spirit:.5,fruit:.4}},
+ {k:'plain',t:'담백한 것',a:['earth','grain','orchard'],f:{body:1,sweet:.8,finish:1.2},c:{cheongju:.8,yakju:.7,soju:.4}}];
+const MENU=k=>FOODS.flatMap(x=>x.m).find(x=>x.k===k);
+const oo=L=>L.map(x=>opt(x.k,x.t,x.d));
+const QUESTIONS=[
+ {id:'mood',s:'오늘의 나',q:'오늘 기분은 어떤가요?',o:oo(MOODS)},
+ {id:'who',s:'오늘의 나',q:'누구와 마실 건가요?',o:oo(WHOS)},
+ {id:'food',s:'오늘의 나',q:'오늘 당기는 음식은요?',o:oo(FOODS)},
+ {id:'menu',s:'오늘의 나',q:'그중에서도 어떤 메뉴인가요?',h:'최대 2개',max:2,o:[]},
+ {id:'crave',s:'오늘의 나',q:'지금 어떤 맛이 당기나요?',h:'최대 2개',max:2,o:oo(CRAVES)},
+ {id:'brave',s:'오늘의 나',q:'처음 보는 메뉴 앞에서 나는?',o:[opt('new','일단 시켜 본다','모험하는 미식가'),opt('mix','반반 섞어 시킨다','균형 잡힌 미식가'),opt('safe','늘 먹던 걸 시킨다','확실한 행복파')]},
+ {id:'cat',q:'평소 어떤 술에 손이 가나요?',h:'최대 3개',max:3,o:Object.keys(CATS).map(k=>opt(k,CATS[k],CATD[k]))},
+ {id:'price',q:'한 번 살 때, 얼마까지 괜찮나요?',h:'결제 1회 기준',o:[opt('0-20000','2만 원 이하'),opt('20000-40000','2만~4만 원'),opt('40000-70000','4만~7만 원'),opt('70000-120000','7만~12만 원'),opt('120000-9999999','12만 원 이상')]},
+ {id:'ml',q:'어느 정도 크기의 병이 좋으세요?',o:[opt('0-200','한두 잔','200ml 이하'),opt('201-400','작은 병','375ml 안팎'),opt('401-600','중간 병','500ml 안팎'),opt('601-850','큰 병','700~750ml'),opt('851-5000','넉넉한 병','900ml 이상')]},
+ {id:'abv',q:'도수는 어느 정도가 편한가요?',o:[opt('0-8.9','가볍게','8도 이하, 막걸리·맥주 정도'),opt('9-14.9','적당하게','9~14도, 와인 정도'),opt('15-20.9','조금 세게','15~20도, 약주·소주 정도'),opt('21-39.9','확실하게','21~39도, 전통 소주 정도'),opt('40-99','제대로 세게','40도 이상, 위스키 정도')]},
+ {id:'group',q:'잔에 코를 댔을 때, 어떤 향이 반가운가요?',h:'최대 2개',max:2,o:GROUPS.map(g=>opt(g.k,g.t,g.d))},
+ {id:'detail',q:'조금 더 콕 집어볼까요?',h:'최대 3개',max:3,o:[]},
+ {id:'sweet',q:'단맛은 얼마나 좋아하세요?',o:[opt('0','전혀 안 달게','드라이'),opt('1','달 듯 말 듯','오프드라이'),opt('2','적당히 달게','미디엄'),opt('3','달콤하게','스위트'),opt('4','디저트처럼 진하게','디저트급')]},
+ {id:'acid',q:'새콤한 맛은요?',o:[opt('0.5','거의 없는 게 좋아요','낮음'),opt('2','살짝 상큼한 정도','중간'),opt('3.6','침 고이게 새콤한 게 좋아요','높음')]},
+ {id:'bitter',q:'쌉쌀하거나 떫은맛은 어떠세요?',o:[opt('0.2','없는 게 좋아요'),opt('1.8','은은하면 매력 있죠'),opt('3.4','뚜렷해야 술맛이죠')]},
+ {id:'umami',q:'삼키고 난 뒤, 어떤 맛이 남으면 좋을까요?',o:[opt('clean','물처럼 깨끗하게'),opt('umami','육수처럼 감칠맛 있게','효모·장기 숙성'),opt('mineral','바닷바람처럼 짭짤하게','미네랄감')]},
+ {id:'body',q:'입안에 머금었을 때 느낌은?',o:[opt('0.6|watery','물처럼 가볍게'),opt('1.8|silky','실크처럼 매끈하게'),opt('3|creamy','우유처럼 부드럽고 크리미하게'),opt('3.7|oily','기름지고 묵직하게')]},
+ {id:'sparkle',q:'탄산은 어떠세요?',o:[opt('0','없는 게 좋아요','스틸'),opt('1','살짝 간질간질하게','세미스파클링'),opt('2','톡톡 터지게','스파클링')]},
+ {id:'heat',q:'목을 넘어갈 때 알코올 느낌은?',o:[opt('0.6','술인 줄 모르게'),opt('2','가슴이 따뜻해지게'),opt('3.6','화끈하게')]},
+ {id:'finish',q:'여운은 어느 쪽이 좋으세요?',o:[opt('0.7','짧고 깔끔하게','단순한 맛'),opt('2','적당히 머무르게'),opt('3.6','길고 겹겹이','복합적인 맛')]}];
+// 취향 유형: a=향, r=구조 목표값, c=주종 가중, bg=카드색, ink=글자색
+const TYPES=[
+ {id:'t01',bg:'#ead36c',t:'상큼은 못 참지, 기포 폭죽단',n:'톡 쏘는 수달',d:'첫 모금에 눈이 번쩍 떠져야 "아, 마셨다" 싶은 타입. 레몬 한 조각과 톡톡 터지는 기포면 월요일도 금요일이 됩니다.',m:['레몬 폭죽','시트러스 향이 터지면 기분이 두 배'],w:'미지근한 술',a:{citrus:1,blossom:.3},r:{acid:3.6,sparkle:2,body:.6,sweet:1.5},c:{etc:.5,fruit:.4}},
+ {id:'t02',bg:'#c0d283',t:'사과밭 반장님의 아삭한 하루',n:'반장 고슴도치',d:'풋사과와 잘 익은 배 사이 어딘가에 마음의 고향이 있습니다. 튀지 않지만 아삭하고 단정한 맛, 술자리에서도 반장감이에요.',m:['아삭 한입','사과·배 향에 명중률 상승'],w:'끈적한 단맛',a:{orchard:1,blossom:.6},r:{acid:2,sweet:1,body:1.5},c:{fruit:.4,brandy:.5,cheongju:.2}},
+ {id:'t03',bg:'#db7c93',t:'빨간 맛 수집가, 베리 굿!',n:'베리 망토 여우',d:'딸기, 복분자, 블랙베리. 빨간 건 일단 맛보고 봅니다. 새콤과 달콤 사이에서 줄타기를 제일 잘하는 사람이에요.',m:['베리 러시','붉은 과일 향을 연속으로 수집'],w:'무채색 술맛',a:{berry:1,redflower:.5},r:{sweet:3,acid:2.5,bitter:1},c:{fruit:.8,liqueur:.4}},
+ {id:'t04',bg:'#54a09b',t:'몸은 사무실, 마음은 발리행',n:'휴가 중인 앵무새',d:'망고와 파인애플 향만 맡아도 머릿속에 파도 소리가 재생됩니다. 연차 없이 떠나는 가장 빠른 휴가가 한 잔 안에 있어요.',m:['즉시 휴가','열대과일 향으로 순간이동'],w:'야근',a:{tropical:1,vanilla:.2},r:{sweet:2.6,acid:2,body:1.8},c:{spirit:.5,liqueur:.5,takju:.2}},
+ {id:'t05',bg:'#edb69b',t:'말랑말랑 복숭아 로맨티스트',n:'복숭아 햄스터 신사',d:'향은 달콤하게, 목 넘김은 비단처럼. 술잔보다 분위기에 먼저 취하는 말랑한 심장의 소유자입니다.',m:['복숭아 포옹','핵과 향으로 긴장 해제'],w:'거친 첫인상',a:{stone:1,honey:.2},r:{sweet:3.4,body:1.8,bitter:.2,heat:.6},c:{liqueur:.7,yakju:.3,fruit:.3}},
+ {id:'t06',bg:'#c8b2d7',t:'향기에 먼저 취하는 꽃밭의 시인',n:'꽃관 쓴 사슴',d:'마시기 전에 향부터 오래 맡는 당신, 이미 반쯤 취했습니다. 잔 속에서 아카시아 한 송이를 찾아내는 섬세한 코를 가졌어요.',m:['꽃잎 낭독','꽃 향을 남보다 먼저 감지'],w:'원샷 문화',a:{whiteflower:1,redflower:1,blossom:.9},r:{body:1.6,finish:2,sweet:2},c:{yakju:.4,cheongju:.4}},
+ {id:'t07',bg:'#7eac75',t:'초록의 흔적을 쫓는 허브 탐정',n:'청개구리 탐정',d:'민트 한 잎, 로즈마리 한 줄기도 놓치지 않는 예리한 후각. 범인은 언제나 진 토닉 안에 있다고 믿습니다.',m:['잎사귀 추리','허브·풀 향의 단서를 포착'],w:'증거 없는 단맛',a:{herb:1,grass:.9,hay:.5},r:{sweet:.8,bitter:1.8,heat:2},c:{spirit:.8}},
+ {id:'t08',bg:'#de8e55',t:'지도 없이 떠나는 향신료 방랑자',n:'낙타 상인',d:'심심한 맛 앞에서는 낙타도 고개를 젓습니다. 시나몬과 생강, 후추가 줄줄이 등장해야 비로소 여행이 시작되죠.',m:['향신료 보따리','매운 향·단 향을 교대로 시전'],w:'밍밍함',a:{sweetspice:1,hotspice:1,licorice:1},r:{heat:2.5,finish:3,bitter:1.8},c:{spirit:.5,liqueur:.4,whisky:.2}},
+ {id:'t09',bg:'#deb050',t:'꿀단지는 내가 지킨다',n:'꿀단지 곰',d:'달콤함에는 타협이 없는 꿀단지 수호자. 술이 쓰다는 건 인생으로 충분하니, 잔만큼은 달아야 합니다.',m:['꿀 한 숟갈','꿀 향으로 쓴 하루 회복'],w:'쓴소리와 쓴맛',a:{honey:1,caramel:.2},r:{sweet:3.8,bitter:.2,body:3},c:{etc:.4,liqueur:.4,yakju:.4}},
+ {id:'t10',bg:'#bd8b5a',t:'디저트 배는 따로 있는 캐러멜 재벌',n:'실크햇 다람쥐',d:'밥은 남겨도 디저트는 남기지 않는 확고한 경제관념. 바닐라와 캐러멜이 쌓인 잔을 보면 자산이 늘어난 기분이 듭니다.',m:['토피 투자','캐러멜·바닐라 향 수익률 최상'],w:'샐러드',a:{caramel:1,vanilla:1,toastoak:.4},r:{sweet:2.8,body:3,finish:3},c:{whisky:.6,spirit:.3}},
+ {id:'t11',bg:'#664732',ink:'#fff',t:'오크통에 세 들어 사는 신사',n:'외알안경 올빼미',d:'급할 것 없습니다, 나무가 일하게 두세요. 오크와 견과 향을 천천히 세는 밤이 하루 중 가장 호화로운 시간입니다.',m:['느린 시계','오크·견과 향이 시간을 늦춤'],w:'원샷 건배사',a:{toastoak:1,rawwood:1,nut:.6},r:{finish:3.6,heat:2,body:3.2,sparkle:0},c:{whisky:.7,brandy:.7,soju:.3}},
+ {id:'t12',bg:'#494d50',ink:'#fff',t:'모닥불 앞의 고독한 미식가',n:'불멍 늑대',d:'남들이 "소독약 냄새"라고 할 때 조용히 미소 짓는 사람. 연기 속에서만 보이는 맛이 있다는 걸 알고 있습니다.',m:['불멍','스모키 향에 집중력 최대'],w:'과일 맛 전부',a:{smoke:1},r:{heat:3.4,finish:3.6,sweet:.3,body:3},c:{whisky:.6,soju:.3}},
+ {id:'t13',bg:'#572e23',ink:'#fff',t:'자정에 문 여는 쇼콜라티에',n:'앞치마 검은 고양이',d:'커피와 초콜릿, 갓 구운 빵의 향이 나는 쪽으로 걷다 보면 늘 잔 앞입니다. 어른의 쌉쌀한 달콤함을 이해하는 야행성 미식가예요.',m:['심야 로스팅','카카오·커피 향으로 야근 종료'],w:'아침 회의',a:{cocoa:1,roast:1,nut:.7},r:{sweet:2.4,bitter:2.2,body:3},c:{liqueur:.4,whisky:.3,soju:.2}},
+ {id:'t14',bg:'#7f2c38',ink:'#fff',t:'곶감 깊은 맛을 아는 백 년 서재',n:'책 읽는 거북',d:'젊을 때부터 "입맛이 어르신 같다"는 말을 칭찬으로 들었습니다. 말린 대추, 무화과, 오래 묵은 술처럼 시간이 만든 맛 앞에서만 빨라져요.',m:['묵은 이야기','건과일·숙성 향을 정독'],w:'신상 유행',a:{dried:1,oxidized:1,animal:.5,forest:.5},r:{finish:3.6,body:3.2,sweet:2.2},c:{brandy:.7,whisky:.3,yakju:.2,fruit:.2}},
+ {id:'t15',bg:'#364f79',ink:'#fff',t:'밥심으로 마시는 누룩 도령',n:'갓 쓴 호랑이',d:'쌀로 밥도 짓고 술도 빚은 조상님께 매번 감사 인사를 올립니다. 구수한 감칠맛 앞에서는 호랑이도 무릎을 꿇어요.',m:['누룩 호령','쌀·누룩 향에 감칠맛 추가'],w:'수입 안주',a:{grain:1,yeast:.4},r:{umami:3.5,body:2.2,sweet:1.5,sparkle:0},c:{yakju:.9,pyakju:.9,cheongju:.5,soju:.3}},
+ {id:'t16',bg:'#87c0d9',t:'구름 위의 막걸리 낮잠꾼',n:'사발 안은 양',d:'부드러움이 곧 실력이라고 믿는 평화주의자. 뽀얗고 크리미한 한 사발이면 어디든 구름 위 낮잠 자리가 됩니다.',m:['뽀얀 구름','크리미한 질감으로 전원 무장 해제'],w:'알람 소리',a:{dairy:1,yeast:.8,grain:.4},r:{body:3,sweet:2.5,acid:2,heat:.6,sparkle:1},c:{takju:1}},
+ {id:'t17',bg:'#d3e4ec',t:'이슬만 먹고 사는 얼음 선비',n:'얼음 부채 두루미',d:'군더더기는 글에서도 술에서도 질색. 맑고 차갑고 단정하게, 딱 떨어지는 한 잔을 최고의 교양으로 여깁니다.',m:['일필휘지','깔끔한 끝맛으로 단칼 정리'],w:'잔향과 잔소리',a:{earth:1,grass:.2},r:{sweet:0,body:.6,finish:.7,umami:.3,sparkle:0},c:{cheongju:.8,soju:.6,yakju:.2}},
+ {id:'t18',bg:'#e1402f',ink:'#fff',t:'도수는 숫자일 뿐, 불꽃 용가리',n:'불 뿜는 용',d:'40도는 돼야 "이제 시작이군" 하고 자세를 고쳐 앉습니다. 화끈하게 들어와 길게 남는 한 잔, 다만 물도 한 잔 꼭 챙기세요.',m:['화끈한 한 모금','높은 도수에서 침착함 유지'],w:'무알코올',a:{hotspice:.3,grain:.2},r:{heat:3.8,abv:4,finish:2.5,sweet:.5},c:{soju:.8,spirit:.6,whisky:.3}},
+ {id:'t19',bg:'#7d8555',t:'쌉쌀함을 아는 진짜 어른이',n:'정장 너구리',d:'떫은 감을 보고도 피하지 않는 대범함. 쓴맛 뒤에 오는 단맛을 기다릴 줄 아는, 식전주 같은 사람입니다.',m:['어른의 미간','쓴맛·떫은맛을 매력으로 전환'],w:'솜사탕',a:{hay:.4,cocoa:.2,earth:.2,licorice:.3},r:{bitter:3.4,sweet:.3,acid:2.2,body:2.8},c:{fruit:.5,liqueur:.3,spirit:.2}},
+ {id:'t20',bg:'#3a60a7',ink:'#fff',t:'세상 모든 술이 궁금한 탐험대장',n:'배낭 멘 펭귄',d:'취향이 없는 게 아니라 아직 다 안 마셔봤을 뿐. 어느 문을 열어도 "오, 이것도 괜찮은데?" 하는 열린 혀의 탐험가입니다.',m:['일단 한 입','처음 보는 술에 가산점'],w:'늘 먹던 걸로',a:{},r:{},c:{}}];
+if(typeof module!=='undefined')module.exports={AROMA,GROUPS,DETAIL,CATS,QUESTIONS,TYPES};

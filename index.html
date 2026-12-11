@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>나의 술 취향 카드</title>
+<meta name="claude:search" content="한국어 주류 취향 설문. 오늘의 기분과 음식, 맛 취향을 묻는 객관식 질문에 답하면 20종의 캐릭터 카드 중 내 술 취향 유형을 뽑고, 실제 판매 중인 술을 1·2·3순위로 추천한다. 트레이딩 카드 게임처럼 꾸민 노란색 화면, 제품별 구매처 안내 포함. 술 추천 테스트, 주류 심리테스트, 전통주·위스키 추천.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="나의 술 취향 카드"><meta property="og:description" content="오늘의 기분과 음식, 입맛으로 내 술 카드를 뽑고 나에게 맞는 술 3병을 추천받아 보세요."><meta property="og:image" content="https://yunbery86.github.io/img/og.jpg"><meta property="og:url" content="https://yunbery86.github.io/"><meta property="og:type" content="website">
+<meta name="description" content="1~2분이면 내 입맛에 맞는 술 3병을 찾아드려요.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE: 장난기 있지만 술을 잘 아는 친구. IDEA: 문방구에서 카드 한 팩을 뜯는 순간.
+   PICTURE: 캐릭터 카드. COLOUR: 레몬 노랑 바탕, 먹색, 빨강 포인트 + 유형별 카드색(밤낮 공통 한 벌).
+   TYPE: Black Han Sans 제목, IBM Plex Sans KR 본문. LAYOUT: 설문은 한 줄 기둥, 결과는 카드가 주인공. */
+:root{color-scheme:light;--y:#FFD93B;--ink:#211a1e;--red:#E5352B;--w:#fff;--t:#FFD93B;--ti:#211a1e}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--y)}
+body{margin:0;background:var(--y);color:var(--ink);font:500 16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;min-height:100vh;word-break:keep-all;overflow-wrap:anywhere;transition:background .3s}
+h1,h2,h3,.dis{font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:560px;margin:auto;padding:20px 18px 56px}
+.wide{max-width:1080px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 24px;border:3px solid var(--ink);border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:17px;text-decoration:none;text-align:center}
+.btn:hover{background:#3a2f35}.btn.alt{background:#fff;color:var(--ink)}.btn.alt:hover{background:#f3f0f1}.btn.red{background:var(--red)}.btn.red:hover{background:#c8281f}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>.btn{flex:1 1 150px}
+.small{font-size:14px;font-weight:400}
+/* 시작 */
+.start{display:grid;gap:18px;min-height:calc(100vh - 76px);align-content:center;text-align:center}
+.start h1{font-size:clamp(40px,11vw,60px)}
+.hero{width:min(100%,430px);aspect-ratio:1;object-fit:cover;margin:auto;border:4px solid var(--ink);border-radius:26px;background:#fff}
+.start .btn{width:100%;font-size:19px}.lead{font-size:17px}
+/* 설문 */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.ic{width:46px;height:46px;border-radius:12px;border:0;background:transparent;font-size:24px;display:grid;place-items:center;flex:none}
+.ic:hover{background:rgba(33,26,30,.09)}
+.bar{flex:1;height:12px;background:#fff;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:9px;transition:width .25s}
+.num{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q h2{font-size:clamp(28px,7.4vw,36px)}.q .hint{margin-top:6px;min-height:26px}
+.opts{display:grid;gap:9px;margin-top:16px}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.op{min-height:58px;padding:10px 16px;border:3px solid transparent;border-radius:14px;background:#fff;text-align:left;font-weight:700;line-height:1.35;display:flex;flex-direction:column;justify-content:center}
+.op span{font-weight:400;font-size:14px;color:#5c5157}.op:hover{border-color:var(--ink)}
+.op[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.op[aria-pressed=true] span{color:#e9e2e5}
+.op.dk{grid-column:1/-1;background:transparent;border:2px dashed rgba(33,26,30,.55);text-align:center;font-weight:500;min-height:52px}
+.op.dk.half{grid-column:auto;min-height:58px}.op.dk[aria-pressed=true]{background:var(--ink)}
+.next{position:sticky;bottom:0;padding:14px 0 10px;background:linear-gradient(transparent,var(--y) 26%)}.next .btn{width:100%}.next .btn:disabled{opacity:.35;cursor:default}
+/* 뽑기 */
+.pull{min-height:calc(100vh - 76px);display:grid;place-content:center;justify-items:center;gap:26px;text-align:center}
+.pack{width:190px;height:270px;border-radius:14px;background:var(--red);border:4px solid var(--ink);display:grid;place-items:center;color:#fff;position:relative;animation:sh .5s infinite alternate ease-in-out}
+.pack::before,.pack::after{content:"";position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,#fff3 0 6px,transparent 6px 12px)}.pack::before{top:0}.pack::after{bottom:0}
+.pack b{font:400 38px/1.1 "Black Han Sans","Malgun Gothic",sans-serif}
+@keyframes sh{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-6px)}}
+/* 카드 */
+.card{--b:14px;width:min(100%,400px);margin:auto;background:var(--t);border:4px solid var(--ink);border-radius:24px;padding:var(--b);color:var(--ti);position:relative}
+.rv{animation:rv .7s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes rv{from{transform:perspective(900px) rotateY(88deg) scale(.85)}to{transform:none}}
+.card header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-weight:700;font-size:15px;padding:0 2px 8px}
+.card h1{font-size:clamp(25px,6.9vw,30px);padding:0 2px 10px}
+.pic{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:3px solid var(--ink);border-radius:14px;background:var(--t)}
+.desc{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:13px 15px;margin-top:10px;font-size:15.5px;line-height:1.6}
+.mv{display:flex;gap:10px;align-items:baseline;margin:11px 4px 0;font-size:14.5px;line-height:1.45}.mv b{font:400 18px/1.2 "Black Han Sans","Malgun Gothic",sans-serif;flex:none}
+.card footer{display:flex;justify-content:space-between;gap:10px;margin:10px 4px 0;padding-top:8px;border-top:2px solid currentColor;font-size:14px;font-weight:700}
+.res{display:grid;gap:40px}.sec h2{font-size:clamp(27px,6.5vw,36px);margin-bottom:6px}
+.picks{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.pk{display:flex;flex-direction:column;background:#fff;border:4px solid var(--ink);border-radius:20px;text-decoration:none;overflow:hidden;color:var(--ink);transition:transform .15s}.pk:hover{transform:translateY(-4px)}
+.pk .ph{background:#fff;aspect-ratio:1/1;position:relative;display:grid;place-items:center}.pk img{width:100%;height:100%;object-fit:contain;padding:14px}
+.sp{display:block;width:calc(100% - 24px);aspect-ratio:1;background-size:500% 400%;margin:12px;background-color:#fff}.rk{position:absolute;left:0;top:0;background:var(--red);color:#fff;padding:6px 14px;border-radius:0 0 14px 0;font:400 20px/1.2 "Black Han Sans","Malgun Gothic",sans-serif;z-index:1}
+.pk .bd{padding:14px 16px 16px;border-top:4px solid var(--ink);display:flex;flex-direction:column;gap:7px;flex:1;background:var(--pale)}
+.pk h3{font-size:22px}.why{display:flex;flex-wrap:wrap;gap:5px}.why span{font-size:13px;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:1px 8px}.why .no{border-style:dashed;color:#5c5157}
+.pr{font-weight:700;font-size:18px;white-space:nowrap}.go{margin-top:auto;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.med{margin-top:auto}
+/* 제품 */
+.pd{display:grid;gap:22px 34px;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+.pd .im{background:#fff;border:4px solid var(--ink);border-radius:22px;aspect-ratio:1;position:relative}.pd .im img{width:100%;height:100%;object-fit:contain;padding:22px}
+.pd h1{font-size:clamp(32px,7vw,46px)}.panel{background:#fff;border-radius:18px;padding:18px 20px}.panel h2{font-size:22px;margin-bottom:10px}
+dl{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:7px 10px;margin:0;font-size:15px}dt{color:#5c5157;font-weight:400}dd{margin:0}
+.fl{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px 10px;align-items:center;font-size:15px}.fl i{height:12px;border-radius:8px;background:#efebec;overflow:hidden;display:block}.fl i b{display:block;height:100%;background:var(--red);border-radius:8px}
+.buy{display:grid;gap:9px;margin:0;padding:0;list-style:none}.buy a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:54px;padding:9px 16px;border:3px solid var(--ink);border-radius:14px;text-decoration:none;font-weight:700}.buy a:hover{background:#fff4c2}.buy a span:last-child{white-space:nowrap}.buy a.main{background:var(--red);color:#fff}.buy a.main:hover{background:#c8281f}
+.buy a em{font-style:normal;font-weight:400;font-size:14px;display:block}
+.stack{display:grid;gap:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{background:#fff;border-radius:9px;padding:3px 10px;font-size:14px}
+.hb{display:flex;gap:10px;align-items:center;margin-top:9px}.hb>div{flex:1}.hb img{width:46px;height:46px;border-radius:10px;flex:none}.ht{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.4}.ht b{white-space:nowrap;font-variant-numeric:tabular-nums}.hb i{display:block;height:11px;border-radius:8px;background:#efebec;overflow:hidden;margin-top:3px}.hb i b{display:block;height:100%;background:var(--red);border-radius:8px}
+.sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.sg .full{grid-column:1/-1}.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}@media(max-width:760px){.sg,.tg{grid-template-columns:minmax(0,1fr)}}
+/* 도감 */
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:18px}
+.dx{border:3px solid var(--ink);border-radius:16px;padding:8px;background:var(--t);color:var(--ti);text-align:left;line-height:1.3}.dx .pic{border-width:2px;border-radius:10px;margin-bottom:8px}.dx b{font:400 17px/1.25 "Black Han Sans","Malgun Gothic",sans-serif;display:block}.dx.me{outline:4px solid var(--red);outline-offset:2px}
+dialog{border:0;background:transparent;padding:16px;max-width:460px;width:100%;max-height:100vh;color:var(--ink)}dialog::backdrop{background:rgba(20,12,16,.8)}
+dialog img.out{width:100%;border-radius:18px;display:block}.dl{display:grid;gap:12px}.dl p{color:#fff;text-align:center}
+.legal{font-size:13px;font-weight:400;line-height:1.55;margin-top:44px}
+@media(max-width:760px){.picks{grid-template-columns:1fr}.pk{display:grid;grid-template-columns:38% minmax(0,1fr)}.pk .ph{aspect-ratio:auto}.pk .ph{overflow:hidden}.pk .ph .sp{width:136%;margin:26px -18% 4px}.pk .bd{border-top:0;border-left:4px solid var(--ink)}.pd{grid-template-columns:1fr}.pd .im{width:100%;max-width:400px;margin:auto}}
+@media(max-width:350px){.opts.two{grid-template-columns:1fr}}
+@media(min-width:761px){.reshead{display:grid;grid-template-columns:400px minmax(0,1fr);gap:48px;align-items:center}}
+.reshead{display:grid;gap:26px}.reshead .side{display:grid;gap:16px}.reshead .side h2{font-size:32px}
+@media(min-width:761px){.reshead{grid-template-columns:400px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="app"><div class="wrap start"><h1>나의 술 취향 카드</h1><p>불러오는 중이에요…</p></div></main>
+<dialog id="dlg"></dialog>
+<script src="data.js"></script><script src="engine.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https?:\/\//.test(u||'')?esc(u):'#';
+const won=n=>n==null?'가격 확인 필요':Number(n).toLocaleString('ko-KR')+'원';
+const store={get(){try{return JSON.parse(localStorage.getItem('soolcard1'))}catch(e){return null}},set(v){try{localStorage.setItem('soolcard1',JSON.stringify(v))}catch(e){}}};
+const COPYR=`<p class="legal">만 19세 이상만 주류를 구매할 수 있어요. 지나친 음주는 건강에 해롭습니다. 가격과 재고는 확인일 기준이라 판매처에서 달라질 수 있어요.</p>`;
+let DB=[],ans={},step=0,done=false,fresh=false;
+function clean(o){const g=(o.group||[]).filter(x=>GROUPS.some(y=>y.k===x)),n={};for(const q of QUESTIONS){const v=o[q.id];if(!Array.isArray(v))continue;const ok=q.id==='menu'?FOODS.filter(f=>(o.food||[]).includes(f.k)).flatMap(f=>f.m.map(m=>m.k)):q.id==='detail'?GROUPS.filter(x=>g.includes(x.k)).flatMap(x=>x.a):q.o.map(x=>x.v);const w=v.filter(x=>ok.includes(x)).slice(0,q.max||1);if(w.length||!v.length)n[q.id]=w}return n}
+const sv=store.get();if(sv&&sv.ans&&typeof sv.ans==='object'){ans=clean(sv.ans);done=!!sv.done}
+let timer=0;
+const hexPale=h=>{const n=parseInt(h.slice(1),16);const f=x=>Math.round(x+(255-x)*.78);return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+const tcol=t=>`--t:${t.bg};--ti:${t.ink||'#211a1e'};--pale:${hexPale(t.bg)}`;
+const pimg=p=>`<span class="sp" role="img" aria-label="${esc(p.name)} 제품 사진" style="background-image:url(img/s/s${String(+p.img[0]).padStart(2,'0')}.webp);background-position:${+p.img[1]*25}% ${+p.img[2]/3*100}%"></span>`;
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+const bg=c=>{document.body.style.background=c||'';document.documentElement.style.background=c||''};
+function start(){bg();app.innerHTML=`<div class="wrap start"><img class="hero" src="img/hero.webp" alt="술상에 둘러앉은 동물 캐릭터들" onerror="this.hidden=true"><div><h1>나의 술 취향 카드</h1><p class="lead" style="margin-top:8px">오늘의 기분과 음식, 입맛을 알려 주세요. 2~3분이면 충분해요. 20장의 카드 중 내 카드를 뽑고 입맛에 맞는 술 3병을 추천받아 보세요.</p></div>
+<button class="btn" data-go="begin">만 19세 이상이에요, 카드 뽑기</button>${done?'<button class="btn alt" data-go="result">지난번에 뽑은 카드 보기</button>':Object.keys(ans).length?'<button class="btn alt" data-go="resume">하던 설문 이어서 하기</button>':''}<p class="small">${DB.length}가지 술 중에서 골라드려요. 고른 답변과 추천 결과는 통계용으로 저장하며, 이름과 연락처는 묻지 않아요.</p><button class="btn alt" id="stl" data-go="stats" hidden>참여 통계 보기</button></div>`;cap.then(c=>{const b=$('#stl');if(b&&c.edit)b.hidden=false})}
+const qs=()=>QUESTIONS.filter(q=>q.id==='detail'?!ans.group||ans.group.length:q.id==='menu'?!ans.food||ans.food.length:true);
+function options(q){if(q.id==='menu')return FOODS.filter(f=>(ans.food||[]).includes(f.k)).flatMap(f=>f.m.map(m=>({v:m.k,t:m.t})));if(q.id!=='detail')return q.o;return GROUPS.filter(g=>(ans.group||[]).includes(g.k)).flatMap(g=>g.a.map(c=>({v:c,t:AROMA[c],d:DETAIL[c]})))}
+let lock=false;
+function quiz(foc){bg();lock=false;const Q=qs();step=Math.max(0,Math.min(step,Q.length-1));const q=Q[step],o=options(q),sel=ans[q.id],two=o.length>5;
+ app.innerHTML=`<div class="wrap q"><div class="top"><button class="ic" data-go="back" aria-label="이전 질문"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bar" role="progressbar" aria-label="진행률" aria-valuenow="${step+1}" aria-valuemin="1" aria-valuemax="${Q.length}"><i style="width:${(step+1)/Q.length*100}%"></i></div><span class="num">${step+1} / ${Q.length}</span></div>
+ <h2 tabindex="-1" id="qh">${q.q}</h2><p class="hint">${[q.s,q.h].filter(Boolean).join(', ')}</p><div class="opts ${two?'two':''}">${o.map(x=>`<button class="op" data-v="${x.v}" aria-pressed="${!!(sel&&sel.includes(x.v))}">${x.t}${x.d?`<span>${x.d}</span>`:''}</button>`).join('')}<button class="op dk ${two&&o.length%2?'half':''}" data-v="?" aria-pressed="${!!(sel&&!sel.length)}">잘 모르겠음</button></div>${q.max?`<div class="next"><button class="btn" data-go="next" ${sel?'':'disabled'}>다음</button></div>`:''}</div>`;
+ scrollTo(0,0);if(foc)$('#qh').focus({preventScroll:true})}
+function pickOpt(v){if(lock)return;const q=qs()[step];
+ if(v==='?')ans[q.id]=[];
+ else if(q.max){let s=ans[q.id]||[];s=s.includes(v)?s.filter(x=>x!==v):s.length<q.max?[...s,v]:[...s.slice(1),v];ans[q.id]=s.length?s:undefined}
+ else ans[q.id]=[v];
+ if(q.id==='group'){const ok=GROUPS.filter(g=>(ans.group||[]).includes(g.k)).flatMap(g=>g.a);if(ans.detail){ans.detail=ans.detail.filter(c=>ok.includes(c));if(!ans.detail.length)delete ans.detail}}
+ if(q.id==='food'&&ans.menu)delete ans.menu;
+ save();
+ app.querySelectorAll('.op').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='?'?!!(ans[q.id]&&!ans[q.id].length):!!(ans[q.id]||[]).includes(b.dataset.v)));
+ const nb=$('[data-go=next]');if(nb)nb.disabled=!ans[q.id];
+ if(!q.max||v==='?'){lock=true;const at=q.id;timer=setTimeout(()=>{lock=false;if(qs()[step]&&qs()[step].id===at)next()},190)}}
+const save=()=>store.set({ans,done});
+function next(){lock=false;if(!ans[qs()[step].id])return;if(step<qs().length-1)go('q'+(step+2));else finish()}
+function back(){go(step>0?'q'+step:'start')}
+function finish(){done=true;save();record();fresh=true;bg();app.innerHTML=`<div class="wrap pull" role="status"><div class="pack"><b>취향<br>카드</b></div><h2 style="font-size:32px">카드를 뜯는 중…</h2></div>`;scrollTo(0,0);setTimeout(()=>go('result'),matchMedia('(prefers-reduced-motion:reduce)').matches?200:1500)}
+/* 응답 저장: 사람마다 문서 1개(responses/<id>)에 참여 기록을 쌓는다. 저장 전 기록은 기기에 두었다가 다시 보낸다 */
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const cap=(async()=>{try{if(!window.claude)return{};const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);return{db,uid:u?await u.id():null,edit:u?!!(await u.canEdit()):false}}catch(e){return{}}})();
+let pend=ls('soolpend1');if(!Array.isArray(pend))pend=[];let rec=ls('soolrec1'),syncing=Promise.resolve();
+const wait=n=>new Promise(y=>setTimeout(y,n));
+function queue(){pend=pend.filter(x=>x.rid!==rec.rid).concat(rec).slice(-30);ls('soolpend1',pend);ls('soolrec1',rec);syncing=syncing.then(sync)}
+const ENDPOINT='https://script.google.com/macros/s/AKfycbzUBs9lpC9jitbrK75f08CuNVbWX8uVS61h2xB8ivOtFfgTyj9K2eHe5le9SqBJxtTv/exec'; // 외부 공개용: 구글 시트 수집 주소(collect/Code.gs 배포 주소)
+async function sendSheet(){for(const x of pend.slice()){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({rid:x.rid,row:rowOf(x)}),signal:c.signal,keepalive:true});if(!r.ok||(await r.text())!=='ok')return;pend=pend.filter(y=>y!==x);ls('soolpend1',pend)}catch(e){return}finally{clearTimeout(t)}}}
+async function sync(){if(ENDPOINT&&!window.claude)return sendSheet();const{db,uid}=await cap;if(!db||!uid||!pend.length)return;const ref=db.doc('responses/'+uid);
+ for(let n=0;n<3;n++){try{const s=await ref.get();if(s.metadata&&s.metadata.fromCache){await wait(1500);continue}
+  const sent=pend.slice(),ids=sent.map(x=>x.rid),old=s.exists&&Array.isArray(s.data().list)?s.data().list:[];
+  await ref.set({list:old.filter(x=>!ids.includes(x.rid)).concat(sent).slice(-250)});
+  pend=pend.filter(x=>!sent.includes(x));ls('soolpend1',pend);return true}catch(e){if(e&&e.code!=='unavailable')return;await wait(1200)}}}
+function record(){const t0=+ls('soolt0')||0,sec=t0?Math.round((Date.now()-t0)/1000):null;rec={rid:Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:new Date().toISOString(),sec:sec&&sec<3600?sec:null,type:pickType(ans).id,ans:JSON.parse(JSON.stringify(ans)),picks:recommend(ans,DB).map(r=>r.p.id),clicks:[]};queue()}
+const tally=L=>{const o={};for(const x of L)o[x]=(o[x]||0)+1;return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+const hb=(t,n,max,tot,pic)=>`<div class="hb">${pic||''}<div><div class="ht"><span>${t}</span><b>${n}건 (${tot?Math.round(n/tot*100):0}%)</b></div><i><b style="width:${max?n/max*100:0}%"></b></i></div></div>`;
+let mine=true;
+const okRec=x=>x&&typeof x==='object'&&TYPES.some(t=>t.id===x.type)&&x.ans&&typeof x.ans==='object';
+const BK='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+async function stats(){bg('#FFF6D0');const head=`<div class="top"><button class="ic" data-go="start" aria-label="처음으로">${BK}</button><b>처음으로</b></div><h2 style="font-size:36px" tabindex="-1">참여 통계</h2>`;
+ const show=h=>{if(location.hash==='#stats')app.innerHTML=`<div class="wrap wide">${head}${h}</div>`};
+ show('<p>응답을 불러오는 중이에요…</p>');scrollTo(0,0);
+ const c=await Promise.race([cap,wait(12000).then(()=>({}))]);
+ if(!c.db||!c.edit){show('<p style="margin-top:12px">통계는 설문 주인의 계정으로 로그인한 설문 링크에서만 볼 수 있어요.</p>');return}
+ let docs;try{await syncing;docs=(await Promise.race([c.db.collection('responses').limit(1000).get(),wait(15000).then(()=>{throw 0})])).docs}catch(e){show('<p style="margin:12px 0">응답을 불러오지 못했어요.</p><button class="btn" data-go="restat">다시 불러오기</button>');return}
+ const all=[];for(const d of docs){const l=d.data().list;if(Array.isArray(l))for(const x of l)if(okRec(x))all.push({...x,me:d.id===c.uid})}
+ ST=all;draw()}
+let ST=[];
+const rows=()=>ST.filter(x=>mine||!x.me);
+const lab=(q,v)=>q.id==='menu'?(MENU(v)||{}).t:q.id==='detail'?AROMA[v]:(q.o.find(o=>o.v===v)||{}).t;
+function draw(){if(location.hash!=='#stats')return;const R=rows(),N=R.length,ty=Object.fromEntries(tally(R.map(x=>x.type))),T=TYPES.slice().sort((a,b)=>(ty[b.id]||0)-(ty[a.id]||0)),mx=Math.max(0,...Object.values(ty));
+ const secs=R.map(x=>x.sec).filter(x=>x>0).sort((a,b)=>a-b),md=secs.length?secs[secs.length>>1]:null;
+ const name=id=>esc((DB.find(p=>p.id===id)||{name:id}).name),pk=tally(R.flatMap(x=>Array.isArray(x.picks)?x.picks:[])).slice(0,10);
+ const clk=R.filter(x=>Array.isArray(x.clicks)&&x.clicks.length),ck=tally(clk.flatMap(x=>[...new Set(x.clicks)])).slice(0,10);
+ const day=Object.entries(Object.fromEntries(tally(R.map(x=>{const d=new Date(x.at);return isNaN(d)?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}).filter(Boolean)))).sort((a,b)=>b[0]<a[0]?-1:1).slice(0,14),dm=Math.max(0,...day.map(x=>x[1]));
+ const qh=QUESTIONS.map(q=>{const A=R.filter(x=>Array.isArray(x.ans[q.id]));const t=tally(A.flatMap(x=>x.ans[q.id].length?x.ans[q.id].filter(v=>lab(q,v)):['?']));const m=Math.max(0,...t.map(x=>x[1]));return`<section class="panel"><h2>${q.id==='detail'?'어떤 향이 특히 반가운가요?':q.id==='menu'?'오늘 당기는 메뉴는요?':q.q}</h2><p class="small">${A.length}건 응답${q.max?', 복수 선택':''}</p>${t.map(([v,n])=>hb(v==='?'?'잘 모르겠음':lab(q,v),n,m,A.length)).join('')||'<p>아직 응답이 없어요.</p>'}</section>`}).join('');
+ app.innerHTML=`<div class="wrap wide"><div class="top"><button class="ic" data-go="start" aria-label="처음으로">${BK}</button><b>처음으로</b></div><h2 style="font-size:36px">${N?`지금까지 ${N.toLocaleString('ko-KR')}번 참여했어요`:'아직 참여한 사람이 없어요'}</h2><p style="margin:6px 0 16px">${N?`가장 많은 유형은 ‘${T[0].n}’(${Math.round((ty[T[0].id]||0)/N*100)}%)예요. ${md?`설문에 걸린 시간은 보통 ${md>=60?Math.floor(md/60)+'분 ':''}${md%60}초, `:''}추천받은 뒤 구매처까지 누른 비율은 ${Math.round(clk.length/N*100)}%예요.`:'설문을 끝까지 마치면 여기에 바로 쌓여요.'}</p>
+ <div class="row" style="margin-bottom:18px"><button class="btn" data-go="restat">새로고침</button><button class="btn alt" data-go="mine">${mine?'내 시험 응답 빼고 보기':'내 응답도 포함해 보기'}</button><button class="btn alt" data-go="csv">엑셀용으로 복사</button></div><p class="small" id="cp" role="status"></p>
+ <div class="sg"><section class="panel full"><h2>유형별 참여</h2><div class="tg">${T.map(t=>hb(t.n,ty[t.id]||0,mx,N,`<img src="${timg(t)}" alt="" loading="lazy">`)).join('')}</div></section>
+ <section class="panel"><h2>많이 추천된 술</h2>${pk.map(([k,n])=>hb(name(k),n,pk[0][1],N)).join('')||'<p>아직 없어요.</p>'}</section><section class="panel"><h2>구매처를 많이 누른 술</h2>${ck.map(([k,n])=>hb(name(k),n,ck[0][1],N)).join('')||'<p>아직 없어요.</p>'}</section>
+ ${day.length?`<section class="panel full"><h2>날짜별 참여</h2>${day.map(([k,n])=>hb(k,n,dm,N)).join('')}</section>`:''}${qh}</div></div>`}
+const nm=id=>(DB.find(p=>p.id===id)||{name:id||''}).name;
+const rowOf=x=>[TYPES.find(t=>t.id===x.type).n,x.sec??'',...QUESTIONS.map(q=>Array.isArray(x.ans[q.id])?(x.ans[q.id].length?x.ans[q.id].map(v=>lab(q,v)||'').join(' / '):'잘 모르겠음'):''),...[0,1,2].map(i=>nm((x.picks||[])[i])),(x.clicks||[]).map(nm).join(' / ')];
+function tsv(){const H=['참여시각','유형','걸린시간(초)',...QUESTIONS.map(q=>q.id==='detail'?'상세 향':q.id==='menu'?'메뉴':q.q),'1순위','2순위','3순위','구매처 클릭'];
+ const f=v=>{v=String(v??'').replace(/[\t\r\n]+/g,' ');return/^[=+\-@]/.test(v)?"'"+v:v};
+ return[H,...rows().map(x=>[new Date(x.at).toLocaleString('ko-KR'),...rowOf(x)])].map(r=>r.map(f).join('\t')).join('\n')}
+const sure=()=>{const Q=qs();const n=Q.filter(q=>ans[q.id]&&ans[q.id].length).length;return Math.round(40+60*n/Q.length)};
+const timg=t=>`img/t/${t.id}.webp`;
+const card=(t,cls='',me)=>`<article class="card ${cls}" style="${tcol(t)}"><header><span>${t.n}</span>${me?`<span>취향 선명도 ${sure()}</span>`:''}</header><h1>${t.t}</h1><img class="pic" src="${timg(t)}" alt="${t.n} 일러스트"><p class="desc">${t.d}</p><div class="mv"><b>${t.m[0]}</b><span>${t.m[1]}</span></div><div class="mv"><b>약점</b><span>${t.w}</span></div><footer><span>나의 술 취향 카드</span><span>${t.id.slice(1)} / 20</span></footer></article>`;
+const LB={cat:'주종',price:'가격',ml:'용량',abv:'도수',aroma:'향',sweet:'단맛',acid:'신맛',bitter:'쓴맛',umami:'끝맛',body:'바디감',sparkle:'탄산',heat:'알코올감',finish:'여운',mood:'기분',who:'자리',crave:'당기는 맛',menu:'음식'};
+function why(r,n=4){const g=r.parts.filter(x=>x.s>=(['mood','who','crave','menu'].includes(x.k)?.66:.8)).sort((x,y)=>y.w*y.s-x.w*x.s).slice(0,n).map(x=>`<span>${LB[x.k]} ${['mood','who','crave','menu'].includes(x.k)?'궁합':'일치'}</span>`);
+ const miss=r.parts.filter(x=>x.s<.55&&['cat','price','abv','ml','sparkle'].includes(x.k)||x.k==='aroma'&&x.s<.3).map(x=>`<span class="no">${LB[x.k]} 다름</span>`);return(r.wild?'<span>모험 추천</span>':'')+g.join('')+miss.join('')}
+const pct=r=>r.W?`취향 일치 ${Math.round(r.s*100)}%`:'골라본 술';
+function result(){if(!done){go('start');return}const t=pickType(ans),R=recommend(ans,DB);bg(hexPale(t.bg));
+ const taste=[];for(const q of QUESTIONS){const s=ans[q.id]||[];if(s.length&&['mood','who','menu','crave','cat','price','abv','detail','group','sweet','body'].includes(q.id)&&!(q.id==='group'&&(ans.detail||[]).length)){const O=options(q);for(const v of s){const x=O.find(y=>y.v===v);if(x)taste.push(x.t)}}}
+ app.innerHTML=`<div class="wrap wide" style="${tcol(t)}"><div class="res"><section class="reshead">${card(t,fresh?'rv':'',1)}<div class="side"><h2>당신은 ‘${t.n}’ 카드예요</h2>${taste.length?`<div class="tags">${taste.map(x=>`<span>${x}</span>`).join('')}</div>`:'<p>아직 취향을 탐색 중이시네요. 두루 마시기 좋은 술로 시작해 보세요.</p>'}${map()}<div class="row"><button class="btn" data-go="img">카드 이미지 저장</button><button class="btn alt" data-go="copy">링크 복사</button></div><p class="small" id="cp" role="status"></p></div></section>
+ <section class="sec"><h2>이 카드가 고른 술 세 병</h2>${table()}<p>카드를 누르면 구매처를 볼 수 있어요.</p><div class="picks">${R.map((r,i)=>`<a class="pk" href="#p-${esc(r.p.id)}" style="${tcol(t)}"><div class="ph"><span class="rk">${i+1}순위</span>${pimg(r.p)}</div><div class="bd"><h3>${esc(r.p.name)}</h3><p class="small">${esc(r.p.legal_type||CATS[r.p.cat])}, ${r.p.abv}도, ${r.p.ml}ml</p><p class="pr">${won(r.p.price)}</p><div class="why"><span><b>${pct(r)}</b></span>${why(r,3)}</div><span class="go">구매처 보기</span></div></a>`).join('')}</div></section>
+ <div class="row"><button class="btn alt" data-go="types">20장 카드 모두 보기</button><button class="btn alt" data-go="again">처음부터 다시 뽑기</button></div></div>${COPYR}</div>`;fresh=false;scrollTo(0,0)}
+function table(){const m=menus(ans);if(!m.length)return'';return m.map(x=>`<p style="font-size:17px;font-weight:700">${x.t}, ${x.w}</p>`).join('')}
+function map(){const X=[['단맛','sweet'],['신맛','acid'],['쌉쌀함','bitter'],['묵직함','body'],['탄산','sparkle',2],['알코올감','heat'],['여운','finish']].filter(x=>(ans[x[1]]||[]).length);return X.length<2?'':`<div class="panel"><h2>내 입맛 지도</h2><div class="fl">${X.map(x=>{const v=parseFloat(ans[x[1]][0])/(x[2]||4)*100;return`<span>${x[0]}</span><i role="img" aria-label="${x[0]} ${Math.round(v)}%"><b style="width:${Math.max(4,v)}%"></b></i>`}).join('')}</div></div>`}
+const TX={watery:'물처럼 가벼움',silky:'매끈함',creamy:'크리미함',oily:'오일리함',waxy:'왁시함'};
+const KIND={online:'온라인 구매',pickup:'예약 후 매장 수령',official:'공식 홈페이지'};
+function product(id){const p=DB.find(x=>x.id===id);if(!p){go('start');return}const t=done?pickType(ans):TYPES[0],f=p.flavor||{};bg(hexPale(t.bg));
+ const R=done?recommend(ans,DB):[],i=R.findIndex(r=>r.p.id===id),r=i>=0?R[i]:null;
+ const ar=Object.entries(f.aroma||{}).filter(x=>x[1]>=.3&&AROMA[x[0]]).sort((x,y)=>y[1]-x[1]).slice(0,6);
+ const bars=[['단맛','sweet'],['신맛','acid'],['쓴맛','bitter'],['바디감','body'],['알코올감','heat'],['여운','finish']].filter(x=>f[x[1]]!=null);
+ const buy=(p.buy||[]).filter(b=>/^https?:/.test(b.url||''));const s=encodeURIComponent(p.name);
+ const rep=p.report_no&&p.report_status==='matched'?esc(p.report_no):p.report_status==='imported'?'수입 주류':p.report_status==='candidate'?'확인 중':'확인 안 됨';
+ app.innerHTML=`<div class="wrap wide"><div class="top"><button class="ic" data-go="${done?'result':'start'}" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>${done?'내 추천으로 돌아가기':'처음으로'}</b></div>
+ <div class="pd"><div class="stack"><div class="im">${r?`<span class="rk" style="border-radius:17px 0 14px 0">${i+1}순위</span>`:''}${pimg(p)}</div></div><div class="stack"><div><p>${esc([p.maker||p.brand,p.region||p.country].filter(Boolean).join(', '))}</p><h1>${esc(p.name)}</h1><p style="margin-top:8px">${esc(p.desc||'')}</p>${r?`<div class="why" style="margin-top:10px"><span><b>${pct(r)}</b></span>${why(r,6)}</div>`:''}</div>
+ <section class="panel"><h2>어디서 살까요?</h2><ul class="buy">${buy.map((b,j)=>`<li><a class="${j?'':'main'}" href="${url(b.url)}" target="_blank" rel="noopener"><span>${esc(b.name)}<em>${KIND[b.kind]||'구매 페이지'}</em></span><span>${b.price?won(b.price):'가격 보기'}</span></a></li>`).join('')}<li><a href="https://search.shopping.naver.com/search/all?query=${s}" target="_blank" rel="noopener"><span>네이버 쇼핑에서 검색</span><span>열기</span></a></li></ul>
+ <h2 style="margin-top:20px">오프라인 판매처</h2><ul class="buy">${(p.offline||[]).map(o=>`<li><a href="https://map.naver.com/p/search/${encodeURIComponent(((o.address||'').split(' ').slice(0,2).join(' ')+' '+o.name).trim())}" target="_blank" rel="noopener"><span>${esc(o.name)}<em>${esc(o.address||'')}</em></span><span>지도</span></a></li>`).join('')}<li><a href="https://map.naver.com/p/search/${encodeURIComponent(['takju','yakju','cheongju','pyakju','soju'].includes(p.cat)?'전통주 판매점':'주류 판매점')}" target="_blank" rel="noopener"><span>내 주변 ${['takju','yakju','cheongju','pyakju','soju'].includes(p.cat)?'전통주':'주류'} 판매점<em>방문 전 재고를 확인하세요</em></span><span>지도</span></a></li></ul></section>
+ <section class="panel"><h2>제품 정보</h2><dl><dt>식품유형</dt><dd>${esc(p.legal_type||CATS[p.cat])}</dd><dt>도수·용량</dt><dd>${p.abv}도, ${p.ml}ml</dd><dt>가격</dt><dd>${won(p.price)} <span class="small">(${esc(p.price_source||'')} ${esc(p.price_checked||'')} 확인)</span></dd><dt>제조사</dt><dd>${esc(p.maker||'확인 안 됨')}</dd>${p.ingredients&&!/참조/.test(p.ingredients)?`<dt>원재료</dt><dd>${esc(p.ingredients)}</dd>`:''}<dt>품목제조보고</dt><dd>${rep}</dd></dl></section>
+ <section class="panel"><h2>맛과 향</h2>${ar.length?`<p style="margin-bottom:12px">${ar.map(x=>AROMA[x[0]]).join(', ')}${TX[f.texture]?`. 질감은 ${TX[f.texture]}`:''}</p>`:''}<div class="fl">${bars.map(b=>`<span>${b[0]}</span><i role="img" aria-label="${b[0]} 4점 중 ${f[b[1]]}"><b style="width:${Math.max(4,f[b[1]]/4*100)}%"></b></i>`).join('')}</div><p class="small" style="margin-top:12px">근거: ${esc(p.flavor_basis||'')}</p></section></div></div>${COPYR}</div>`;scrollTo(0,0)}
+function types(){const me=done?pickType(ans).id:'';bg();app.innerHTML=`<div class="wrap wide"><div class="top"><button class="ic" data-go="${done?'result':'start'}" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>${done?'내 카드로':'처음으로'}</b></div><h2 style="font-size:36px">술 취향 카드 20장</h2><div class="dex">${TYPES.map(t=>`<button class="dx ${t.id===me?'me':''}" style="${tcol(t)}" data-t="${t.id}"><img class="pic" src="${timg(t)}" alt="" loading="lazy"><b>${t.t}</b><span class="small">${t.id===me?'내 카드':t.n}</span></button>`).join('')}</div></div>`;scrollTo(0,0)}
+const load=s=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src=s});
+async function makeImg(){const t=pickType(ans),R=recommend(ans,DB),W=900,H=1500,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');await document.fonts.ready;
+ const D='"Black Han Sans","Malgun Gothic",sans-serif',B='"IBM Plex Sans KR","Malgun Gothic",sans-serif',ink='#211a1e',ti=t.ink||ink;
+ const rr=(a,b,w,h,r,f,s)=>{x.beginPath();x.roundRect(a,b,w,h,r);if(f){x.fillStyle=f;x.fill()}if(s){x.strokeStyle=ink;x.lineWidth=s;x.stroke()}};
+ const wrap=(s,f,a,b,mw,lh)=>{x.font=f;let l='';for(const w of s.split(' ')){const n=l?l+' '+w:w;if(x.measureText(n).width>mw&&l){x.fillText(l,a,b);b+=lh;l=w}else l=n}x.fillText(l,a,b);return b+lh};
+ rr(0,0,W,H,0,hexPale(t.bg));rr(30,30,W-60,H-60,44,t.bg,8);x.fillStyle=ti;x.font='700 30px '+B;x.fillText(t.n,76,96);x.textAlign='right';x.fillText(t.id.slice(1)+' / 20',W-76,96);x.textAlign='left';
+ let y=wrap(t.t,'56px '+D,74,164,W-150,62)-20;
+ const ph=640;x.save();x.beginPath();x.roundRect(74,y,W-148,ph,26);x.clip();x.fillStyle='#fff';x.fillRect(74,y,W-148,ph);try{const i=await load(timg(t)),k=Math.max((W-148)/i.width,ph/i.height);x.drawImage(i,74+(W-148-i.width*k)/2,y+(ph-i.height*k)/2,i.width*k,i.height*k)}catch(e){}x.restore();rr(74,y,W-148,ph,26,0,6);y+=ph+22;
+ x.font='30px '+B;const ty=y;rr(74,y,W-148,190,26,'#fff',6);x.fillStyle=ink;wrap(t.d,'500 29px '+B,104,ty+52,W-210,42);y+=214;
+ const cw=(W-148-32)/3,ch=H-y-84;for(let j=0;j<R.length;j++){const p=R[j].p,a=74+j*(cw+16);rr(a,y,cw,ch,22,'#fff',5);x.save();x.beginPath();x.roundRect(a+3,y+3,cw-6,ch-6,20);x.clip();try{const i=await load('img/s/s'+String(p.img[0]).padStart(2,'0')+'.webp'),sz=Math.min(cw-20,ch-100),cc=i.width/5;x.drawImage(i,p.img[1]*cc,p.img[2]*cc,cc,cc,a+(cw-sz)/2,y+12+(ch-104-sz)/2,sz,sz)}catch(e){}x.fillStyle=ink;x.font='700 23px '+B;let nm=p.name;while(x.measureText(nm).width>cw-32&&nm.length>3)nm=nm.slice(0,-2)+'…';x.fillText(nm,a+16,y+ch-58);x.font='21px '+B;x.fillText(won(p.price),a+16,y+ch-24);x.restore();x.fillStyle='#E5352B';x.beginPath();x.roundRect(a,y,92,40,[22,0,14,0]);x.fill();x.fillStyle='#fff';x.font='24px '+D;x.fillText((j+1)+'순위',a+18,y+29)}
+ return c.toDataURL('image/jpeg',.9)}
+async function showImg(){dlg.innerHTML='<div class="dl"><p>카드를 그리는 중…</p></div>';dlg.showModal();try{const u=await makeImg();dlg.innerHTML=`<div class="dl"><img class="out" src="${u}" alt="내 술 취향 카드 이미지"><p>이미지를 길게 누르거나 오른쪽 클릭해 저장하세요.</p><button class="btn alt" data-go="close">닫기</button></div>`}catch(e){dlg.innerHTML='<div class="dl"><p>이미지를 만들지 못했어요. 화면을 캡처해 주세요.</p><button class="btn alt" data-go="close">닫기</button></div>'}}
+const A={begin(){try{localStorage.setItem('soolt0',Date.now())}catch(e){}ans={};done=false;save();go('q1')},resume(){const i=qs().findIndex(q=>!ans[q.id]);go('q'+((i<0?qs().length-1:i)+1))},again(){A.begin()},back,next,start:()=>go('start'),result:()=>go('result'),types:()=>go('types'),stats:()=>go('stats'),restat:()=>stats(),mine(){mine=!mine;draw()},async csv(){try{await navigator.clipboard.writeText(tsv());$('#cp').textContent='복사했어요. 엑셀이나 구글 시트의 빈 시트에 붙여 넣으세요.'}catch(e){$('#cp').textContent='복사하지 못했어요. 다시 눌러 주세요.'}},img:showImg,close:()=>dlg.close(),
+ async copy(){const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);$('#cp').textContent='링크를 복사했어요. 친구에게 보내보세요.'}catch(e){$('#cp').textContent=u}}};
+document.addEventListener('click',e=>{const bl=e.target.closest('.buy a');if(bl&&rec&&done&&location.hash.startsWith('#p-')){const id=decodeURIComponent(location.hash.slice(3));if(!rec.clicks.includes(id)){rec.clicks.push(id);queue()}}
+ const b=e.target.closest('[data-go],[data-v],[data-t]');if(e.target===dlg){dlg.close();return}if(!b)return;if(b.dataset.go)A[b.dataset.go]&&A[b.dataset.go]();else if(b.dataset.v)pickOpt(b.dataset.v);else{const t=TYPES.find(x=>x.id===b.dataset.t);dlg.innerHTML=`<div class="dl">${card(t)}<button class="btn alt" data-go="close">닫기</button></div>`;dlg.showModal()}});
+function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='stats')stats();else if(h.startsWith('p-'))product(h.slice(2));else start()}
+addEventListener('hashchange',route);
+fetch('products.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="wrap start"><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div>'});
+}
+</script></body></html>
