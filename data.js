@@ -99,6 +99,11 @@ const QUESTIONS=[
  {id:'sparkle',q:'탄산은 어떠세요?',o:[opt('0','없는 게 좋아요','스틸'),opt('1','살짝 간질간질하게','세미스파클링'),opt('2','톡톡 터지게','스파클링')]},
  {id:'heat',q:'목을 넘어갈 때 알코올 느낌은?',o:[opt('0.6','술인 줄 모르게'),opt('2','가슴이 따뜻해지게'),opt('3.6','화끈하게')]},
  {id:'finish',q:'여운은 어느 쪽이 좋으세요?',o:[opt('0.7','짧고 깔끔하게','단순한 맛'),opt('2','적당히 머무르게'),opt('3.6','길고 겹겹이','복합적인 맛')]}];
+// 코스: ids에 적힌 문항만 묻는다
+const COURSES=[
+ {k:'quick',t:'간단하게 찾고 싶어요',m:'30초',ids:['mood','food','cat','price','abv','group','sweet']},
+ {k:'mid',t:'술에 대한 관심이 많아요',m:'1분',ids:['mood','who','food','menu','crave','cat','price','abv','group','detail','sweet','body','sparkle']},
+ {k:'full',t:'다양한 질문을 받아볼래요',m:'2분',ids:QUESTIONS.map(q=>q.id)}];
 // 취향 유형: a=향, r=구조 목표값, c=주종 가중, bg=카드색, ink=글자색
 const TYPES=[
  {id:'t01',bg:'#ead36c',t:'상큼은 못 참지, 기포 폭죽단',n:'톡 쏘는 수달',d:'첫 모금에 눈이 번쩍 떠져야 "아, 마셨다" 싶은 타입. 레몬 한 조각과 톡톡 터지는 기포면 월요일도 금요일이 됩니다.',m:['레몬 폭죽','시트러스 향이 터지면 기분이 두 배'],w:'미지근한 술',a:{citrus:1,blossom:.3},r:{acid:3.6,sparkle:2,body:.6,sweet:1.5},c:{etc:.5,fruit:.4}},

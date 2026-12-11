@@ -87,11 +87,12 @@ function typeScores(a){
     s+=r/Math.max(n,3)*3.2;
     if(has(a,'cat')){const b=Math.max(...a.cat.map(c=>t.c[c]||0));s+=b*1.1/Math.sqrt(a.cat.length)}
     if(t.id==='t18'&&v.abv===4&&v.heat>3)s+=.7;
+    if(!has(a,'detail'))s+=hash(JSON.stringify(a.mood||0)+(a.food||'')+(a.group||'')+(a.abv||'')+(a.cat||'')+t.id)*.4; // 상세 향을 모르면 비슷한 유형 중 하나를 고른다
     return{t,s:s+(TYPE_BIAS[t.id]||0)}})}
 const TYPE_BIAS={t18:.75,t19:.8,t01:.5,t02:.4,t05:.4,t03:.4,t04:.35,t09:.2,t15:.15,t12:.15,t13:-.2,t17:-.2,t07:-.15,t08:-.15,t06:-.12,t11:-.1};
 function pickType(a){
-  const unk=QUESTIONS.filter(q=>q.s!=='오늘의 나'&&!has(a,q.id)).length;
+  const asked=QUESTIONS.filter(q=>q.s!=='오늘의 나'&&Array.isArray(a[q.id])),unk=asked.filter(q=>!has(a,q.id)).length;
   const S=typeScores(a).sort((x,y)=>y.s-x.s);
-  if(unk>=9||S[0].s<.75)return TYPES[19];
+  if(!asked.length||unk/asked.length>=.64||S[0].s<.75)return TYPES[19];
   return S[0].t}
 if(typeof module!=='undefined')module.exports={recommend,pickType,typeScores,scoreProduct};
