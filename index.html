@@ -3,7 +3,7 @@
 <title>나의 술 취향 카드</title>
 <meta name="claude:search" content="한국어 주류 취향 설문. 오늘의 기분과 음식, 맛 취향을 묻는 객관식 질문에 답하면 20종의 캐릭터 카드 중 내 술 취향 유형을 뽑고, 실제 판매 중인 술을 1·2·3순위로 추천한다. 트레이딩 카드 게임처럼 꾸민 노란색 화면, 제품별 구매처 안내 포함. 술 추천 테스트, 주류 심리테스트, 전통주·위스키 추천.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="나의 술 취향 카드"><meta property="og:description" content="오늘의 기분과 음식, 입맛으로 내 술 카드를 뽑고 나에게 맞는 술 3병을 추천받아 보세요."><meta property="og:image" content="https://yunbery86.github.io/img/og.jpg"><meta property="og:url" content="https://yunbery86.github.io/"><meta property="og:type" content="website">
+<meta property="og:title" content="나의 술 취향 카드"><meta property="og:description" content="오늘의 기분과 음식, 입맛으로 내 술 카드를 뽑고 나에게 맞는 술 3병을 추천받아 보세요."><meta property="og:image" content="https://yunbery86.github.io/img/og2.jpg"><meta property="og:url" content="https://yunbery86.github.io/"><meta property="og:type" content="website">
 <meta name="description" content="1~2분이면 내 입맛에 맞는 술 3병을 찾아드려요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -112,7 +112,7 @@ const tcol=t=>`--t:${t.bg};--ti:${t.ink||'#211a1e'};--pale:${hexPale(t.bg)}`;
 const pimg=p=>`<span class="sp" role="img" aria-label="${esc(p.name)} 제품 사진" style="background-image:url(img/s/s${String(+p.img[0]).padStart(2,'0')}.webp);background-position:${+p.img[1]*25}% ${+p.img[2]/3*100}%"></span>`;
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 const bg=c=>{document.body.style.background=c||'';document.documentElement.style.background=c||''};
-function start(){bg();app.innerHTML=`<div class="wrap start"><img class="hero" src="img/hero.webp" alt="술상에 둘러앉은 동물 캐릭터들" onerror="this.hidden=true"><div><h1>나의 술 취향 카드</h1><p class="lead" style="margin-top:8px">오늘의 기분과 음식, 입맛을 알려 주세요. 2~3분이면 충분해요. 20장의 카드 중 내 카드를 뽑고 입맛에 맞는 술 3병을 추천받아 보세요.</p></div>
+function start(){bg();app.innerHTML=`<div class="wrap start"><img class="hero" src="img/hero2.webp" alt="술병과 술잔이 놓인 상에 둘러앉아 술 그림 카드를 든 동물 캐릭터들" onerror="this.hidden=true"><div><h1>나의 술 취향 카드</h1><p class="lead" style="margin-top:8px">오늘의 기분과 음식, 입맛을 알려 주세요. 2~3분이면 충분해요. 20장의 카드 중 내 카드를 뽑고 입맛에 맞는 술 3병을 추천받아 보세요.</p></div>
 <button class="btn" data-go="begin">만 19세 이상이에요, 카드 뽑기</button>${done?'<button class="btn alt" data-go="result">지난번에 뽑은 카드 보기</button>':Object.keys(ans).length?'<button class="btn alt" data-go="resume">하던 설문 이어서 하기</button>':''}<p class="small">${DB.length}가지 술 중에서 골라드려요. 고른 답변과 추천 결과는 통계용으로 저장하며, 이름과 연락처는 묻지 않아요.</p><button class="btn alt" id="stl" data-go="stats" hidden>참여 통계 보기</button></div>`;cap.then(c=>{const b=$('#stl');if(b&&c.edit)b.hidden=false})}
 const qs=()=>QUESTIONS.filter(q=>q.id==='detail'?!ans.group||ans.group.length:q.id==='menu'?!ans.food||ans.food.length:true);
 function options(q){if(q.id==='menu')return FOODS.filter(f=>(ans.food||[]).includes(f.k)).flatMap(f=>f.m.map(m=>({v:m.k,t:m.t})));if(q.id!=='detail')return q.o;return GROUPS.filter(g=>(ans.group||[]).includes(g.k)).flatMap(g=>g.a.map(c=>({v:c,t:AROMA[c],d:DETAIL[c]})))}
