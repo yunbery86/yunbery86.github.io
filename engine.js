@@ -41,6 +41,9 @@ function scoreProduct(p,a){
   if(has(a,'finish'))add('finish',4,f.finish==null?.4:near(+a.finish[0],(f.finish+(f.complexity==null?f.finish:f.complexity))/2,3.2),1);
   const ctx=(id,w,L)=>{if(has(a,id)){const vs=pickV(L,a[id]);if(vs.length)add(id,w,vs.reduce((t,v)=>t+fit(p,v),0)/vs.length,1)}};
   ctx('mood',8,MOODS);ctx('who',6,WHOS);ctx('crave',6,CRAVES);
+  for(const k in VIBES)ctx(k,{serve:6,dessert:5,fruit:5,scent:5,role:3}[k]||4,VIBES[k]);
+  const okOrigin=!has(a,'origin')||a.origin.some(k=>k==='etc'?!Object.values(REGION).flat().includes(p.country):REGION[k].includes(p.country));
+  if(has(a,'origin'))add('origin',14,+okOrigin);
   const ms=menus(a);if(ms.length)add('menu',14,ms.reduce((t,v)=>t+fit(p,v),0)/ms.length,1);
   else if(has(a,'food')){const F=pickV(FOODS,a.food)[0];if(F)add('menu',7,F.m.reduce((t,v)=>t+fit(p,v),0)/F.m.length*1.2>1?1:F.m.reduce((t,v)=>t+fit(p,v),0)/F.m.length*1.2,1)}
   const W=parts.reduce((n,x)=>n+x.w,0);
@@ -48,6 +51,7 @@ function scoreProduct(p,a){
   // 꼭 지켜야 할 조건(주종·예산 상한·탄산)을 어기면 순위를 크게 낮춘다. 조건에 맞는 술이 모자랄 때만 올라온다
   let pen=0;
   if(has(a,'cat')&&!a.cat.includes(p.cat))pen+=.35;
+  if(!okOrigin)pen+=.12;
   if(has(a,'price')){const hi=rng(a.price[0])[1];if(p.price>hi*1.03)pen+=.2+Math.min(.4,(p.price/hi-1)*.4)}
   else if(p.price>70000&&!(has(a,'who')&&a.who[0]==='gift'))pen+=Math.min(.2,Math.log(p.price/70000)*.1); // 예산을 안 골랐으면 지나치게 비싼 술은 뒤로
   if(has(a,'sparkle')&&(+a.sparkle[0]>0)!==((f.sparkle||0)>0))pen+=.2;
@@ -79,6 +83,7 @@ function typeScores(a){
   if(has(a,'umami')&&a.umami[0]==='mineral')w.earth=Math.max(w.earth||0,.7);
   if(has(a,'body')&&/creamy/.test(a.body[0]))w.dairy=Math.max(w.dairy||0,.35);
   if(has(a,'mood'))for(const m of pickV(MOODS,a.mood))for(const c of m.a||[])w[c]=Math.max(w[c]||0,.15);
+  for(const[k,x]of[['fruit',.3],['scent',.3],['dessert',.2],['coffee',.2],['weather',.12]])if(has(a,k))for(const m of pickV(VIBES[k],a[k]))for(const c of m.a||[])w[c]=Math.max(w[c]||0,x);
   return TYPES.map(t=>{
     if(t.id==='t20')return{t,s:-1};
     let s=0,top=0;for(const c in t.a){const x=(w[c]||0)*t.a[c];top=Math.max(top,x);s+=x*.35}

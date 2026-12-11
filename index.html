@@ -95,7 +95,7 @@ dialog img.out{width:100%;border-radius:18px;display:block}.dl{display:grid;gap:
 </style></head><body>
 <main id="app"><div class="wrap start"><h1>나의 술 취향 카드</h1><p>불러오는 중이에요…</p></div></main>
 <dialog id="dlg"></dialog>
-<script src="data.js?v=1796966368"></script><script src="engine.js?v=1796966368"></script>
+<script src="data.js?v=1796966846"></script><script src="engine.js?v=1796966846"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -144,7 +144,7 @@ let pend=ls('soolpend1');if(!Array.isArray(pend))pend=[];let rec=ls('soolrec1'),
 const wait=n=>new Promise(y=>setTimeout(y,n));
 function queue(){pend=pend.filter(x=>x.rid!==rec.rid).concat(rec).slice(-30);ls('soolpend1',pend);ls('soolrec1',rec);syncing=syncing.then(sync)}
 const ENDPOINT='https://script.google.com/macros/s/AKfycbzUBs9lpC9jitbrK75f08CuNVbWX8uVS61h2xB8ivOtFfgTyj9K2eHe5le9SqBJxtTv/exec'; // 외부 공개용: 구글 시트 수집 주소(collect/Code.gs 배포 주소)
-async function sendSheet(){for(const x of pend.slice()){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({rid:x.rid,row:rowOf(x)}),signal:c.signal,keepalive:true});if(!r.ok||(await r.text())!=='ok')return;pend=pend.filter(y=>y!==x);ls('soolpend1',pend)}catch(e){return}finally{clearTimeout(t)}}}
+async function sendSheet(){for(const x of pend.slice()){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const R=rowOf(x),post=async row=>{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({rid:x.rid,row}),signal:c.signal,keepalive:true});return r.ok?r.text():''};let z=await post(R);if(z==='no')z=await post(R.slice(0,26));if(z!=='ok')return; /* 시트 코드가 예전 것이면 처음 20문항까지만 보낸다 */ pend=pend.filter(y=>y!==x);ls('soolpend1',pend)}catch(e){return}finally{clearTimeout(t)}}}
 async function sync(){if(ENDPOINT&&!window.claude)return sendSheet();const{db,uid}=await cap;if(!db||!uid||!pend.length)return;const ref=db.doc('responses/'+uid);
  for(let n=0;n<3;n++){try{const s=await ref.get();if(s.metadata&&s.metadata.fromCache){await wait(1500);continue}
   const sent=pend.slice(),ids=sent.map(x=>x.rid),old=s.exists&&Array.isArray(s.data().list)?s.data().list:[];
@@ -179,15 +179,16 @@ function draw(){if(location.hash!=='#stats')return;const R=rows(),N=R.length,ty=
  <section class="panel"><h2>많이 추천된 술</h2>${pk.map(([k,n])=>hb(name(k),n,pk[0][1],N)).join('')||'<p>아직 없어요.</p>'}</section><section class="panel"><h2>구매처를 많이 누른 술</h2>${ck.map(([k,n])=>hb(name(k),n,ck[0][1],N)).join('')||'<p>아직 없어요.</p>'}</section>
  ${day.length?`<section class="panel full"><h2>날짜별 참여</h2>${day.map(([k,n])=>hb(k,n,dm,N)).join('')}</section>`:''}${qh}</div></div>`}
 const nm=id=>(DB.find(p=>p.id===id)||{name:id||''}).name;
-const rowOf=x=>[TYPES.find(t=>t.id===x.type).n,x.sec??'',...QUESTIONS.map(q=>Array.isArray(x.ans[q.id])?(x.ans[q.id].length?x.ans[q.id].map(v=>lab(q,v)||'').join(' / '):'잘 모르겠음'):''),...[0,1,2].map(i=>nm((x.picks||[])[i])),(x.clicks||[]).map(nm).join(' / ')];
-function tsv(){const H=['참여시각','유형','걸린시간(초)',...QUESTIONS.map(q=>q.id==='detail'?'상세 향':q.id==='menu'?'메뉴':q.q),'1순위','2순위','3순위','구매처 클릭'];
+const cell=(x,id)=>{const q=QUESTIONS.find(y=>y.id===id),v=x.ans[id];return Array.isArray(v)?(v.length?v.map(y=>lab(q,y)||'').join(' / '):'잘 모르겠음'):''};
+const rowOf=x=>[TYPES.find(t=>t.id===x.type).n,x.sec??'',...COL1.map(k=>cell(x,k)),...[0,1,2].map(i=>nm((x.picks||[])[i])),(x.clicks||[]).map(nm).join(' / '),(COURSES.find(c=>c.k===x.mode)||{t:''}).t,...COL2.map(k=>cell(x,k))];
+function tsv(){const H=['참여시각',...SHEET_HEAD];
  const f=v=>{v=String(v??'').replace(/[\t\r\n]+/g,' ');return/^[=+\-@]/.test(v)?"'"+v:v};
  return[H,...rows().map(x=>[new Date(x.at).toLocaleString('ko-KR'),...rowOf(x)])].map(r=>r.map(f).join('\t')).join('\n')}
 const sure=()=>{const Q=qs();const n=Q.filter(q=>ans[q.id]&&ans[q.id].length).length;return Math.round(40+60*n/QUESTIONS.length)};
 const timg=t=>`img/t/${t.id}.webp`;
 const card=(t,cls='',me)=>`<article class="card ${cls}" style="${tcol(t)}"><header><span>${t.n}</span>${me?`<span>취향 선명도 ${sure()}</span>`:''}</header><h1>${t.t}</h1><img class="pic" src="${timg(t)}" alt="${t.n} 일러스트"><p class="desc">${t.d}</p><div class="mv"><b>${t.m[0]}</b><span>${t.m[1]}</span></div><div class="mv"><b>약점</b><span>${t.w}</span></div><footer><span>나의 술 취향 카드</span><span>${t.id.slice(1)} / 20</span></footer></article>`;
-const LB={cat:'주종',price:'가격',ml:'용량',abv:'도수',aroma:'향',sweet:'단맛',acid:'신맛',bitter:'쓴맛',umami:'끝맛',body:'바디감',sparkle:'탄산',heat:'알코올감',finish:'여운',mood:'기분',who:'자리',crave:'당기는 맛',menu:'음식'};
-function why(r,n=4){const g=r.parts.filter(x=>x.s>=(['mood','who','crave','menu'].includes(x.k)?.66:.8)).sort((x,y)=>y.w*y.s-x.w*x.s).slice(0,n).map(x=>`<span>${LB[x.k]} ${['mood','who','crave','menu'].includes(x.k)?'궁합':'일치'}</span>`);
+const LB={cat:'주종',price:'가격',ml:'용량',abv:'도수',aroma:'향',sweet:'단맛',acid:'신맛',bitter:'쓴맛',umami:'끝맛',body:'바디감',sparkle:'탄산',heat:'알코올감',finish:'여운',mood:'기분',who:'자리',crave:'당기는 맛',menu:'음식',place:'장소',weather:'계절',why:'이유',role:'술자리',serve:'마시는 법',coffee:'커피 취향',dessert:'디저트 취향',fruit:'과일 취향',scent:'좋아하는 냄새',origin:'나라'};const SOFT=['mood','who','crave','menu',...Object.keys(VIBES)];
+function why(r,n=4){const g=r.parts.filter(x=>x.s>=(SOFT.includes(x.k)?.66:.8)).sort((x,y)=>y.w*y.s-x.w*x.s).slice(0,n).map(x=>`<span>${LB[x.k]} ${SOFT.includes(x.k)?'궁합':'일치'}</span>`);
  const miss=r.parts.filter(x=>x.s<.55&&['cat','price','abv','ml','sparkle'].includes(x.k)||x.k==='aroma'&&x.s<.3).map(x=>`<span class="no">${LB[x.k]} 다름</span>`);return(r.wild?'<span>모험 추천</span>':'')+g.join('')+miss.join('')}
 const pct=r=>r.W?`취향 일치 ${Math.round(r.s*100)}%`:'골라본 술';
 function result(){if(!done){go('start');return}const t=pickType(ans),R=recommend(ans,DB);bg(hexPale(t.bg));
@@ -230,6 +231,6 @@ document.addEventListener('click',e=>{const bl=e.target.closest('.buy a');if(bl&
  const b=e.target.closest('[data-go],[data-v],[data-t]');if(e.target===dlg){dlg.close();return}if(!b)return;if(b.dataset.go)A[b.dataset.go]&&A[b.dataset.go]();else if(b.dataset.v)pickOpt(b.dataset.v);else{const t=TYPES.find(x=>x.id===b.dataset.t);dlg.innerHTML=`<div class="dl">${card(t)}<button class="btn alt" data-go="close">닫기</button></div>`;dlg.showModal()}});
 function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='stats')stats();else if(h.startsWith('p-'))product(h.slice(2));else start()}
 addEventListener('hashchange',route);
-fetch('products.json?v=1796966368').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="wrap start"><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div>'});
+fetch('products.json?v=1796966846').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="wrap start"><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div>'});
 }
 </script></body></html>

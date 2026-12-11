@@ -76,11 +76,75 @@ const CRAVES=[
  {k:'nutty',t:'고소한 것',a:['nut','grain','roast','yeast'],f:{body:2.4,umami:2},c:{takju:.6,yakju:.5,whisky:.4,soju:.4}},
  {k:'fatty',t:'기름진 것',a:['citrus','herb','grain'],f:{acid:2.6,heat:2.4,sweet:.6},c:{soju:.7,spirit:.5,fruit:.4}},
  {k:'plain',t:'담백한 것',a:['earth','grain','orchard'],f:{body:1,sweet:.8,finish:1.2},c:{cheongju:.8,yakju:.7,soju:.4}}];
+// 생활 속 취향 문항. a·f·c·abv·ml·price 뜻은 위와 같다
+const VIBES={
+ place:[
+  {k:'home',t:'우리 집 소파',d:'편한 옷 입고 느긋하게',f:{heat:1.2,body:2},c:{takju:.5,fruit:.5,etc:.5,yakju:.4,liqueur:.4},price:[0,50000]},
+  {k:'dine',t:'분위기 좋은 식당',d:'음식과 함께 근사하게',f:{acid:2.2,finish:2.4,complexity:2.4},c:{fruit:.9,cheongju:.6,yakju:.6}},
+  {k:'camp',t:'캠핑장이나 야외',d:'불 피우고 하늘 보면서',a:['smoke','citrus','caramel','toastoak'],f:{heat:2.4},c:{whisky:.7,etc:.7,soju:.5}},
+  {k:'bar',t:'조용한 바',d:'낮은 조명과 음악',a:['toastoak','herb','vanilla','dried'],f:{finish:3.2,complexity:3},c:{whisky:.9,brandy:.8,spirit:.8,liqueur:.4},abv:[20,60]},
+  {k:'trip',t:'여행지',d:'그 동네 술을 찾아서',a:['tropical','grain','berry','orchard'],c:{takju:.6,yakju:.7,soju:.6,fruit:.5}}],
+ weather:[
+  {k:'spring',t:'꽃 피는 봄날',a:['whiteflower','blossom','redflower','stone'],f:{body:1.4,sweet:2},c:{yakju:.5,fruit:.5,cheongju:.4}},
+  {k:'summer',t:'쨍한 한여름',a:['citrus','tropical','herb'],f:{sparkle:2,acid:2.8,body:1},c:{etc:.8,fruit:.5,spirit:.4}},
+  {k:'rain',t:'비 오는 날',a:['grain','dairy','yeast','earth'],f:{body:2.4,acid:1.8},c:{takju:1,yakju:.4}},
+  {k:'fall',t:'선선한 가을밤',a:['dried','orchard','nut','honey'],f:{finish:2.8,body:2.6},c:{brandy:.6,yakju:.6,fruit:.5,soju:.4}},
+  {k:'snow',t:'눈 내리는 겨울',a:['sweetspice','caramel','toastoak','cocoa'],f:{heat:2.6,body:3},c:{whisky:.7,cheongju:.5,soju:.5,brandy:.6}}],
+ why:[
+  {k:'taste',t:'새로운 맛과 향이 궁금해서',f:{complexity:3.4,finish:3},c:{whisky:.5,brandy:.5,spirit:.5,yakju:.4}},
+  {k:'people',t:'사람들과 어울리고 싶어서',f:{sparkle:1,heat:1.2},c:{takju:.7,etc:.6,soju:.5,fruit:.4},ml:[500,2000]},
+  {k:'rest',t:'하루를 편히 마무리하려고',a:['honey','vanilla','grain'],f:{body:2.4,heat:1},c:{yakju:.5,whisky:.4,fruit:.4},ml:[0,500]},
+  {k:'party',t:'특별한 날을 기념하려고',a:['berry','redflower','citrus'],f:{sparkle:1.6,finish:2.6},c:{fruit:.8,brandy:.4,whisky:.4},price:[30000,9999999]},
+  {k:'meal',t:'음식을 더 맛있게 먹으려고',f:{acid:2.2,sweet:1,umami:2},c:{fruit:.6,cheongju:.8,yakju:.8,takju:.4}}],
+ role:[
+  {k:'mood',t:'흥을 돋우는 분위기 메이커',a:['tropical','citrus'],f:{sparkle:1.6,sweet:2},c:{etc:.7,spirit:.5,takju:.4}},
+  {k:'ear',t:'이야기를 잘 들어주는 사람',a:['grain','honey','hay'],f:{body:2,heat:1},c:{yakju:.7,cheongju:.6}},
+  {k:'critic',t:'향부터 맡는 맛 평론가',f:{complexity:3.5,finish:3.4},c:{whisky:.6,brandy:.6,fruit:.5}},
+  {k:'cook',t:'안주를 챙기는 사람',f:{umami:2.4,acid:2},c:{yakju:.6,takju:.6,fruit:.4,cheongju:.5}},
+  {k:'sip',t:'한 잔으로 오래 즐기는 사람',f:{finish:3.2,sweet:2},c:{brandy:.6,liqueur:.6,whisky:.6},ml:[0,500]}],
+ serve:[
+  {k:'cold',t:'차갑게 식혀서',a:['citrus','orchard','whiteflower'],f:{acid:2.4,body:1.4},c:{cheongju:.7,fruit:.7,yakju:.7,takju:.6,etc:.5},abv:[0,20]},
+  {k:'rock',t:'얼음을 넣어서',f:{body:2.6,heat:2.2},c:{whisky:.9,soju:.7,liqueur:.7,spirit:.5},abv:[16,60]},
+  {k:'neat',t:'상온 그대로',f:{finish:3.2,complexity:3},c:{whisky:.8,brandy:.9,soju:.5,fruit:.4}},
+  {k:'warm',t:'따뜻하게 데워서',a:['grain','dried','sweetspice'],f:{umami:2.6,body:2.2,sparkle:0},c:{cheongju:1,yakju:.9,pyakju:.6}},
+  {k:'mix',t:'탄산수나 음료에 섞어서',a:['citrus','herb','tropical'],c:{spirit:1,whisky:.6,liqueur:.8,soju:.5},abv:[14,60]}],
+ coffee:[
+  {k:'black',t:'진한 에스프레소',a:['roast','cocoa','smoke'],f:{bitter:2.8,body:3,sweet:.5},c:{whisky:.4,soju:.3}},
+  {k:'drip',t:'향긋한 핸드드립',a:['berry','whiteflower','citrus'],f:{acid:2.6,complexity:3,body:1.6},c:{fruit:.4,yakju:.3}},
+  {k:'latte',t:'부드러운 라테',a:['dairy','nut','vanilla'],f:{body:3,bitter:.8,sweet:1.8},c:{takju:.5,liqueur:.3}},
+  {k:'mocha',t:'달콤한 바닐라 라테나 모카',a:['vanilla','caramel','cocoa'],f:{sweet:3.4,body:3},c:{liqueur:.6}},
+  {k:'tea',t:'커피보다는 차',a:['hay','herb','whiteflower'],f:{body:1.2,sweet:.8,bitter:1.4},c:{yakju:.4,cheongju:.4,spirit:.3}}],
+ dessert:[
+  {k:'choco',t:'초콜릿 케이크',a:['cocoa','dried','berry'],f:{sweet:3,body:3.2,bitter:1.6},c:{liqueur:.4,brandy:.4,whisky:.3}},
+  {k:'cream',t:'크림빵, 치즈케이크',a:['dairy','vanilla','yeast'],f:{sweet:2.8,body:3},c:{takju:.6}},
+  {k:'sorbet',t:'과일 빙수, 소르베',a:['stone','tropical','berry','citrus'],f:{sweet:2.6,acid:3,body:1},c:{fruit:.6,liqueur:.4}},
+  {k:'rice',t:'떡, 약과, 식혜',a:['grain','honey','sweetspice'],f:{sweet:2.6,body:2.2},c:{yakju:.6,takju:.5,cheongju:.3}},
+  {k:'nutty',t:'구움과자, 견과',a:['nut','caramel','roast'],f:{sweet:1.6,body:2.4},c:{whisky:.5,brandy:.4,soju:.3}},
+  {k:'none',t:'디저트는 사양할게요',f:{sweet:.3,bitter:1.6},c:{soju:.4,spirit:.3,cheongju:.3}}],
+ fruit:[
+  {k:'citrus',t:'귤, 자몽, 레몬',a:['citrus'],f:{acid:3}},
+  {k:'apple',t:'사과, 배',a:['orchard','blossom'],f:{acid:1.8}},
+  {k:'peach',t:'복숭아, 자두',a:['stone'],f:{sweet:2.6}},
+  {k:'berry',t:'딸기, 포도, 블루베리',a:['berry'],f:{acid:2.4}},
+  {k:'mango',t:'망고, 파인애플',a:['tropical'],f:{sweet:2.6}},
+  {k:'dry',t:'곶감, 대추, 무화과',a:['dried','oxidized'],f:{body:3}}],
+ scent:[
+  {k:'forest',t:'비 온 뒤 숲',a:['forest','earth','rawwood','grass']},
+  {k:'bakery',t:'아침 빵집',a:['yeast','roast','dairy','nut']},
+  {k:'flower',t:'동네 꽃집',a:['whiteflower','redflower','blossom']},
+  {k:'books',t:'오래된 서재',a:['oxidized','animal','toastoak','dried']},
+  {k:'sea',t:'바람 부는 바닷가',a:['earth','citrus','smoke']},
+  {k:'herb',t:'한약방, 향신료 가게',a:['sweetspice','licorice','hotspice','herb']}]};
+const REGION={kr:['대한민국'],jp:['일본'],eu:['프랑스','이탈리아','스페인','독일','슬로베니아','라트비아','체코','네덜란드','우크라이나','조지아','핀란드','필란드'],uk:['스코틀랜드','아일랜드','영국'],am:['미국','아르헨티나','푸에르토리코','쿠바','과테말라','마티니크','칠레','멕시코','캐나다']};
 const MENU=k=>FOODS.flatMap(x=>x.m).find(x=>x.k===k);
 const oo=L=>L.map(x=>opt(x.k,x.t,x.d));
 const QUESTIONS=[
  {id:'mood',s:'오늘의 나',q:'오늘 기분은 어떤가요?',o:oo(MOODS)},
  {id:'who',s:'오늘의 나',q:'누구와 마실 건가요?',o:oo(WHOS)},
+ {id:'place',s:'오늘의 나',q:'어디에서 마실 건가요?',o:oo(VIBES.place)},
+ {id:'weather',s:'오늘의 나',q:'지금 어떤 계절이면 좋겠어요?',o:oo(VIBES.weather)},
+ {id:'why',s:'오늘의 나',q:'술을 마시는 가장 큰 이유는요?',o:oo(VIBES.why)},
+ {id:'role',s:'오늘의 나',q:'술자리에서 나는 어떤 사람인가요?',o:oo(VIBES.role)},
  {id:'food',s:'오늘의 나',q:'오늘 당기는 음식은요?',o:oo(FOODS)},
  {id:'menu',s:'오늘의 나',q:'그중에서도 어떤 메뉴인가요?',h:'최대 2개',max:2,o:[]},
  {id:'crave',s:'오늘의 나',q:'지금 어떤 맛이 당기나요?',h:'최대 2개',max:2,o:oo(CRAVES)},
@@ -89,8 +153,14 @@ const QUESTIONS=[
  {id:'price',q:'한 번 살 때, 얼마까지 괜찮나요?',h:'결제 1회 기준',o:[opt('0-20000','2만 원 이하'),opt('20000-40000','2만~4만 원'),opt('40000-70000','4만~7만 원'),opt('70000-120000','7만~12만 원'),opt('120000-9999999','12만 원 이상')]},
  {id:'ml',q:'어느 정도 크기의 병이 좋으세요?',o:[opt('0-200','한두 잔','200ml 이하'),opt('201-400','작은 병','375ml 안팎'),opt('401-600','중간 병','500ml 안팎'),opt('601-850','큰 병','700~750ml'),opt('851-5000','넉넉한 병','900ml 이상')]},
  {id:'abv',q:'도수는 어느 정도가 편한가요?',o:[opt('0-8.9','가볍게','8도 이하, 막걸리·맥주 정도'),opt('9-14.9','적당하게','9~14도, 와인 정도'),opt('15-20.9','조금 세게','15~20도, 약주·소주 정도'),opt('21-39.9','확실하게','21~39도, 전통 소주 정도'),opt('40-99','제대로 세게','40도 이상, 위스키 정도')]},
+ {id:'origin',q:'어느 나라의 술이 궁금하세요?',h:'최대 2개',max:2,o:[opt('kr','우리나라'),opt('jp','일본'),opt('eu','프랑스, 이탈리아 등 유럽'),opt('uk','스코틀랜드, 아일랜드'),opt('am','미국, 중남미'),opt('etc','그 밖의 나라','뉴질랜드, 호주, 대만 등')]},
+ {id:'serve',q:'어떻게 마시는 걸 좋아하세요?',o:oo(VIBES.serve)},
  {id:'group',q:'잔에 코를 댔을 때, 어떤 향이 반가운가요?',h:'최대 2개',max:2,o:GROUPS.map(g=>opt(g.k,g.t,g.d))},
  {id:'detail',q:'조금 더 콕 집어볼까요?',h:'최대 3개',max:3,o:[]},
+ {id:'scent',q:'어떤 곳의 냄새를 좋아하세요?',o:oo(VIBES.scent)},
+ {id:'fruit',q:'가장 좋아하는 과일은요?',h:'최대 2개',max:2,o:oo(VIBES.fruit)},
+ {id:'dessert',q:'디저트를 하나 고른다면요?',o:oo(VIBES.dessert)},
+ {id:'coffee',q:'커피나 차는 어떻게 즐기세요?',o:oo(VIBES.coffee)},
  {id:'sweet',q:'단맛은 얼마나 좋아하세요?',o:[opt('0','전혀 안 달게','드라이'),opt('1','달 듯 말 듯','오프드라이'),opt('2','적당히 달게','미디엄'),opt('3','달콤하게','스위트'),opt('4','디저트처럼 진하게','디저트급')]},
  {id:'acid',q:'새콤한 맛은요?',o:[opt('0.5','거의 없는 게 좋아요','낮음'),opt('2','살짝 상큼한 정도','중간'),opt('3.6','침 고이게 새콤한 게 좋아요','높음')]},
  {id:'bitter',q:'쌉쌀하거나 떫은맛은 어떠세요?',o:[opt('0.2','없는 게 좋아요'),opt('1.8','은은하면 매력 있죠'),opt('3.4','뚜렷해야 술맛이죠')]},
@@ -101,9 +171,14 @@ const QUESTIONS=[
  {id:'finish',q:'여운은 어느 쪽이 좋으세요?',o:[opt('0.7','짧고 깔끔하게','단순한 맛'),opt('2','적당히 머무르게'),opt('3.6','길고 겹겹이','복합적인 맛')]}];
 // 코스: ids에 적힌 문항만 묻는다
 const COURSES=[
- {k:'quick',t:'간단하게 찾고 싶어요',m:'30초',ids:['mood','food','cat','price','abv','group','sweet']},
- {k:'mid',t:'술에 대한 관심이 많아요',m:'1분',ids:['mood','who','food','menu','crave','cat','price','abv','group','detail','sweet','body','sparkle']},
+ {k:'quick',t:'간단하게 찾고 싶어요',m:'30초',ids:['mood','food','crave','cat','price','abv','group','sweet','body','sparkle']},
+ {k:'mid',t:'술에 대한 관심이 많아요',m:'1분',ids:['mood','who','place','food','menu','crave','cat','price','abv','serve','group','detail','dessert','coffee','sweet','acid','bitter','body','sparkle','finish']},
  {k:'full',t:'다양한 질문을 받아볼래요',m:'2분',ids:QUESTIONS.map(q=>q.id)}];
+// 구글 시트 열 순서: 처음 20문항(먼저 만든 시트와 같은 자리) 뒤에 나중에 더한 문항을 붙인다
+const COL1=['mood','who','food','menu','crave','brave','cat','price','ml','abv','group','detail','sweet','acid','bitter','umami','body','sparkle','heat','finish'];
+const COL2=QUESTIONS.map(q=>q.id).filter(x=>!COL1.includes(x));
+const QT=id=>{const q=QUESTIONS.find(x=>x.id===id);return id==='detail'?'상세 향':id==='menu'?'오늘 당기는 메뉴':q.q};
+const SHEET_HEAD=['유형','걸린시간(초)',...COL1.map(QT),'1순위','2순위','3순위','구매처 클릭','코스',...COL2.map(QT)];
 // 취향 유형: a=향, r=구조 목표값, c=주종 가중, bg=카드색, ink=글자색
 const TYPES=[
  {id:'t01',bg:'#ead36c',t:'상큼은 못 참지, 기포 폭죽단',n:'톡 쏘는 수달',d:'첫 모금에 눈이 번쩍 떠져야 "아, 마셨다" 싶은 타입. 레몬 한 조각과 톡톡 터지는 기포면 월요일도 금요일이 됩니다.',m:['레몬 폭죽','시트러스 향이 터지면 기분이 두 배'],w:'미지근한 술',a:{citrus:1,blossom:.3},r:{acid:3.6,sparkle:2,body:.6,sweet:1.5},c:{etc:.5,fruit:.4}},
