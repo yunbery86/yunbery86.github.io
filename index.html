@@ -3,7 +3,7 @@
 <title>나의 술 취향 카드</title>
 <meta name="claude:search" content="한국어 주류 취향 설문. 오늘의 기분과 음식, 맛 취향을 묻는 객관식 질문에 답하면 20종의 캐릭터 카드 중 내 술 취향 유형을 뽑고, 실제 판매 중인 술을 1·2·3순위로 추천한다. 트레이딩 카드 게임처럼 꾸민 노란색 화면, 제품별 구매처 안내 포함. 술 추천 테스트, 주류 심리테스트, 전통주·위스키 추천.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="나의 술 취향 카드"><meta property="og:description" content="오늘의 기분과 음식, 입맛으로 내 술 카드를 뽑고 나에게 맞는 술 3병을 추천받아 보세요."><meta property="og:image" content="https://yunbery86.github.io/img/og2.jpg"><meta property="og:url" content="https://yunbery86.github.io/"><meta property="og:type" content="website">
+<meta property="og:title" content="나의 술 취향 카드"><meta property="og:description" content="오늘의 기분과 음식, 입맛으로 내 술 카드를 뽑고 나에게 맞는 술 3병을 추천받아 보세요."><meta property="og:image" content="https://yunbery86.github.io/img/og3.jpg"><meta property="og:url" content="https://yunbery86.github.io/"><meta property="og:type" content="website">
 <meta name="description" content="1~2분이면 내 입맛에 맞는 술 3병을 찾아드려요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -11,7 +11,7 @@
 /* VOICE: 장난기 있지만 술을 잘 아는 친구. IDEA: 문방구에서 카드 한 팩을 뜯는 순간.
    PICTURE: 캐릭터 카드. COLOUR: 레몬 노랑 바탕, 먹색, 빨강 포인트 + 유형별 카드색(밤낮 공통 한 벌).
    TYPE: Black Han Sans 제목, IBM Plex Sans KR 본문. LAYOUT: 설문은 한 줄 기둥, 결과는 카드가 주인공. */
-:root{color-scheme:light;--fg:#182820;--iv:#F1EBDB;--gd:#B89A60;--wn:#65452F;--y:#FFD93B;--ink:#211a1e;--red:#E5352B;--w:#fff;--t:#FFD93B;--ti:#211a1e}
+:root{color-scheme:light;--fg:#182820;--iv:#F1EBDB;--gd:#B89A60;--wn:#65452F;--y:#F1EBDB;--ink:#182820;--red:#65452F;--w:#fff;--t:#182820;--ti:#F1EBDB}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--y)}
 body{margin:0;background:var(--y);color:var(--ink);font:500 16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;min-height:100vh;word-break:keep-all;overflow-wrap:anywhere;transition:background .3s}
@@ -21,26 +21,26 @@ p{margin:0}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .wrap{max-width:560px;margin:auto;padding:20px 18px 56px}
 .wide{max-width:1080px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 24px;border:3px solid var(--ink);border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:17px;text-decoration:none;text-align:center}
-.btn:hover{background:#3a2f35}.btn.alt{background:#fff;color:var(--ink)}.btn.alt:hover{background:#f3f0f1}.btn.red{background:var(--red)}.btn.red:hover{background:#c8281f}
+.btn{color:var(--iv)}.btn:hover{background:#22392c}.btn.alt{background:#fffdf7;color:var(--ink)}.btn.alt:hover{background:#f7f1e3}.btn.red{background:var(--red)}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>.btn{flex:1 1 150px}
 .small{font-size:14px;font-weight:400}
 /* 시작 */
 .start{display:grid;gap:18px;min-height:calc(100vh - 76px);align-content:center;text-align:center}
 .start h1{font-size:clamp(40px,11vw,60px)}
-.hero{width:min(84%,360px);aspect-ratio:1;object-fit:cover;margin:auto;border:4px solid var(--ink);border-radius:26px;background:#fff}
-.start .btn{width:100%;font-size:18px}.cs{display:grid;gap:9px}.cs .btn{justify-content:space-between;min-height:60px;text-align:left}.cs em{font-style:normal;background:var(--y);color:var(--ink);border-radius:9px;padding:2px 11px;white-space:nowrap;flex:none}.lead{font-size:17px}
+.hero{width:min(84%,360px);aspect-ratio:1;object-fit:cover;margin:8px auto;border:2px solid var(--gd);border-radius:24px;background:var(--iv);box-shadow:0 0 0 6px var(--fg),0 0 0 8px var(--gd),0 16px 32px rgba(24,40,32,.22)}
+.start .btn{width:100%;font-size:18px}.cs{display:grid;gap:9px}.cs .btn{justify-content:space-between;min-height:60px;text-align:left}.cs em{font-style:normal;background:var(--gd);color:var(--fg);border-radius:9px;padding:2px 11px;white-space:nowrap;flex:none}.lead{font-size:17px}
 /* 설문 */
 .top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
 .ic{width:46px;height:46px;border-radius:12px;border:0;background:transparent;font-size:24px;display:grid;place-items:center;flex:none}
-.ic:hover{background:rgba(33,26,30,.09)}
-.bar{flex:1;height:12px;background:#fff;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:9px;transition:width .25s}
+.ic:hover{background:rgba(24,40,32,.08)}
+.bar{flex:1;height:12px;background:#fffdf7;box-shadow:inset 0 0 0 1px rgba(101,69,47,.25);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gd);border-radius:9px;transition:width .25s}
 .num{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .q h2{font-size:clamp(28px,7.4vw,36px)}.q .hint{margin-top:6px;min-height:26px}
 .opts{display:grid;gap:9px;margin-top:16px}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.op{min-height:58px;padding:10px 16px;border:3px solid transparent;border-radius:14px;background:#fff;text-align:left;font-weight:700;line-height:1.35;display:flex;flex-direction:column;justify-content:center}
-.op span{font-weight:400;font-size:14px;color:#5c5157}.op:hover{border-color:var(--ink)}
-.op[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.op[aria-pressed=true] span{color:#e9e2e5}
-.op.dk{grid-column:1/-1;background:transparent;border:2px dashed rgba(33,26,30,.55);text-align:center;font-weight:500;min-height:52px}
+.op{min-height:58px;padding:10px 16px;border:3px solid transparent;border-radius:14px;background:#fffdf7;border-color:rgba(101,69,47,.18);text-align:left;font-weight:700;line-height:1.35;display:flex;flex-direction:column;justify-content:center}
+.op span{font-weight:400;font-size:14px;color:#6a5a4b}.op:hover{border-color:var(--gd)}
+.op[aria-pressed=true]{background:var(--ink);color:var(--iv);border-color:var(--gd)}.op[aria-pressed=true] span{color:#d9cfb8}
+.op.dk{grid-column:1/-1;background:transparent;border:2px dashed rgba(101,69,47,.5);text-align:center;font-weight:500;min-height:52px}
 .op.dk.half{grid-column:auto;min-height:58px}.op.dk[aria-pressed=true]{background:var(--ink)}
 .next{position:sticky;bottom:0;padding:14px 0 10px;background:linear-gradient(transparent,var(--y) 26%)}.next .btn{width:100%}.next .btn:disabled{opacity:.35;cursor:default}
 /* 뽑기 */
@@ -72,18 +72,18 @@ p{margin:0}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .pd{display:grid;gap:22px 34px;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
 .pd .im{background:#fff;border:4px solid var(--ink);border-radius:22px;aspect-ratio:1;position:relative}.pd .im img{width:100%;height:100%;object-fit:contain;padding:22px}
 .pd h1{font-size:clamp(32px,7vw,46px)}.panel{background:#fff;border-radius:18px;padding:18px 20px}.panel h2{font-size:22px;margin-bottom:10px}
-dl{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:7px 10px;margin:0;font-size:15px}dt{color:#5c5157;font-weight:400}dd{margin:0}
-.fl{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px 10px;align-items:center;font-size:15px}.fl i{height:12px;border-radius:8px;background:#efebec;overflow:hidden;display:block}.fl i b{display:block;height:100%;background:var(--red);border-radius:8px}
+dl{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:7px 10px;margin:0;font-size:15px}dt{color:#6a5a4b;font-weight:400}dd{margin:0}
+.fl{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px 10px;align-items:center;font-size:15px}.fl i{height:12px;border-radius:8px;background:#e6dcc6;overflow:hidden;display:block}.fl i b{display:block;height:100%;background:var(--red);border-radius:8px}
 .buy{display:grid;gap:9px;margin:0;padding:0;list-style:none}.buy a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:54px;padding:9px 16px;border:3px solid var(--ink);border-radius:14px;text-decoration:none;font-weight:700}.buy a:hover{background:#fff4c2}.buy a span:last-child{white-space:nowrap}.buy a.main{background:var(--red);color:#fff}.buy a.main:hover{background:#c8281f}
 .buy a em{font-style:normal;font-weight:400;font-size:14px;display:block}
 .stack{display:grid;gap:14px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{background:#fff;border-radius:9px;padding:3px 10px;font-size:14px}
-.hb{display:flex;gap:10px;align-items:center;margin-top:9px}.hb>div{flex:1}.hb img{width:46px;height:46px;border-radius:10px;flex:none}.ht{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.4}.ht b{white-space:nowrap;font-variant-numeric:tabular-nums}.hb i{display:block;height:11px;border-radius:8px;background:#efebec;overflow:hidden;margin-top:3px}.hb i b{display:block;height:100%;background:var(--red);border-radius:8px}
+.hb{display:flex;gap:10px;align-items:center;margin-top:9px}.hb>div{flex:1}.hb img{width:46px;height:46px;border-radius:10px;flex:none}.ht{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.4}.ht b{white-space:nowrap;font-variant-numeric:tabular-nums}.hb i{display:block;height:11px;border-radius:8px;background:#e6dcc6;overflow:hidden;margin-top:3px}.hb i b{display:block;height:100%;background:var(--red);border-radius:8px}
 .sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.sg .full{grid-column:1/-1}.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}@media(max-width:760px){.sg,.tg{grid-template-columns:minmax(0,1fr)}}
 /* 도감 */
 .dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:18px}
 .dx{border:3px solid var(--ink);border-radius:16px;padding:8px;background:var(--t);color:var(--ti);text-align:left;line-height:1.3}.dx .pic{border-width:2px;border-radius:10px;margin-bottom:8px}.dx b{font:400 17px/1.25 "Black Han Sans","Malgun Gothic",sans-serif;display:block}.dx.me{outline:4px solid var(--red);outline-offset:2px}
-dialog{border:0;background:transparent;padding:16px;max-width:460px;width:100%;max-height:100vh;color:var(--ink)}dialog::backdrop{background:rgba(20,12,16,.8)}
+dialog{border:0;background:transparent;padding:16px;max-width:460px;width:100%;max-height:100vh;color:var(--ink)}dialog::backdrop{background:rgba(24,40,32,.86)}
 dialog img.out{width:100%;border-radius:18px;display:block}.dl{display:grid;gap:12px}.dl p{color:#fff;text-align:center}
 .legal{font-size:13px;font-weight:400;line-height:1.55;margin-top:44px}
 @media(max-width:760px){body .pk .bd{border-left-color:var(--wn)}.picks{grid-template-columns:1fr}.pk{display:grid;grid-template-columns:38% minmax(0,1fr)}.pk .ph{aspect-ratio:auto}.pk .ph{overflow:hidden}.pk .ph .sp{width:136%;margin:26px -18% 4px}.pk .bd{border-top:0;border-left:4px solid var(--ink)}.pd{grid-template-columns:1fr}.pd .im{width:100%;max-width:400px;margin:auto}}
@@ -94,11 +94,10 @@ dialog img.out{width:100%;border-radius:18px;display:block}.dl{display:grid;gap:
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* 카드 팔레트: 결과·도감·구매처 화면은 같은 색 체계로 */
-body.lux{--ink:#182820;--red:#65452F;background:var(--iv)}
-body.lux .btn:hover{background:#22392c}body.lux .btn.alt{background:#fffdf7}body.lux .btn.alt:hover{background:#f7f1e3}
-body.lux .btn.red{background:var(--gd);border-color:var(--gd);color:var(--fg)}body.lux .btn.red:hover{background:#c7ab73}
-body.lux .buy a:hover{background:#f7f1e3}body.lux .buy a.main{background:var(--fg);color:var(--iv)}body.lux .buy a.main:hover{background:#22392c}
-body.lux .panel{background:#fffdf7;border-color:var(--wn)}
+.btn:hover{background:#22392c}.btn.alt{background:#fffdf7}.btn.alt:hover{background:#f7f1e3}
+.btn.red{background:var(--gd);border-color:var(--gd);color:var(--fg)}.btn.red:hover{background:#c7ab73}
+.buy a:hover{background:#f7f1e3}.buy a.main{background:var(--fg);color:var(--iv)}.buy a.main:hover{background:#22392c}
+.panel{background:#fffdf7;border-color:var(--wn)}
 .card{background:radial-gradient(120% 70% at 50% 0,#233a2d,var(--fg) 70%);border:2px solid var(--gd);border-radius:22px;color:var(--iv);box-shadow:0 0 0 6px var(--fg),0 0 0 8px var(--gd),0 18px 36px rgba(24,40,32,.28);margin:8px auto}
 .card header{color:var(--gd);letter-spacing:.02em}.card header span:last-child{font-size:13px}
 .card h1{color:var(--iv)}
@@ -114,7 +113,7 @@ body.lux .panel{background:#fffdf7;border-color:var(--wn)}
 </style></head><body>
 <main id="app"><div class="wrap start"><h1>나의 술 취향 카드</h1><p>불러오는 중이에요…</p></div></main>
 <dialog id="dlg"></dialog>
-<script src="data.js?v=1797499977"></script><script src="engine.js?v=1797499977"></script>
+<script src="data.js?v=1797500312"></script><script src="engine.js?v=1797500312"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -133,7 +132,7 @@ const tcol=t=>`--t:#182820;--ti:#F1EBDB;--pale:#F1EBDB`; // 모든 카드는 같
 const pimg=p=>`<span class="sp" role="img" aria-label="${esc(p.name)} 제품 사진" style="background-image:url(img/s/s${String(+p.img[0]).padStart(2,'0')}.webp);background-position:${+p.img[1]*25}% ${+p.img[2]/3*100}%"></span>`;
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 const bg=c=>{const L=c==='lux';document.body.classList.toggle('lux',L);c=L?'#F1EBDB':c;document.body.style.background=c||'';document.documentElement.style.background=c||''};
-function start(){bg();app.innerHTML=`<div class="wrap start"><img class="hero" src="img/hero2.webp" alt="술병과 술잔이 놓인 상에 둘러앉아 술 그림 카드를 든 동물 캐릭터들" onerror="this.hidden=true"><div><h1>나의 술 취향 카드</h1><p class="lead" style="margin-top:8px">20장의 카드 중 내 카드를 뽑고, 오늘의 나에게 맞는 술 3병을 추천받아 보세요.</p></div>
+function start(){bg();app.innerHTML=`<div class="wrap start"><img class="hero" src="img/hero3.webp" alt="술병과 술잔이 놓인 상에 둘러앉아 술 그림 카드를 든 동물 캐릭터들" onerror="this.hidden=true"><div><h1>나의 술 취향 카드</h1><p class="lead" style="margin-top:8px">20장의 카드 중 내 카드를 뽑고, 오늘의 나에게 맞는 술 3병을 추천받아 보세요.</p></div>
 <div class="cs"><p><b>만 19세 이상이신가요? 시간을 골라 시작하세요.</b></p>${COURSES.map(c=>`<button class="btn" data-go="${c.k}"><span>${c.t}</span><em>${c.m}</em></button>`).join('')}</div>${done?'<button class="btn alt" data-go="result">지난번에 뽑은 카드 보기</button>':Object.keys(ans).length?'<button class="btn alt" data-go="resume">하던 설문 이어서 하기</button>':''}<p class="small">${DB.length}가지 술 중에서 골라드려요. 고른 답변과 추천 결과는 통계용으로 저장하며, 이름과 연락처는 묻지 않아요.</p><button class="btn alt" id="stl" data-go="stats" hidden>참여 통계 보기</button></div>`;cap.then(c=>{const b=$('#stl');if(b&&c.edit)b.hidden=false})}
 const qs=()=>QUESTIONS.filter(q=>!course().ids.includes(q.id)?false:q.id==='detail'?!ans.group||ans.group.length:q.id==='menu'?!ans.food||ans.food.length:true);
 function options(q){if(q.id==='menu')return FOODS.filter(f=>(ans.food||[]).includes(f.k)).flatMap(f=>f.m.map(m=>({v:m.k,t:m.t})));if(q.id!=='detail')return q.o;return GROUPS.filter(g=>(ans.group||[]).includes(g.k)).flatMap(g=>g.a.map(c=>({v:c,t:AROMA[c],d:DETAIL[c]})))}
@@ -175,7 +174,7 @@ const hb=(t,n,max,tot,pic)=>`<div class="hb">${pic||''}<div><div class="ht"><spa
 let mine=true;
 const okRec=x=>x&&typeof x==='object'&&TYPES.some(t=>t.id===x.type)&&x.ans&&typeof x.ans==='object';
 const BK='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
-async function stats(){bg('#FFF6D0');const head=`<div class="top"><button class="ic" data-go="start" aria-label="처음으로">${BK}</button><b>처음으로</b></div><h2 style="font-size:36px" tabindex="-1">참여 통계</h2>`;
+async function stats(){bg('lux');const head=`<div class="top"><button class="ic" data-go="start" aria-label="처음으로">${BK}</button><b>처음으로</b></div><h2 style="font-size:36px" tabindex="-1">참여 통계</h2>`;
  const show=h=>{if(location.hash==='#stats')app.innerHTML=`<div class="wrap wide">${head}${h}</div>`};
  show('<p>응답을 불러오는 중이에요…</p>');scrollTo(0,0);
  const c=await Promise.race([cap,wait(12000).then(()=>({}))]);
@@ -250,6 +249,6 @@ document.addEventListener('click',e=>{const bl=e.target.closest('.buy a');if(bl&
  const b=e.target.closest('[data-go],[data-v],[data-t]');if(e.target===dlg){dlg.close();return}if(!b)return;if(b.dataset.go)A[b.dataset.go]&&A[b.dataset.go]();else if(b.dataset.v)pickOpt(b.dataset.v);else{const t=TYPES.find(x=>x.id===b.dataset.t);dlg.innerHTML=`<div class="dl">${card(t)}<button class="btn alt" data-go="close">닫기</button></div>`;dlg.showModal()}});
 function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='stats')stats();else if(h.startsWith('p-'))product(h.slice(2));else start()}
 addEventListener('hashchange',route);
-fetch('products.json?v=1797499977').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="wrap start"><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div>'});
+fetch('products.json?v=1797500312').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="wrap start"><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div>'});
 }
 </script></body></html>
