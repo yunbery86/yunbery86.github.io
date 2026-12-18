@@ -201,4 +201,26 @@ const TYPES=[
  {id:'t18',bg:'#e1402f',ink:'#fff',t:'도수는 숫자일 뿐, 불꽃 용가리',n:'불 뿜는 용',d:'40도는 돼야 "이제 시작이군" 하고 자세를 고쳐 앉습니다. 화끈하게 들어와 길게 남는 한 잔, 다만 물도 한 잔 꼭 챙기세요.',m:['화끈한 한 모금','높은 도수에서 침착함 유지'],w:'무알코올',a:{hotspice:.3,grain:.2},r:{heat:3.8,abv:4,finish:2.5,sweet:.5},c:{soju:.8,spirit:.6,whisky:.3}},
  {id:'t19',bg:'#7d8555',t:'쌉쌀함을 아는 진짜 어른이',n:'정장 너구리',d:'떫은 감을 보고도 피하지 않는 대범함. 쓴맛 뒤에 오는 단맛을 기다릴 줄 아는, 식전주 같은 사람입니다.',m:['어른의 미간','쓴맛·떫은맛을 매력으로 전환'],w:'솜사탕',a:{hay:.4,cocoa:.2,earth:.2,licorice:.3},r:{bitter:3.4,sweet:.3,acid:2.2,body:2.8},c:{fruit:.5,liqueur:.3,spirit:.2}},
  {id:'t20',bg:'#3a60a7',ink:'#fff',t:'세상 모든 술이 궁금한 탐험대장',n:'배낭 멘 펭귄',d:'취향이 없는 게 아니라 아직 다 안 마셔봤을 뿐. 어느 문을 열어도 "오, 이것도 괜찮은데?" 하는 열린 혀의 탐험가입니다.',m:['일단 한 입','처음 보는 술에 가산점'],w:'늘 먹던 걸로',a:{},r:{},c:{}}];
-if(typeof module!=='undefined')module.exports={AROMA,GROUPS,DETAIL,CATS,QUESTIONS,TYPES};
+// HORIMIO 마을 주민: 번호(01~20)는 오프라인 가챠 번호와 같다. en=영문 이름, shop=마을에서 운영하는 가게, c=카드 그림 바탕색(빈티지 톤)
+const RESIDENTS={
+ t01:{en:'The Fizzing Otter',shop:'기포가 끓는 탄산수 가게',c:'#D9C27A'},
+ t02:{en:'The Prefect Hedgehog',shop:'사과밭 사과주 가게',c:'#B5BF8A'},
+ t03:{en:'The Berry-Cloaked Fox',shop:'붉은 베리 잼 가게',c:'#C08A8E'},
+ t04:{en:'The Parrot on Holiday',shop:'열대과일 여행사',c:'#6F9690'},
+ t05:{en:'The Peach Hamster, Esq.',shop:'복숭아 제과점',c:'#D9AE97'},
+ t06:{en:'The Flower-Crowned Deer',shop:'꽃향 향수 가게',c:'#B4A6BC'},
+ t07:{en:'The Tree Frog Detective',shop:'허브 약초상',c:'#82987A'},
+ t08:{en:'The Camel Merchant',shop:'떠돌이 향신료 상회',c:'#C98F62'},
+ t09:{en:'The Honey-Pot Bear',shop:'꿀단지 양봉 가게',c:'#CFA65A'},
+ t10:{en:'The Top-Hat Squirrel',shop:'캐러멜 과자점',c:'#AE8A66'},
+ t11:{en:'The Monocled Owl',shop:'오크통 저장고',c:'#8A6A52'},
+ t12:{en:'The Fireside Wolf',shop:'모닥불 훈연실',c:'#6E7472'},
+ t13:{en:'The Black Cat in an Apron',shop:'자정의 초콜릿 가게',c:'#7E5A48'},
+ t14:{en:'The Reading Tortoise',shop:'백 년 된 서점',c:'#94545A'},
+ t15:{en:'The Tiger in a Gat',shop:'누룩 양조장',c:'#5E7090'},
+ t16:{en:'The Sheep with a Bowl',shop:'구름 우유 가게',c:'#9DB8C2'},
+ t17:{en:'The Crane with an Ice Fan',shop:'얼음 창고',c:'#D0DCDD'},
+ t18:{en:'The Fire-Breathing Dragon',shop:'불꽃 증류소',c:'#B85A48'},
+ t19:{en:'The Raccoon in a Suit',shop:'식전주 바',c:'#7C7F5A'},
+ t20:{en:'The Penguin with a Rucksack',shop:'여행용품점',c:'#5E7AA0'}};
+if(typeof module!=='undefined')module.exports={AROMA,GROUPS,DETAIL,CATS,QUESTIONS,TYPES,RESIDENTS};
