@@ -157,7 +157,7 @@ dl.spec{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:8px 10px;marg
 .two{display:grid;gap:16px}@media(min-width:761px){.two{grid-template-columns:1fr 1fr}}
 .tw{display:grid;gap:12px;align-content:start}.tw .q{font:600 17px/1.5 var(--sr);color:var(--wn)}
 .thumbs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}.thumbs.m5{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:330px}.thumbs img{width:100%;aspect-ratio:1;height:auto;object-fit:cover;border:1px solid var(--ln);border-radius:50%;background:var(--pp);display:block}
-.mth{position:relative;display:block;flex:none}.bdot{position:absolute;right:-3px;bottom:-3px;width:42%;max-width:24px;min-width:15px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}.bdot svg{width:70%;height:70%}.bdot.guide{background:var(--gd);color:var(--fg);border:1px solid var(--gd2)}.bdot.arch{background:var(--fg);color:var(--gd);border:1px solid var(--gd)}
+.mth{position:relative;display:block;flex:none}.bdot{position:absolute;right:-6px;bottom:-6px;width:34%;max-width:20px;min-width:13px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}.bdot svg{width:70%;height:70%}.bdot.guide{background:var(--gd);color:var(--fg);border:1px solid var(--gd2)}.bdot.arch{background:var(--fg);color:var(--gd);border:1px solid var(--gd)}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
 @media(min-width:761px){.dex,.mgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .mx{display:flex;flex-direction:column;gap:3px;border:1px solid var(--ln);border-radius:3px;padding:8px 8px 13px;background:var(--pp);text-decoration:none;color:var(--ink);line-height:1.4;transition:border-color .15s,transform .15s}.mx:hover{border-color:var(--gd);transform:translateY(-2px)}
@@ -176,7 +176,7 @@ dl.spec{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:8px 10px;marg
 .steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:0;border-top:1px solid var(--ln)}.steps li{counter-increment:s;display:grid;grid-template-columns:2.6em minmax(0,1fr);align-items:center;padding:12px 0;border-bottom:1px solid var(--ln);font:600 16.5px/1.45 var(--sr);color:var(--fg)}.steps li::before{content:counter(s,decimal-leading-zero);font:600 18px/1 var(--en);color:var(--gd)}
 .bdg{display:inline-flex;align-items:center;gap:5px;font:700 11.5px/1 var(--ss);letter-spacing:.02em;padding:5px 10px 5px 7px;border-radius:999px;white-space:nowrap;width:max-content}.bdg svg{width:14px;height:14px;flex:none}
 .bdg.guide{background:var(--gd);color:var(--fg);border:1px solid var(--gd2)}.bdg.arch{background:var(--fg);color:var(--gd);border:1px solid var(--gd)}
-.art .bdg,.mx .art .bdg{position:absolute;left:7px;top:7px;z-index:1;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.art .bdg,.mx .art .bdg{position:absolute;left:7px;bottom:7px;z-index:1;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .bdgp{display:grid;gap:8px;justify-items:start;border:1px solid var(--gd);background:var(--iv2);border-radius:3px;padding:14px 16px}.bdgp p{font-size:14.5px}
 .mcard{background:var(--wn)}.mcard .art{aspect-ratio:1}
 .quote{font:600 18px/1.6 var(--sr);color:var(--fg);border-left:3px solid var(--gd);padding:4px 0 4px 14px}
@@ -192,7 +192,7 @@ dialog img.out{width:100%;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}.
 </style></head><body>
 <main id="app"><div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><p>불러오는 중이에요…</p></div></div></div></main>
 <dialog id="dlg"></dialog>
-<script src="data.js?v=1797654458"></script><script src="engine.js?v=1797654458"></script>
+<script src="data.js?v=1797654502"></script><script src="engine.js?v=1797654502"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -462,6 +462,6 @@ document.addEventListener('click',e=>{const bl=e.target.closest('.buy a');if(bl&
  const b=e.target.closest('[data-go],[data-v]');if(e.target===dlg){dlg.close();return}if(!b)return;if(b.dataset.go)A[b.dataset.go]&&A[b.dataset.go]();else if(b.dataset.v)pickOpt(b.dataset.v)});
 function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h),r=/^r-(\d{2})$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='world'||h==='masters')world();else if(h==='find'||h==='make')journey(h);else if(/^m-\d{2}$/.test(h))master(h.slice(2));else if(r)resident(r[1]);else if(h==='stats')stats();else if(h.startsWith('p-'))product(h.slice(2));else start()}
 addEventListener('hashchange',route);
-fetch('products.json?v=1797654458').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
+fetch('products.json?v=1797654502').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
 }
 </script></body></html>
