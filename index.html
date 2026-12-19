@@ -192,7 +192,7 @@ dialog img.out{width:100%;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}.
 </style></head><body>
 <main id="app"><div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><p>불러오는 중이에요…</p></div></div></div></main>
 <dialog id="dlg"></dialog>
-<script src="data.js?v=1797655556"></script><script src="engine.js?v=1797655556"></script>
+<script src="data.js?v=1797655596"></script><script src="engine.js?v=1797655596"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -200,7 +200,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const url=u=>/^https?:\/\//.test(u||'')?esc(u):'#';
 const won=n=>n==null?'가격 확인 필요':Number(n).toLocaleString('ko-KR')+'원';
 const store={get(){try{return JSON.parse(localStorage.getItem('soolcard1'))}catch(e){return null}},set(v){try{localStorage.setItem('soolcard1',JSON.stringify(v))}catch(e){}}};
-const COPYR=`<p class="legal">HORIMIO · A Universe in a Bottle.<br>만 19세 이상만 주류를 구매할 수 있어요. 지나친 음주는 건강에 해롭습니다. 가격과 재고는 확인일 기준이라 판매처에서 달라질 수 있어요.</p>`;
+const COPYR=`<p class="legal">HORITOWN · 나만의 술을 찾고 만드는 마을<br>만 19세 이상만 주류를 구매할 수 있어요. 지나친 음주는 건강에 해롭습니다. 가격과 재고는 확인일 기준이라 판매처에서 달라질 수 있어요.</p>`;
 let DB=[],ans={},step=0,done=false,fresh=false,mode='full',cont=false;
 const course=()=>COURSES.find(c=>c.k===mode)||COURSES[2];
 function clean(o){const g=(o.group||[]).filter(x=>GROUPS.some(y=>y.k===x)),n={};for(const q of QUESTIONS){const v=o[q.id];if(!Array.isArray(v))continue;const ok=q.id==='menu'?FOODS.filter(f=>(o.food||[]).includes(f.k)).flatMap(f=>f.m.map(m=>m.k)):q.id==='detail'?GROUPS.filter(x=>g.includes(x.k)).flatMap(x=>x.a):q.o.map(x=>x.v);const w=v.filter(x=>ok.includes(x)).slice(0,q.max||1);if(w.length||!v.length)n[q.id]=w}return n}
@@ -461,6 +461,6 @@ document.addEventListener('click',e=>{const bl=e.target.closest('.buy a');if(bl&
  const b=e.target.closest('[data-go],[data-v]');if(e.target===dlg){dlg.close();return}if(!b)return;if(b.dataset.go)A[b.dataset.go]&&A[b.dataset.go]();else if(b.dataset.v)pickOpt(b.dataset.v)});
 function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h),r=/^r-(\d{2})$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='world')world();else if(h==='masters')masters();else if(h==='find'||h==='make')journey(h);else if(/^m-\d{2}$/.test(h))master(h.slice(2));else if(r)resident(r[1]);else if(h==='stats')stats();else if(h.startsWith('p-'))product(h.slice(2));else start()}
 addEventListener('hashchange',route);
-fetch('products.json?v=1797655556').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
+fetch('products.json?v=1797655596').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
 }
 </script></body></html>
