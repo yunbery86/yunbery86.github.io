@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>HORITOWN · 나의 술 취향 카드</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Crect x='17' y='1.5' width='6' height='5' rx='1.2' fill='%238E733F'/%3E%3Cpath d='M20 6.5c-4.2 0-7.2 2.8-7.2 6.6 0 2.3 1 4 2.4 5.1C10.1 20.4 6 25.1 6 31c0 8.3 6.3 14.5 14 14.5S34 39.3 34 31c0-5.9-4.1-10.6-9.2-12.8 1.4-1.1 2.4-2.8 2.4-5.1 0-3.8-3-6.6-7.2-6.6z' fill='%23B89A60'/%3E%3Cpath d='M14.6 18.6c3.6 1.3 7.2 1.3 10.8 0' fill='none' stroke='%23F1EBDB' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<title><i class="hs" aria-hidden="true"></i>HORITOWN · 나의 술 취향 카드</title>
 <meta name="claude:search" content="HORIMIO(호리미오) 주류 취향 진단. 나만의 술을 찾고 만드는 마을 호리타운(HORITOWN)의 동물 주민 20명 중 나와 닮은 주민을 찾는 객관식 설문(30초·1분·2분 코스). 그림책풍 취향 카드, 마스터 10인과 호리타운 안내서, 실제 판매 중인 술 1·2·3순위 추천과 음용 방법, 구매처, 주민 도감 포함. 술 추천 테스트, 전통주·위스키 추천.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#182820">
@@ -47,7 +48,9 @@ p{margin:0}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .book{border:1px solid var(--gd);padding:5px;background:rgba(255,253,247,.25)}
 .book>.in{border:1px solid var(--gd);padding:30px 22px 26px;display:grid;gap:18px;text-align:center;position:relative}
 .book>.in::before,.book>.in::after{content:"";position:absolute;top:-5px;width:9px;height:9px;background:var(--gd);transform:rotate(45deg)}.book>.in::before{left:-5px}.book>.in::after{right:-5px}
-.wm{font:600 clamp(36px,11vw,70px)/.95 var(--en);letter-spacing:.14em;margin:0 -.14em 0 0;color:var(--fg)}
+.hs{display:inline-block;width:.83em;height:1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Crect x='17' y='1.5' width='6' height='5' rx='1.2' fill='%238E733F'/%3E%3Cpath d='M20 6.5c-4.2 0-7.2 2.8-7.2 6.6 0 2.3 1 4 2.4 5.1C10.1 20.4 6 25.1 6 31c0 8.3 6.3 14.5 14 14.5S34 39.3 34 31c0-5.9-4.1-10.6-9.2-12.8 1.4-1.1 2.4-2.8 2.4-5.1 0-3.8-3-6.6-7.2-6.6z' fill='%23B89A60'/%3E%3Cpath d='M14.6 18.6c3.6 1.3 7.2 1.3 10.8 0' fill='none' stroke='%23F1EBDB' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;vertical-align:-.1em;margin-right:.42em;letter-spacing:0;font-style:normal}
+.en .hs,.it .hs,.brand .hs,.wmk .hs,.zone .hs,.mkh .hs,.legal .hs{width:1.05em;height:1.3em;vertical-align:-.3em;margin-right:.35em}
+.wm{white-space:nowrap;font:600 clamp(28px,9vw,70px)/.95 var(--en);letter-spacing:.14em;margin:0 -.14em 0 0;color:var(--fg)}
 .tagl{display:grid;gap:2px}.tagl .it{font-size:21px;color:var(--wn)}.tagl span:last-child{font:400 15px/1.5 var(--ss);color:var(--mut);letter-spacing:.04em}
 .hero{margin:4px auto 0;width:min(100%,420px);aspect-ratio:4/5;border:1px solid var(--ink);border-radius:50% 50% 3px 3px/30% 30% 3px 3px;overflow:hidden;background:var(--pp);box-shadow:0 0 0 6px var(--iv),0 0 0 7px var(--gd)}
 .hero img{width:100%;height:100%;object-fit:cover;display:block}
@@ -169,7 +172,7 @@ dl.spec{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:8px 10px;marg
 .seqline{font:600 clamp(17px,4.6vw,22px)/1.4 var(--en);letter-spacing:.06em;color:var(--fg);text-align:center;padding:14px;border:1px solid var(--gd);background:var(--iv2)}
 .jr{display:grid;gap:12px;align-content:start;background:var(--iv2);border:1px solid var(--ln);border-radius:3px;padding:20px}.jr .hd{display:flex;gap:14px;align-items:center}.jr .hd img{width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid var(--gd);flex:none}
 .jr h3{font:700 22px/1.25 var(--en);letter-spacing:.06em;color:var(--fg)}.jr ol{margin:0;padding-left:1.3em;display:grid;gap:3px;font-size:15px}
-.gend{display:grid;gap:12px;text-align:center;justify-items:center;padding:28px 18px;border:1px solid var(--gd);background:var(--fg);color:var(--iv)}.gend .wm{color:var(--iv);font-size:clamp(36px,10vw,54px)}.gend .it{color:var(--gd);font-size:20px}.gend p{color:#e6dcc4}.gend .btn{background:var(--gd);border-color:var(--gd);color:var(--fg)}
+.gend{display:grid;gap:12px;text-align:center;justify-items:center;padding:28px 18px;border:1px solid var(--gd);background:var(--fg);color:var(--iv)}.gend .wm{color:var(--iv);font-size:clamp(28px,8.5vw,54px)}.gend .it{color:var(--gd);font-size:20px}.gend p{color:#e6dcc4}.gend .btn{background:var(--gd);border-color:var(--gd);color:var(--fg)}
 .door{text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}.door:hover{border-color:var(--gd);transform:translateY(-2px)}.door .go{margin-top:4px}
 .seqline .sep{color:var(--gd);margin:0 .3em}
 .jface{margin:4px auto;width:150px;height:150px;border-radius:50%;overflow:hidden;border:1px solid var(--ink);box-shadow:0 0 0 5px var(--iv),0 0 0 6px var(--gd)}.jface img{width:100%;height:100%;object-fit:cover;display:block}
@@ -220,9 +223,9 @@ dialog img.out{width:100%;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}.
 @media(max-width:350px){.opts.two{grid-template-columns:1fr}.cs .btn{grid-template-columns:1.8em minmax(0,1fr) auto;padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<main id="app"><div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><p>불러오는 중이에요…</p></div></div></div></main>
+<main id="app"><div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><p>불러오는 중이에요…</p></div></div></div></main>
 <dialog id="dlg"></dialog>
-<script src="data.js?v=1797660502"></script><script src="engine.js?v=1797660502"></script>
+<script src="data.js?v=1797660852"></script><script src="engine.js?v=1797660852"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -230,7 +233,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const url=u=>/^https?:\/\//.test(u||'')?esc(u):'#';
 const won=n=>n==null?'가격 확인 필요':Number(n).toLocaleString('ko-KR')+'원';
 const store={get(){try{return JSON.parse(localStorage.getItem('soolcard1'))}catch(e){return null}},set(v){try{localStorage.setItem('soolcard1',JSON.stringify(v))}catch(e){}}};
-const COPYR=`<p class="legal">HORITOWN · 나만의 술을 찾고 만드는 마을<br>만 19세 이상만 주류를 구매할 수 있어요. 지나친 음주는 건강에 해롭습니다. 가격과 재고는 확인일 기준이라 판매처에서 달라질 수 있어요.</p>`;
+const GI=new Image();GI.src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Crect x='17' y='1.5' width='6' height='5' rx='1.2' fill='%238E733F'/%3E%3Cpath d='M20 6.5c-4.2 0-7.2 2.8-7.2 6.6 0 2.3 1 4 2.4 5.1C10.1 20.4 6 25.1 6 31c0 8.3 6.3 14.5 14 14.5S34 39.3 34 31c0-5.9-4.1-10.6-9.2-12.8 1.4-1.1 2.4-2.8 2.4-5.1 0-3.8-3-6.6-7.2-6.6z' fill='%23B89A60'/%3E%3Cpath d='M14.6 18.6c3.6 1.3 7.2 1.3 10.8 0' fill='none' stroke='%23F1EBDB' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E";
+const COPYR=`<p class="legal"><i class="hs" aria-hidden="true"></i>HORITOWN · 나만의 술을 찾고 만드는 마을<br>만 19세 이상만 주류를 구매할 수 있어요. 지나친 음주는 건강에 해롭습니다. 가격과 재고는 확인일 기준이라 판매처에서 달라질 수 있어요.</p>`;
 let DB=[],ans={},step=0,done=false,fresh=false,mode='full',cont=false;
 const course=()=>COURSES.find(c=>c.k===mode)||COURSES[2];
 function clean(o){const g=(o.group||[]).filter(x=>GROUPS.some(y=>y.k===x)),n={};for(const q of QUESTIONS){const v=o[q.id];if(!Array.isArray(v))continue;const ok=q.id==='menu'?FOODS.filter(f=>(o.food||[]).includes(f.k)).flatMap(f=>f.m.map(m=>m.k)):q.id==='detail'?GROUPS.filter(x=>g.includes(x.k)).flatMap(x=>x.a):q.o.map(x=>x.v);const w=v.filter(x=>ok.includes(x)).slice(0,q.max||1);if(w.length||!v.length)n[q.id]=w}return n}
@@ -250,7 +254,7 @@ const bg=()=>{};
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const BK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
 const DEX='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="7" height="8.5"/><rect x="13.5" y="3.5" width="7" height="8.5"/><rect x="3.5" y="15" width="7" height="5.5"/><rect x="13.5" y="15" width="7" height="5.5"/></svg>';
-const mast=(back,lab)=>`<header class="mast"><span class="sd">${back?`<button class="ic" data-go="${back}" aria-label="${lab||'뒤로'}">${BK}</button>`:''}</span><a class="wmk" href="#start" aria-label="HORITOWN 처음으로">HORITOWN</a><span class="sd">${back==='types'?'':`<button class="ic" data-go="types" aria-label="호리타우너 도감">${DEX}</button>`}</span></header>`;
+const mast=(back,lab)=>`<header class="mast"><span class="sd">${back?`<button class="ic" data-go="${back}" aria-label="${lab||'뒤로'}">${BK}</button>`:''}</span><a class="wmk" href="#start" aria-label="HORITOWN 처음으로"><i class="hs" aria-hidden="true"></i>HORITOWN</a><span class="sd">${back==='types'?'':`<button class="ic" data-go="types" aria-label="호리타우너 도감">${DEX}</button>`}</span></header>`;
 const JS=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-44032;return w+(c>=0&&c<11172&&c%28?a:b)};
 const RULE='<div class="rule" aria-hidden="true"><i></i></div>';
 const RN=['I','II','III'];
@@ -260,15 +264,15 @@ const badge=(m,short)=>m.bd?`<span class="bdg ${m.bd.k}">${BI[m.bd.k]}${short?(m
 const mthumb=m=>`<span class="mth"><img src="${mimg(m)}" alt="" loading="lazy">${m.bd?`<i class="bdot ${m.bd.k}" title="${m.bd.t}">${BI[m.bd.k]}</i>`:''}</span>`;
 function world(){const T=TYPES,MS=MASTERS;
  app.innerHTML=`<div class="wrap wide">${mast('start','처음으로')}<div class="gw pg">
- <section class="ghead"><p class="en" style="color:var(--gd2)">HORITOWN Guide</p><h1>호리타운 안내서</h1><p class="lead">나만의 술을 찾고 만드는 마을</p>${RULE}</section>
- <section class="gsec"><header><span class="gsn">01</span><p class="en">HORITOWN</p><h2>나만의 술을 찾고 만드는 마을</h2></header>
+ <section class="ghead"><p class="en" style="color:var(--gd2)"><i class="hs" aria-hidden="true"></i>HORITOWN Guide</p><h1>호리타운 안내서</h1><p class="lead">나만의 술을 찾고 만드는 마을</p>${RULE}</section>
+ <section class="gsec"><header><span class="gsn">01</span><p class="en"><i class="hs" aria-hidden="true"></i>HORITOWN</p><h2>나만의 술을 찾고 만드는 마을</h2></header>
   <p class="lead">호리타운은 세상의 다양한 술과 풍미, 그리고 저마다 다른 취향을 가진 동물 주민들이 사는 마을이에요.</p>
   <p>이곳에서 나와 닮은 주민을 만나 내 술 취향을 발견하고, 여러 술과 풍미를 탐험하고, 특별한 기술을 가진 마스터들의 도움을 받아 나만의 술을 만들 수 있어요. 마을에는 술이 태어나는 모든 과정이 함께 있어요.</p>
   <div class="chips">${['원재료','발효','양조','증류','숙성','침출','블렌딩','칵테일','병 제작'].map(x=>`<span>${x}</span>`).join('')}</div>
   <p class="small">탐험하고, 발견하고, 모으고, 나누고, 자라고, 만들어 가는 마을이에요. 모든 주민이 자기 일을 하며 서로 이어져 있어요.</p></section>
  <section class="gsec" id="map"><header><span class="gsn">02</span><p class="en">Village Map</p><h2>호리타운 지도</h2><p>호리타운은 방문한 술 탐험가, 여행자의 취향을 담아 다양한 술을 만드는 <b>술 빚는 거리</b>와 저마다 다른 취향을 가진 주민들이 사는 <b>주민 거리</b>로 구성된 마을이에요. 나와 닮은 호리타우너의 가게에서 만나, 함께 큰길을 따라 술 빚는 거리 문을 지나 첫 퀘스트인 취향 안내소로 가요. 숫자 핀은 퀘스트 순서예요.</p></header>
-  <div class="mapinfo" id="mapinfo" role="status"></div><figure class="map"><img src="img/map_full.webp" alt="호리타운 마을 지도. 위쪽에는 호리병 분수 광장을 중심으로 마스터 열 명의 공방과 농장, 가게가 있고, 돌 아치 술 빚는 거리 문 아래로 큰길 양옆에 주민 스무 명의 가게가 늘어서 있다." loading="lazy"><svg class="route" viewBox="0 0 1536 2932" preserveAspectRatio="none" aria-hidden="true"><path class="rt0" d=""/><path class="rt" d=""/></svg><span class="plaza" style="left:50%;top:${MY(61)}%">호리병 분수 광장</span>${MASTERS.map(m=>{const[x,y,n]=MAPPOS[m.no];return `<a class="pin ${m.bd?m.bd.k:''}" href="#m-${m.no}" style="left:${x}%;top:${MY(y)}%" aria-label="퀘스트 ${p2q(m.q)} ${m.sp}, ${m.ko} ${m.nm}"><b>${m.q}</b><span>${n}</span></a>`}).join('')}<span class="plaza gate" style="left:50%;top:${MY(95)}%">술 빚는 거리 문</span><span class="zone" style="top:${MY(2.2)}%"><em>HORITOWN</em>술 빚는 거리</span><span class="zone" style="top:${LY(12)}%"><em>HORITOWN</em>주민 거리</span>${TYPES.map(t=>{const[x,y]=RPOS[t.id];return `<button class="rpin" data-r="${t.id}" style="left:${x}%;top:${LY(y)}%" aria-label="No. ${NO(t)} ${t.n}, ${RS(t).shop}"><img src="${timg(t)}" alt=""><span>${RS(t).shop}</span></button>`}).join('')}</figure>
-  <h3 class="mkh"><em>HORITOWN</em>술 빚는 거리 · 마스터의 공방</h3><ol class="mapkey rkey">${[...MASTERS].sort((a,b)=>a.q-b.q).map(m=>`<li><a href="#m-${m.no}"><b>${p2q(m.q)}</b>${mthumb(m)}<span><em>${m.sp}</em><small>${m.ko} ${m.nm} · ${m.val}</small></span></a></li>`).join('')}</ol><h3 class="mkh"><em>HORITOWN</em>주민 거리 · 호리타우너의 가게</h3><ol class="mapkey rkey">${TYPES.map(t=>`<li><a href="#map-${NO(t)}"><b>${NO(t)}</b><img src="${timg(t)}" alt=""><span><em>${RS(t).shop}</em><small>${t.n} · ${RS(t).sd}</small></span></a></li>`).join('')}</ol></section>
+  <div class="mapinfo" id="mapinfo" role="status"></div><figure class="map"><img src="img/map_full.webp" alt="호리타운 마을 지도. 위쪽에는 호리병 분수 광장을 중심으로 마스터 열 명의 공방과 농장, 가게가 있고, 돌 아치 술 빚는 거리 문 아래로 큰길 양옆에 주민 스무 명의 가게가 늘어서 있다." loading="lazy"><svg class="route" viewBox="0 0 1536 2932" preserveAspectRatio="none" aria-hidden="true"><path class="rt0" d=""/><path class="rt" d=""/></svg><span class="plaza" style="left:50%;top:${MY(61)}%">호리병 분수 광장</span>${MASTERS.map(m=>{const[x,y,n]=MAPPOS[m.no];return `<a class="pin ${m.bd?m.bd.k:''}" href="#m-${m.no}" style="left:${x}%;top:${MY(y)}%" aria-label="퀘스트 ${p2q(m.q)} ${m.sp}, ${m.ko} ${m.nm}"><b>${m.q}</b><span>${n}</span></a>`}).join('')}<span class="plaza gate" style="left:50%;top:${MY(95)}%">술 빚는 거리 문</span><span class="zone" style="top:${MY(2.2)}%"><em><i class="hs" aria-hidden="true"></i>HORITOWN</em>술 빚는 거리</span><span class="zone" style="top:${LY(12)}%"><em><i class="hs" aria-hidden="true"></i>HORITOWN</em>주민 거리</span>${TYPES.map(t=>{const[x,y]=RPOS[t.id];return `<button class="rpin" data-r="${t.id}" style="left:${x}%;top:${LY(y)}%" aria-label="No. ${NO(t)} ${t.n}, ${RS(t).shop}"><img src="${timg(t)}" alt=""><span>${RS(t).shop}</span></button>`}).join('')}</figure>
+  <h3 class="mkh"><em><i class="hs" aria-hidden="true"></i>HORITOWN</em>술 빚는 거리 · 마스터의 공방</h3><ol class="mapkey rkey">${[...MASTERS].sort((a,b)=>a.q-b.q).map(m=>`<li><a href="#m-${m.no}"><b>${p2q(m.q)}</b>${mthumb(m)}<span><em>${m.sp}</em><small>${m.ko} ${m.nm} · ${m.val}</small></span></a></li>`).join('')}</ol><h3 class="mkh"><em><i class="hs" aria-hidden="true"></i>HORITOWN</em>주민 거리 · 호리타우너의 가게</h3><ol class="mapkey rkey">${TYPES.map(t=>`<li><a href="#map-${NO(t)}"><b>${NO(t)}</b><img src="${timg(t)}" alt=""><span><em>${RS(t).shop}</em><small>${t.n} · ${RS(t).sd}</small></span></a></li>`).join('')}</ol></section>
  <section class="gsec"><header><span class="gsn">03</span><p class="en">HORITOWNER</p><h2>호리타운에 사는 사람들</h2></header>
   <p>호리타우너는 저마다 성격과 취향, 직업을 가진 동물 주민들이에요. 일반 주민 20명과 마스터 10명, 모두 서른 명이 살고 있어요.</p>
   <div class="two"><div class="panel tw"><p class="en">Hori Towners · 20</p><h2>일반 주민</h2><p class="q">“나는 어떤 취향을 가진 사람일까?”</p><p>취향 설문으로 만나는 스무 명의 주민이에요. 주류 카드의 주인공이자, 호리타운에서 나를 대신하는 또 하나의 나예요.</p><div class="thumbs">${T.map(t=>`<img src="${timg(t)}" alt="" loading="lazy">`).join('')}</div><button class="btn alt" data-go="types">호리타우너 도감 보기</button></div>
@@ -276,7 +280,7 @@ function world(){const T=TYPES,MS=MASTERS;
  <section class="gsec" id="journeys"><header><span class="gsn">04</span><p class="en">Two Journeys</p><h2>호리타운의 두 가지 여정</h2><p>호리타운의 여정은 나만의 술을 찾는 데서 시작해, 나만의 술을 만들어 한 병에 담는 데서 끝나요. 두 여정은 이어져 있어요. 취향을 발견하면 나만의 술을 만들 수 있고, 술을 만들며 내 취향을 더 깊이 알게 돼요.</p></header>
   <div class="two">${door('find')}${door('make')}</div>
   <p class="small">퀘스트는 호리타운에서 떠나는 이야기 속 여정이에요. 모든 술이 실제로 이 순서대로 만들어진다는 뜻은 아니에요.</p></section>
- <section class="gend"><p class="wm">HORITOWN</p><p>나만의 술을 찾고 만드는 마을</p>${RULE}<button class="btn" data-go="start">호리타운에서 나와 닮은 주민 찾기</button></section>
+ <section class="gend"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><p>나만의 술을 찾고 만드는 마을</p>${RULE}<button class="btn" data-go="start">호리타운에서 나와 닮은 주민 찾기</button></section>
  </div>${COPYR}</div>`;
  const h=location.hash.slice(1),mm=/^map(?:-(\d{2}))?$/.exec(h);document.querySelectorAll('.rpin').forEach(b=>b.onclick=()=>selR(b.dataset.r));selR(mm&&mm[1]?'t'+mm[1]:done?pickType(ans).id:'');if(mm)setTimeout(()=>{const e=$(mm[1]?'#mapinfo':'#map');if(e)e.scrollIntoView({block:'start'})},0);else scrollTo(0,0)}
 const mgridH=()=>{const MS=MASTERS;return `<div class="mgrid">${MS.map(m=>`<a class="mx" href="#m-${m.no}" style="--tc:${m.c}"><span class="art">${badge(m,1)}<img src="${mimg(m)}" alt="" loading="lazy"></span><span class="no">MASTER ${m.no}</span><span class="ex">${m.en}</span><b>${m.ko}</b><span class="small">${m.nm} · ${m.an}</span><span class="small">${m.val}</span></a>`).join('')}</div>`};
@@ -291,7 +295,7 @@ const door=k=>{const j=JR[k],m=MASTERS[j.m],qs=QSTAGE.filter(g=>g.j===k).flatMap
 const qrow=q=>{const m=MQ(q);return `<li><a class="qi" href="#m-${m.no}"><span class="n">${p2q(q)}</span>${mthumb(m)}<span><b>${m.sp}</b><span class="small">${m.ko} ${m.nm} · <em>${m.cv}</em> ${badge(m,1)}</span><span class="small">${m.qd}</span></span></a></li>`};
 function journey(k){const j=JR[k],m=MASTERS[j.m],o=k==='find'?'make':'find',G=QSTAGE.filter(g=>g.j===k);
  app.innerHTML=`<div class="wrap wide">${mast('world','안내서로')}<div class="gw pg">
- <section class="ghead"><p class="en" style="color:var(--gd2)">HORITOWN Guide · Journey ${k==='find'?'I':'II'}</p><figure class="jface"><img src="${mimg(m)}" alt="${m.ko} ${m.nm}"></figure>${badge(m)}<h1>${j.t}</h1><p class="tg">${j.k}</p><p class="lead">${j.lead}</p>${RULE}</section>
+ <section class="ghead"><p class="en" style="color:var(--gd2)"><i class="hs" aria-hidden="true"></i>HORITOWN Guide · Journey ${k==='find'?'I':'II'}</p><figure class="jface"><img src="${mimg(m)}" alt="${m.ko} ${m.nm}"></figure>${badge(m)}<h1>${j.t}</h1><p class="tg">${j.k}</p><p class="lead">${j.lead}</p>${RULE}</section>
  <section class="gsec"><header><span class="gsn">01</span><p class="en">Your Guide</p><h2>안내자 · ${m.ko} ${m.nm}</h2></header><a class="qi" href="#m-${m.no}" style="border-top:1px solid var(--ln)"><span class="n">M.${m.no}</span>${mthumb(m)}<span><b>“${m.line}”</b><span class="small">${m.per}</span></span></a></section>
  <section class="gsec"><header><span class="gsn">02</span><p class="en">The Journey</p><h2>이렇게 진행돼요</h2></header><ol class="steps">${j.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p class="small">${j.biz}</p></section>
  <section class="gsec"><header><span class="gsn">03</span><p class="en">Quests</p><h2>${k==='find'?'첫 번째 퀘스트':'두 번째부터 열 번째 퀘스트'}</h2></header><ol class="qlist">${G.map(g=>`<li class="qst">${g.k}</li>`+g.q.map(qrow).join('')).join('')}</ol>${k==='make'?'<p class="small">퀘스트는 이야기 속 여정이에요. 모든 술이 실제로 이 순서대로 만들어진다는 뜻은 아니에요.</p>':''}</section>
@@ -318,9 +322,9 @@ function master(no){const i=MASTERS.findIndex(m=>m.no===no);if(i<0)return world(
  <div class="row"><button class="btn" data-go="world">호리타운 안내서로</button><button class="btn alt" data-go="start">나와 닮은 주민 찾기</button></div></div></section>${COPYR}</div>`;scrollTo(0,0)}
 /* 표지 */
 function start(){const ok=!!ls('soolok1');app.innerHTML=`<div class="cover pg"><div class="book"><div class="in">
- <div><p class="wm">HORITOWN</p></div><div class="tagl"><span>나만의 술을 찾고 만드는 마을</span></div>
+ <div><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p></div><div class="tagl"><span>나만의 술을 찾고 만드는 마을</span></div>
  <figure class="hero" style="margin:4px auto 0"><img src="${HERO}" alt="호리타운의 동물 주민들이 술상에 둘러앉은 그림" onerror="this.hidden=true"></figure>
- <a class="gcta" href="#world">${mthumb(MASTERS[1])}<span><span class="en">HORITOWN Guide</span><b>호리타운 안내서 펼치기</b><small>처음 오셨나요? 호리타운을 소개할게요.</small></span><span class="ar" aria-hidden="true">→</span></a>
+ <a class="gcta" href="#world">${mthumb(MASTERS[1])}<span><span class="en"><i class="hs" aria-hidden="true"></i>HORITOWN Guide</span><b>호리타운 안내서 펼치기</b><small>처음 오셨나요? 호리타운을 소개할게요.</small></span><span class="ar" aria-hidden="true">→</span></a>
  ${RULE}<div style="display:grid;gap:10px"><p class="en" style="color:var(--gd2)">Find Your Sool</p><h1>나의 술 취향 카드</h1><p class="lead">나만의 술을 찾고 만드는 마을, 호리타운.<br>스무 명의 주민 중 나와 가장 닮은 주민은 누구일까요?</p></div>
  <label class="agree" id="agl"><input type="checkbox" id="agree" ${ok?'checked':''}><span><b>만 19세 이상</b>이며, 아래 안내대로 응답이 익명 통계로 저장되는 것에 동의해요.</span></label>
  <div class="cs" role="group" aria-label="진단 코스">${COURSES.map((c,i)=>`<button class="btn" data-go="${c.k}"><span class="rn">${RN[i]}</span><span>${c.t}</span><em><b>${c.m}</b>${c.ids.length}문항</em></button>`).join('')}</div><p class="small" id="agm" role="status" hidden>먼저 위의 만 19세 이상 확인에 체크해 주세요.</p>
@@ -353,7 +357,7 @@ const save=()=>store.set({ans,done,mode});
 function next(){lock=false;if(!ans[qs()[step].id])return;if(cont){const i=qs().findIndex(q=>!ans[q.id]);return i<0?finish():go('q'+(i+1))}if(step<qs().length-1)go('q'+(step+2));else finish()}
 function back(){go(step>0?'q'+step:'start')}
 const BOTTLE='<svg viewBox="0 0 80 140" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M31 4h18v8h-2v22c0 6 18 14 18 34v62c0 4-3 6-7 6H22c-4 0-7-2-7-6V68c0-20 18-28 18-34V12h-2z"/><path d="M15 96h50M22 96l6-12 6 7 6-11 6 9 6-6 7 13" stroke-width="1.2"/><path d="M27 120h6v-8h6v8h8v-11h6v11" stroke-width="1.2"/></svg>';
-function finish(){done=true;save();record();fresh=true;app.innerHTML=`<div class="wrap">${mast()}<div class="pull pg" role="status">${BOTTLE}<p class="it" style="font-size:20px;color:var(--wn)">Entering HORITOWN</p><h2 style="font-size:26px">호리타운의 문을 여는 중…</h2></div></div>`;scrollTo(0,0);setTimeout(()=>go('result'),matchMedia('(prefers-reduced-motion:reduce)').matches?200:1000)}
+function finish(){done=true;save();record();fresh=true;app.innerHTML=`<div class="wrap">${mast()}<div class="pull pg" role="status">${BOTTLE}<p class="it" style="font-size:20px;color:var(--wn)">Entering <i class="hs" aria-hidden="true"></i>HORITOWN</p><h2 style="font-size:26px">호리타운의 문을 여는 중…</h2></div></div>`;scrollTo(0,0);setTimeout(()=>go('result'),matchMedia('(prefers-reduced-motion:reduce)').matches?200:1000)}
 /* 응답 저장: 사람마다 문서 1개(responses/<id>)에 참여 기록을 쌓는다. 저장 전 기록은 기기에 두었다가 다시 보낸다 */
 const cap=(async()=>{try{if(!window.claude)return{};const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);return{db,uid:u?await u.id():null,edit:u?!!(await u.canEdit()):false}}catch(e){return{}}})();
 let pend=ls('soolpend1');if(!Array.isArray(pend))pend=[];let rec=ls('soolrec1'),syncing=Promise.resolve();
@@ -404,7 +408,7 @@ const sure=()=>{const Q=qs();const n=Q.filter(q=>ans[q.id]&&ans[q.id].length).le
 function KW(t){if(t.id==='t20')return['처음 보는 술','모든 향','열린 입맛'];const a=Object.entries(t.a).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>AROMA[x[0]]).filter(Boolean),r=t.r,s=[];
  if((r.sparkle||0)>=2)s.push('톡 쏘는 기포');if((r.sweet||0)>=3)s.push('진한 단맛');if((r.acid||0)>=3)s.push('산뜻한 산미');if((r.bitter||0)>=3)s.push('쌉쌀함');if((r.heat||0)>=3.4)s.push('높은 도수');if((r.umami||0)>=3)s.push('감칠맛');if((r.finish||0)>=3.4)s.push('긴 여운');if((r.body||0)>=3&&s.length<1)s.push('묵직함');if(t.id==='t17')s.push('깔끔한 끝맛');
  return[...a,...s].slice(0,4)}
-const card=(t,cls='')=>`<article class="card ${cls}" style="${tcol(t)}"><div class="cin"><header><span class="brand">HORITOWN</span><span class="no">No. ${NO(t)}</span></header><figure class="art" style="margin-bottom:0"><img src="${timg(t)}" alt="${t.n} 판화 일러스트"></figure><div class="plate"><p class="en">${RS(t).en}</p><h1>${t.n}</h1><p class="theme">${t.t}</p></div>${RULE}<p class="desc">${t.d}</p><ul class="kw" aria-label="맛과 향 키워드">${KW(t).map(k=>`<li>${k}</li>`).join('')}</ul><dl class="mv"><dt>특기</dt><dd><b>${t.m[0]}</b>${t.m[1]}</dd><dt>약점</dt><dd>${t.w}</dd></dl><footer><span></span><span>${NO(t)} / 20</span></footer></div></article>`;
+const card=(t,cls='')=>`<article class="card ${cls}" style="${tcol(t)}"><div class="cin"><header><span class="brand"><i class="hs" aria-hidden="true"></i>HORITOWN</span><span class="no">No. ${NO(t)}</span></header><figure class="art" style="margin-bottom:0"><img src="${timg(t)}" alt="${t.n} 판화 일러스트"></figure><div class="plate"><p class="en">${RS(t).en}</p><h1>${t.n}</h1><p class="theme">${t.t}</p></div>${RULE}<p class="desc">${t.d}</p><ul class="kw" aria-label="맛과 향 키워드">${KW(t).map(k=>`<li>${k}</li>`).join('')}</ul><dl class="mv"><dt>특기</dt><dd><b>${t.m[0]}</b>${t.m[1]}</dd><dt>약점</dt><dd>${t.w}</dd></dl><footer><span></span><span>${NO(t)} / 20</span></footer></div></article>`;
 const LB={cat:'주종',price:'가격',ml:'용량',abv:'도수',aroma:'향',sweet:'단맛',acid:'신맛',bitter:'쓴맛',umami:'끝맛',body:'바디감',sparkle:'탄산',heat:'알코올감',finish:'여운',mood:'기분',who:'자리',crave:'당기는 맛',menu:'음식',place:'장소',weather:'계절',why:'이유',role:'술자리',serve:'마시는 법',coffee:'커피 취향',dessert:'디저트 취향',fruit:'과일 취향',scent:'좋아하는 냄새',origin:'나라'};const SOFT=['mood','who','crave','menu',...Object.keys(VIBES)];
 function why(r,n=4){const g=r.parts.filter(x=>x.s>=(SOFT.includes(x.k)?.66:.8)).sort((x,y)=>y.w*y.s-x.w*x.s).slice(0,n).map(x=>`<span>${LB[x.k]} ${SOFT.includes(x.k)?'궁합':'일치'}</span>`);
  const miss=r.parts.filter(x=>x.s<.55&&['cat','price','abv','ml','sparkle'].includes(x.k)||x.k==='aroma'&&x.s<.3).map(x=>`<span class="no">${LB[x.k]} 다름</span>`);return(r.wild?'<span>모험 추천</span>':'')+g.join('')+miss.join('')}
@@ -455,10 +459,11 @@ async function makeImg(kind){const t=pickType(ans),R=recommend(ans,DB),rs=RS(t),
  const EN='"Nunito","NanumSquareRound",sans-serif',SR='"NanumSquareRound","Malgun Gothic",sans-serif',SS='"NanumSquareRound","Malgun Gothic",sans-serif',FG='#182820',PP='#F4EEDF',GD='#B89A60',WN='#65452F',INK='#22211E';
  const sp=v=>{try{x.letterSpacing=v+'px'}catch(e){}};
  const ctr=(s,f,y,col,ls=0)=>{x.font=f;x.fillStyle=col;sp(ls);x.textAlign='center';x.fillText(s,W/2+ls/2,y);sp(0);x.textAlign='left'};
+ const ctrI=(s,f,y,col,ls,ih)=>{x.font=f;sp(ls);const tw=x.measureText(s).width-ls;sp(0);const iw=ih*40/48,g=ih*.4,l=W/2-(iw+g+tw)/2;if(GI.naturalWidth)x.drawImage(GI,l,y-ih*.86,iw,ih);x.font=f;x.fillStyle=col;sp(ls);x.fillText(s,l+iw+g,y);sp(0)};
  const fit=(s,f,mw)=>{x.font=f;while(x.measureText(s).width>mw&&s.length>3)s=s.slice(0,-2)+'…';return s};
  const dia=(a,b,r)=>{x.save();x.translate(a,b);x.rotate(Math.PI/4);x.fillStyle=GD;x.fillRect(-r,-r,2*r,2*r);x.restore()};
  x.fillStyle=FG;x.fillRect(0,0,W,H);x.fillStyle=PP;x.fillRect(26,26,W-52,H-52);x.strokeStyle=GD;x.lineWidth=2;x.strokeRect(40,40,W-80,H-80);x.lineWidth=1;x.strokeRect(48,48,W-96,H-96);for(const[a,b]of[[40,40],[W-40,40],[40,H-40],[W-40,H-40]])dia(a,b,7);
- ctr('HORITOWN','600 44px '+EN,124,FG,15);ctr('나만의 술을 찾고 만드는 마을','500 24px '+SR,162,WN);
+ try{await GI.decode()}catch(e){}ctrI('HORITOWN','600 44px '+EN,124,FG,15,44);ctr('나만의 술을 찾고 만드는 마을','500 24px '+SR,162,WN);
  const wrap=(s,f,mw)=>{x.font=f;let l='';const L=[];for(const w of s.split(' ')){const n=l?l+' '+w:w;if(x.measureText(n).width>mw&&l){L.push(l);l=w}else l=n}L.push(l);return L};
  const art=async(ax,ay,aw,ah)=>{x.fillStyle=rs.c;x.fillRect(ax,ay,aw,ah);
   try{const i=await load(timg(t)),k=Math.max(aw/i.width,ah/i.height);x.save();x.beginPath();x.rect(ax,ay,aw,ah);x.clip();x.drawImage(i,ax+(aw-i.width*k)/2,ay+(ah-i.height*k)/2,i.width*k,i.height*k);x.restore()}catch(e){}
@@ -485,7 +490,7 @@ async function makeImg(kind){const t=pickType(ans),R=recommend(ans,DB),rs=RS(t),
    x.fillStyle=GD;x.fillRect(a+18,y+ch-84,cw-36,1);
    x.fillStyle=INK;x.fillText(fit(p.name,'600 23px '+SS,cw-36),a+18,y+ch-50);x.font='400 21px '+SS;x.fillStyle=WN;x.fillText(won(p.price),a+18,y+ch-20);
    x.fillStyle=FG;x.fillRect(a,y,96,40);x.fillStyle=GD;sp(1);x.font='800 21px '+SR;x.fillText((j+1)+'순위',a+14,y+28);sp(0)}}
- ctr(`HORITOWN · 나의 술 취향 카드 · ${location.host||'horitown'}`,'500 20px '+SS,H-70,WN,1);
+ ctrI(`HORITOWN · 나의 술 취향 카드 · ${location.host||'horitown'}`,'500 20px '+SS,H-70,WN,1,24);
  return c.toDataURL('image/jpeg',.92)}
 let imgKind='feed',imgURL='';
 async function showImg(kind){imgKind=kind||imgKind;if(!dlg.open)dlg.showModal();const seg=`<div class="seg" role="group" aria-label="이미지 비율"><button class="btn" data-go="feed" aria-pressed="${imgKind==='feed'}">피드용 4:5</button><button class="btn" data-go="story" aria-pressed="${imgKind==='story'}">스토리용 9:16</button></div>`;
@@ -504,6 +509,6 @@ document.addEventListener('click',e=>{const bl=e.target.closest('.buy a');if(bl&
  const b=e.target.closest('[data-go],[data-v]');if(e.target===dlg){dlg.close();return}if(!b)return;if(b.dataset.go)A[b.dataset.go]&&A[b.dataset.go]();else if(b.dataset.v)pickOpt(b.dataset.v)});
 function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h),r=/^r-(\d{2})$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='world'||/^map(-\d{2})?$/.test(h))world();else if(h==='masters')masters();else if(h==='find'||h==='make')journey(h);else if(/^m-\d{2}$/.test(h))master(h.slice(2));else if(r)resident(r[1]);else if(h==='stats')stats();else if(h.startsWith('p-'))product(h.slice(2));else start()}
 addEventListener('hashchange',route);
-fetch('products.json?v=1797660502').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
+fetch('products.json?v=1797660852').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
 }
 </script></body></html>
