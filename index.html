@@ -5,8 +5,6 @@
 <meta name="claude:search" content="HORIMIO(호리미오) 주류 취향 진단. 나만의 술을 찾고 만드는 마을 호리타운(HORITOWN)의 동물 주민 20명 중 나와 닮은 주민을 찾는 객관식 설문(30초·1분·2분 코스). 그림책풍 취향 카드, 마스터 10인과 호리타운 안내서, 실제 판매 중인 술 1·2·3순위 추천과 음용 방법, 구매처, 주민 도감 포함. 술 추천 테스트, 전통주·위스키 추천.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#182820">
-<meta property="og:site_name" content="HORITOWN"><meta property="og:title" content="HORITOWN · 나만의 술을 찾고 만드는 마을"><meta property="og:description" content="저마다 다른 취향을 가진 주민들과 함께 나만의 술을 찾고, 마스터들과 함께 나만의 술을 만들어 보세요. 짧은 설문으로 나와 닮은 호리타우너를 알려드려요."><meta property="og:image" content="https://yunbery86.github.io/img/og5.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://yunbery86.github.io/?s=5"><meta property="og:type" content="website">
-<meta name="description" content="저마다 다른 취향을 가진 주민들과 함께 나만의 술을 찾고, 마스터들과 함께 나만의 술을 만들어 보세요. 짧은 설문으로 나와 닮은 호리타우너와 나에게 맞는 술을 알려드려요.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-round.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -263,7 +261,7 @@ dialog img.out{width:100%;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}.
 </style></head><body>
 <main id="app"><div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><p>불러오는 중이에요…</p></div></div></div></main>
 <dialog id="dlg"></dialog>
-<script src="data.js?v=1797666467"></script><script src="engine.js?v=1797666467"></script>
+<script src="data.js"></script><script src="engine.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -401,7 +399,7 @@ const cap=(async()=>{try{if(!window.claude)return{};const[db,u]=await Promise.al
 let pend=ls('soolpend1');if(!Array.isArray(pend))pend=[];let rec=ls('soolrec1'),syncing=Promise.resolve();
 const wait=n=>new Promise(y=>setTimeout(y,n));
 function queue(){pend=pend.filter(x=>x.rid!==rec.rid).concat(rec).slice(-30);ls('soolpend1',pend);ls('soolrec1',rec);syncing=syncing.then(sync)}
-const ENDPOINT='https://script.google.com/macros/s/AKfycbzUBs9lpC9jitbrK75f08CuNVbWX8uVS61h2xB8ivOtFfgTyj9K2eHe5le9SqBJxtTv/exec'; // 외부 공개용: 구글 시트 수집 주소(collect/Code.gs 배포 주소)
+const ENDPOINT=''; // 외부 공개용: 구글 시트 수집 주소(collect/Code.gs 배포 주소)
 async function sendSheet(){for(const x of pend.slice()){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const R=rowOf(x),post=async row=>{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({rid:x.rid,row}),signal:c.signal,keepalive:true});return r.ok?r.text():''};let z=await post(R);if(z==='no')z=await post(R.slice(0,26));if(z!=='ok')return; /* 시트 코드가 예전 것이면 처음 20문항까지만 보낸다 */ pend=pend.filter(y=>y!==x);ls('soolpend1',pend)}catch(e){return}finally{clearTimeout(t)}}}
 async function sync(){if(ENDPOINT&&!window.claude)return sendSheet();const{db,uid}=await cap;if(!db||!uid||!pend.length)return;const ref=db.doc('responses/'+uid);
  for(let n=0;n<3;n++){try{const s=await ref.get();if(s.metadata&&s.metadata.fromCache){await wait(1500);continue}
@@ -536,7 +534,7 @@ async function showImg(kind){imgKind=kind||imgKind;if(!dlg.open)dlg.showModal();
  try{imgURL=await makeImg(imgKind);const t=pickType(ans);dlg.innerHTML=`<div class="dl">${seg}<img class="out" src="${imgURL}" alt="나의 HORITOWN 취향 카드 이미지"><p>이미지를 길게 누르거나 아래 버튼으로 저장하세요.</p><div class="row"><a class="btn red" href="${imgURL}" download="HORITOWN-No${NO(t)}-${imgKind==='story'?'9x16':'4x5'}.jpg">이미지 저장</a>${navigator.canShare?'<button class="btn alt" data-go="shareimg">이미지 공유</button>':''}</div><button class="btn alt" data-go="close">닫기</button></div>`}
  catch(e){dlg.innerHTML=`<div class="dl">${seg}<p>이미지를 만들지 못했어요. 화면을 캡처해 주세요.</p><button class="btn alt" data-go="close">닫기</button></div>`}}
 const say=m=>{const e=$('#cp');if(e)e.textContent=m};
-async function shareLink(t,text){const u=location.origin+location.pathname+'?s=5'+(t?'#r-'+NO(t):'');try{if(navigator.share){await navigator.share({title:'HORITOWN · 나만의 술을 찾고 만드는 마을',text,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
+async function shareLink(t,text){const u=location.origin+location.pathname+'?s=6'+(t?'#r-'+NO(t):'');try{if(navigator.share){await navigator.share({title:'HORITOWN · 나만의 술을 찾고 만드는 마을',text,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(u);say('링크를 복사했어요. 친구에게 보내 보세요.')}catch(e){say(u)}}
 const A={begin(m){if(!$('#agree')||!$('#agree').checked){const l=$('#agl');if(l){l.classList.add('need');$('#agm').hidden=false;l.scrollIntoView({block:'center',behavior:'smooth'});$('#agree').focus({preventScroll:true})}return}mode=COURSES.some(c=>c.k===m)?m:'full';cont=false;try{localStorage.setItem('soolt0',Date.now())}catch(e){}ans={};done=false;save();go('q1')},resume(){const i=qs().findIndex(q=>!ans[q.id]);go('q'+((i<0?qs().length-1:i)+1))},quick(){A.begin('quick')},mid(){A.begin('mid')},full(){A.begin('full')},more(){cont=true;mode='full';done=false;save();A.resume()},again(){go('start')},back,next,start:()=>go('start'),result:()=>go('result'),types:()=>go('types'),dexm(){const e=$('#dex-m');if(e)e.scrollIntoView({behavior:'smooth'})},world:()=>go('world'),stats:()=>go('stats'),restat:()=>stats(),mine(){mine=!mine;draw()},async csv(){try{await navigator.clipboard.writeText(tsv());say('복사했어요. 엑셀이나 구글 시트의 빈 시트에 붙여 넣으세요.')}catch(e){say('복사하지 못했어요. 다시 눌러 주세요.')}},
  img:()=>showImg('feed'),feed:()=>showImg('feed'),story:()=>showImg('story'),close:()=>dlg.close(),
@@ -716,6 +714,6 @@ const _atlBegin=A.begin;A.begin=function(m){_atlBegin(m);if(!done&&!Object.keys(
 
 function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h),r=/^r-(\d{2})$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='world'||/^map(-\d{2})?$/.test(h))world();else if(h==='masters')masters();else if(h==='find'||h==='make')journey(h);else if(/^m-\d{2}$/.test(h))master(h.slice(2));else if(r)resident(r[1]);else if(h==='stats')stats();else if(h==='atlas')atlasHome();else if(h==='atlas-report')atlasReport();else if(/^atlas-\d+$/.test(h))atlasQ(+h.slice(6));else if(h.startsWith('p-'))product(h.slice(2));else start()}
 addEventListener('hashchange',route);
-fetch('products.json?v=1797666467').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
+fetch('products.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
 }
 </script></body></html>
