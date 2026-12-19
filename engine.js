@@ -58,20 +58,20 @@ function scoreProduct(p,a){
   if(has(a,'abv')&&rangeSim(p.abv,rng(a.abv[0]),.3,.4)<.3)pen+=.12;
   return{p,s,parts,W,pen}}
 const SUP={takju:'ferm',yakju:'ferm',pyakju:'ferm',cheongju:'ferm',soju:'dist',spirit:'dist',whisky:'dist',brandy:'dist',fruit:'fruit',liqueur:'fruit',etc:'etc'};
-function recommend(a,db){
+function recommend(a,db,n=5){
   const key=QUESTIONS.map(q=>(a[q.id]||[]).join(',')).join('|')+(a.salt||'');
   if(!QUESTIONS.some(q=>has(a,q.id))){const easy=db.filter(p=>p.price<=30000&&p.abv<=20);if(easy.length>=20)db=easy}
   const L=db.map(p=>{const r=scoreProduct(p,a);const jit=hash(key+p.id);r.rank=r.s-r.pen+jit*(r.W?.012:.4)-(/추정/.test(p.flavor_basis||'')?.01:0);return r});
   const out=[];L.sort((x,y)=>y.rank-x.rank);
   const rest=L.slice();
-  while(out.length<3&&rest.length){let bi=0,bv=-9;const N=Math.min(rest.length,120);
+  while(out.length<n&&rest.length){let bi=0,bv=-9;const N=Math.min(rest.length,120);
     for(let i=0;i<N;i++){const r=rest[i];let v=r.rank;
       for(const o of out){if(o.p.maker&&o.p.maker===r.p.maker)v-=.08;if(o.p.name.slice(0,3)===r.p.name.slice(0,3))v-=.06;
         if(!has(a,'cat')&&o.p.cat===r.p.cat)v-=.05;else if(has(a,'cat')&&a.cat.length>1&&o.p.cat===r.p.cat)v-=.03;
         if(!has(a,'cat')&&SUP[o.p.cat]===SUP[r.p.cat])v-=.02}
       if(v>bv){bv=v;bi=i}}
-        // 모험파: 세 번째 자리는 고른 주종 밖에서 예산·탄산 조건을 지키는 술 하나를 소개
-    if(out.length===2&&has(a,'brave')&&a.brave[0]==='new'&&has(a,'cat')){const j=rest.findIndex(r=>!a.cat.includes(r.p.cat)&&r.pen<.4&&!out.some(o=>o.p.cat===r.p.cat));if(j>=0){const x=rest.splice(j,1)[0];x.wild=true;out.push(x);break}}
+        // 모험파: 마지막 자리는 고른 주종 밖에서 예산·탄산 조건을 지키는 술 하나를 소개
+    if(out.length===n-1&&has(a,'brave')&&a.brave[0]==='new'&&has(a,'cat')){const j=rest.findIndex(r=>!a.cat.includes(r.p.cat)&&r.pen<.4&&!out.some(o=>o.p.cat===r.p.cat));if(j>=0){const x=rest.splice(j,1)[0];x.wild=true;out.push(x);break}}
     out.push(rest.splice(bi,1)[0])}
   return out.sort((x,y)=>!!x.wild-!!y.wild||(y.s-y.pen)-(x.s-x.pen))}
 function typeScores(a){
