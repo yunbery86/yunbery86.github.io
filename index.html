@@ -192,7 +192,7 @@ dialog img.out{width:100%;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}.
 </style></head><body>
 <main id="app"><div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><p>불러오는 중이에요…</p></div></div></div></main>
 <dialog id="dlg"></dialog>
-<script src="data.js?v=1797654726"></script><script src="engine.js?v=1797654726"></script>
+<script src="data.js?v=1797654849"></script><script src="engine.js?v=1797654849"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -248,10 +248,10 @@ function world(){const T=TYPES,MS=MASTERS;
  <section class="gend"><p class="wm">HORITOWN</p><p>나만의 술을 찾고 만드는 마을</p>${RULE}<p style="font:700 20px/1.4 var(--en);letter-spacing:.08em;color:var(--iv)">FIND YOUR SOOL. MAKE YOUR OWN.</p><p>나만의 술을 찾고, 나만의 술을 만들다.</p><button class="btn" data-go="start">호리타운에서 나와 닮은 주민 찾기</button></section>
  </div>${COPYR}</div>`;
  if(location.hash==='#masters')setTimeout(()=>$('#masters').scrollIntoView(),0);else scrollTo(0,0)}
-const JR={find:{m:8,t:'FIND YOUR SOOL',k:'나만의 술을 찾는 여정',who:'The Curator',lead:'주류 큐레이터 아틀라스와 함께 내 술 취향과, 내가 어떤 사람인지를 발견하는 여정이에요.',
+const JR={find:{m:1,t:'FIND YOUR SOOL',k:'나만의 술을 찾는 여정',who:'The Curator',lead:'주류 큐레이터 아틀라스와 함께 내 술 취향과, 내가 어떤 사람인지를 발견하는 여정이에요.',
   steps:['호리타운에 들어서요','술 취향 설문에 답해요','스무 주민 중 나와 닮은 주민을 만나요','내 취향에 맞는 술을 추천받아요','마스터와 마을 곳곳을 탐험해요','새로운 술과 풍미를 맛봐요','내 취향을 기록하고 취향 지도를 완성해요'],
   biz:'주류 취향 진단, 큐레이션, 그리고 나에게 맞는 술을 만나는 일로 이어져요.'},
- make:{m:9,t:'MAKE YOUR OWN',k:'나만의 술을 만드는 여정',who:'The Master Blender',lead:'블렌딩 장인 파보와 함께 여러 마스터의 도움을 받아 나만의 술을 만들어 가는 여정이에요. 파보는 여정 내내 곁에 있다가, 8번째 퀘스트에서 직접 블렌딩을 함께해요.',
+ make:{m:2,t:'MAKE YOUR OWN',k:'나만의 술을 만드는 여정',who:'The Master Blender',lead:'블렌딩 장인 파보와 함께 여러 마스터의 도움을 받아 나만의 술을 만들어 가는 여정이에요. 파보는 여정 내내 곁에 있다가, 8번째 퀘스트에서 직접 블렌딩을 함께해요.',
   steps:['찾아낸 취향을 들고 파보를 만나요','원재료와 발효, 양조, 증류를 알아 가요','보태니컬과 숙성으로 향과 깊이를 더해요','나만의 향미 조합과 블렌딩을 설계해요','칵테일 재료로 새로운 가능성을 더해요','나만의 병과 라벨을 디자인해요','나만의 술을 한 병에 담아 완성해요'],
   biz:'맞춤 블렌딩, 주류 개발과 제조 서비스로 이어져요.'}};
 const door=k=>{const j=JR[k],m=MASTERS[j.m],qs=QSTAGE.filter(g=>g.j===k).flatMap(g=>g.q);return `<a class="jr door" href="#${k}"><div class="hd">${mthumb(m)}<div><p class="en">with ${m.nm}, ${j.who}</p><h3>${j.t}</h3><p class="small">${j.k}</p></div></div><p>${j.lead}</p><p class="small">QUEST ${qs.length>1?`${p2q(qs[0])} ~ ${p2q(qs[qs.length-1])}`:p2q(qs[0])} · ${qs.map(q=>MQ(q).sp).join(' → ')}</p><span class="go">${k==='find'?'FIND YOUR SOOL 가이드 펼치기':'MAKE YOUR OWN 가이드 펼치기'} →</span></a>`};
@@ -278,7 +278,7 @@ function master(no){const i=MASTERS.findIndex(m=>m.no===no);if(i<0)return world(
 function start(){const ok=!!ls('soolok1');app.innerHTML=`<div class="cover pg"><div class="book"><div class="in">
  <div><p class="wm">HORITOWN</p></div><div class="tagl"><span>나만의 술을 찾고 만드는 마을</span></div>
  <figure class="hero" style="margin:4px auto 0"><img src="${HERO}" alt="호리타운의 동물 주민들이 술상에 둘러앉은 그림" onerror="this.hidden=true"></figure>
- <a class="gcta" href="#world">${mthumb(MASTERS[8])}<span><span class="en">HORITOWN Guide</span><b>호리타운 안내서 펼치기</b><small>처음 오셨나요? 마을과 마스터 10인을 소개할게요</small></span><span class="ar" aria-hidden="true">→</span></a>
+ <a class="gcta" href="#world">${mthumb(MASTERS[1])}<span><span class="en">HORITOWN Guide</span><b>호리타운 안내서 펼치기</b><small>처음 오셨나요? 마을과 마스터 10인을 소개할게요</small></span><span class="ar" aria-hidden="true">→</span></a>
  ${RULE}<div style="display:grid;gap:10px"><p class="en" style="color:var(--gd2)">Find Your Sool</p><h1>나의 술 취향 카드</h1><p class="lead">나만의 술을 찾고 만드는 마을, 호리타운.<br>스무 명의 주민 중 나와 가장 닮은 주민은 누구일까요?</p></div>
  <label class="agree" id="agl"><input type="checkbox" id="agree" ${ok?'checked':''}><span><b>만 19세 이상</b>이며, 아래 안내대로 응답이 익명 통계로 저장되는 것에 동의해요.</span></label>
  <div class="cs" role="group" aria-label="진단 코스">${COURSES.map((c,i)=>`<button class="btn" data-go="${c.k}"><span class="rn">${RN[i]}</span><span>${c.t}</span><em><b>${c.m}</b>${c.ids.length}문항</em></button>`).join('')}</div><p class="small" id="agm" role="status" hidden>먼저 위의 만 19세 이상 확인에 체크해 주세요.</p>
@@ -462,6 +462,6 @@ document.addEventListener('click',e=>{const bl=e.target.closest('.buy a');if(bl&
  const b=e.target.closest('[data-go],[data-v]');if(e.target===dlg){dlg.close();return}if(!b)return;if(b.dataset.go)A[b.dataset.go]&&A[b.dataset.go]();else if(b.dataset.v)pickOpt(b.dataset.v)});
 function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h),r=/^r-(\d{2})$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='world'||h==='masters')world();else if(h==='find'||h==='make')journey(h);else if(/^m-\d{2}$/.test(h))master(h.slice(2));else if(r)resident(r[1]);else if(h==='stats')stats();else if(h.startsWith('p-'))product(h.slice(2));else start()}
 addEventListener('hashchange',route);
-fetch('products.json?v=1797654726').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
+fetch('products.json?v=1797654849').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
 }
 </script></body></html>
