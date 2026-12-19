@@ -262,7 +262,7 @@ dialog img.out{width:100%;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}.
 </style></head><body>
 <main id="app"><div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><p>불러오는 중이에요…</p></div></div></div></main>
 <dialog id="dlg"></dialog>
-<script src="data.js?v=1797667212"></script><script src="engine.js?v=1797667212"></script>
+<script src="data.js?v=1797667408"></script><script src="engine.js?v=1797667408"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -337,7 +337,7 @@ function journey(k){const j=JR[k],m=MASTERS[j.m],o=k==='find'?'make':'find',G=QS
  <section class="gsec"><header><span class="gsn">01</span><p class="en">Your Guide</p><h2>안내자 · ${m.ko} ${m.nm}</h2></header><a class="qi" href="#m-${m.no}" style="border-top:1px solid var(--ln)"><span class="n">M.${m.no}</span>${mthumb(m)}<span><b>“${m.line}”</b><span class="small">${m.per}</span></span></a></section>
  <section class="gsec"><header><span class="gsn">02</span><p class="en">The Journey</p><h2>이렇게 진행돼요</h2></header><ol class="steps">${j.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p class="small">${j.biz}</p></section>
  <section class="gsec"><header><span class="gsn">03</span><p class="en">Quests</p><h2>${k==='find'?'첫 번째 퀘스트':'두 번째부터 열 번째 퀘스트'}</h2></header><ol class="qlist">${G.map(g=>`<li class="qst">${g.k}</li>`+g.q.map(qrow).join('')).join('')}</ol>${k==='make'?'<p class="small">퀘스트는 이야기 속 여정이에요. 모든 술이 실제로 이 순서대로 만들어진다는 뜻은 아니에요.</p>':''}</section>
- ${k==='find'?`<section class="gend"><p class="it">Find Your Sool</p>${done?'<h2 style="color:var(--iv)">카드를 들고 아틀라스를 찾아가 보세요</h2><p>향, 맛, 여운, 주종, 도수, 원재료까지 내 술 취향을 더 깊이 읽어 줘요.</p><a class="btn" href="#atlas">내 술 취향 분석하기</a>':'<h2 style="color:var(--iv)">지금 바로 취향 카드를 받으러 가 보세요</h2><p>30초 설문이면 나와 닮은 주민이 가게에서 카드를 건네줘요.</p><button class="btn" data-go="start">호리타운에서 나와 닮은 주민 찾기</button>'}</section>`:`<section class="gend"><p class="it">Make Your Sool</p><h2 style="color:var(--iv)">블렌딩 공방은 문을 열 준비를 하고 있어요</h2><p>먼저 주민에게 취향 카드를 받고, 취향 안내소에 들러 주세요.</p><button class="btn" data-go="start">호리타운에서 나와 닮은 주민 찾기</button></section>`}
+ ${k==='find'?`<section class="gend"><p class="it">Find Your Sool</p>${done?'<h2 style="color:var(--iv)">카드를 들고 아틀라스를 찾아가 보세요</h2><p>향, 맛, 여운, 주종, 도수, 원재료까지 내 술 취향을 더 깊이 읽어 줘요.</p><a class="btn" href="#atlas">내 술 취향 분석하기</a>':'<h2 style="color:var(--iv)">지금 바로 취향 카드를 받으러 가 보세요</h2><p>30초 설문이면 나와 닮은 주민이 가게에서 카드를 건네줘요.</p><button class="btn" data-go="start">호리타운에서 나와 닮은 주민 찾기</button>'}</section>`:`<section class="gend"><p class="it">Coming Soon</p><h2 style="color:var(--iv)">블렌딩 공방은 문을 열 준비를 하고 있어요</h2><p>먼저 주민에게 취향 카드를 받고, 취향 안내소에 들러 주세요.</p><button class="btn" data-go="start">호리타운에서 나와 닮은 주민 찾기</button></section>`}
  <div class="row"><a class="btn alt" href="#${o}">${JR[o].t} 가이드 보기</a><button class="btn alt" data-go="world">호리타운 안내서로</button></div>
  </div>${COPYR}</div>`;scrollTo(0,0)}
 /* 마을 지도: 위(마스터 구역 1536)와 아래(주민 거리 1536)를 140px 겹쳐 붙인 1536×2932 */
@@ -715,6 +715,6 @@ const _atlBegin=A.begin;A.begin=function(m){_atlBegin(m);if(!done&&!Object.keys(
 
 function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h),r=/^r-(\d{2})$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='world'||/^map(-\d{2})?$/.test(h))world();else if(h==='masters')masters();else if(h==='find'||h==='make')journey(h);else if(/^m-\d{2}$/.test(h))master(h.slice(2));else if(r)resident(r[1]);else if(h==='stats')stats();else if(h==='atlas')atlasHome();else if(h==='atlas-report')atlasReport();else if(/^atlas-\d+$/.test(h))atlasQ(+h.slice(6));else if(h.startsWith('p-'))product(h.slice(2));else start()}
 addEventListener('hashchange',route);
-fetch('products.json?v=1797667212').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
+fetch('products.json?v=1797667408').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
 }
 </script></body></html>
