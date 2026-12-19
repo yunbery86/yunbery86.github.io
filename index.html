@@ -192,7 +192,7 @@ dialog img.out{width:100%;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}.
 </style></head><body>
 <main id="app"><div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><p>불러오는 중이에요…</p></div></div></div></main>
 <dialog id="dlg"></dialog>
-<script src="data.js?v=1797655933"></script><script src="engine.js?v=1797655933"></script>
+<script src="data.js?v=1797656591"></script><script src="engine.js?v=1797656591"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -238,7 +238,7 @@ function world(){const T=TYPES,MS=MASTERS;
   <p class="small">탐험하고, 발견하고, 모으고, 나누고, 자라고, 만들어 가는 마을이에요. 모든 주민이 자기 일을 하며 서로 이어져 있어요.</p></section>
  <section class="gsec"><header><span class="gsn">02</span><p class="en">HORITOWNER</p><h2>호리타운에 사는 사람들</h2></header>
   <p>호리타우너는 저마다 성격과 취향, 직업을 가진 동물 주민들이에요. 일반 주민 20명과 마스터 10명, 모두 서른 명이 살고 있어요.</p>
-  <div class="two"><div class="panel tw"><p class="en">Hori Towners · 20</p><h2>일반 주민</h2><p class="q">“나는 어떤 취향을 가진 사람일까?”</p><p>취향 설문으로 만나는 스무 명의 주민이에요. 주류 카드의 주인공이자, 호리타운에서 나를 대신하는 또 하나의 나예요.</p><div class="thumbs">${T.map(t=>`<img src="${timg(t)}" alt="" loading="lazy">`).join('')}</div><button class="btn alt" data-go="types">주민 도감 보기</button></div>
+  <div class="two"><div class="panel tw"><p class="en">Hori Towners · 20</p><h2>일반 주민</h2><p class="q">“나는 어떤 취향을 가진 사람일까?”</p><p>취향 설문으로 만나는 스무 명의 주민이에요. 주류 카드의 주인공이자, 호리타운에서 나를 대신하는 또 하나의 나예요.</p><div class="thumbs">${T.map(t=>`<img src="${timg(t)}" alt="" loading="lazy">`).join('')}</div><button class="btn alt" data-go="types">호리타우너 도감 보기</button></div>
   <div class="panel tw"><p class="en">Hori Masters · 10</p><h2>마스터</h2><p class="q">“나는 어떤 술을 찾고 만들 수 있을까?”</p><p>술을 키우고, 빚고, 다듬고, 담는 장인과 농부, 상인이에요. 저마다 공방과 농장, 가게를 꾸리며 내 술을 찾고 만드는 길을 도와줘요.</p><div class="thumbs m5">${MS.map(mthumb).join('')}</div><a class="btn alt" href="#masters">마스터 10인 보기</a></div></div></section>
  <section class="gsec" id="journeys"><header><span class="gsn">03</span><p class="en">Two Journeys</p><h2>호리타운의 두 가지 여정</h2><p>호리타운의 여정은 나만의 술을 찾는 데서 시작해, 나만의 술을 만들어 한 병에 담는 데서 끝나요. 두 여정은 이어져 있어요. 취향을 발견하면 나만의 술을 만들 수 있고, 술을 만들며 내 취향을 더 깊이 알게 돼요.</p></header>
   <div class="two">${door('find')}${door('make')}</div>
@@ -462,6 +462,6 @@ document.addEventListener('click',e=>{const bl=e.target.closest('.buy a');if(bl&
  const b=e.target.closest('[data-go],[data-v]');if(e.target===dlg){dlg.close();return}if(!b)return;if(b.dataset.go)A[b.dataset.go]&&A[b.dataset.go]();else if(b.dataset.v)pickOpt(b.dataset.v)});
 function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h),r=/^r-(\d{2})$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='world')world();else if(h==='masters')masters();else if(h==='find'||h==='make')journey(h);else if(/^m-\d{2}$/.test(h))master(h.slice(2));else if(r)resident(r[1]);else if(h==='stats')stats();else if(h.startsWith('p-'))product(h.slice(2));else start()}
 addEventListener('hashchange',route);
-fetch('products.json?v=1797655933').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
+fetch('products.json?v=1797656591').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
 }
 </script></body></html>
