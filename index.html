@@ -263,7 +263,7 @@ dialog img.out{width:100%;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}.
 </style></head><body>
 <main id="app"><div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><p>불러오는 중이에요…</p></div></div></div></main>
 <dialog id="dlg"></dialog>
-<script src="data.js?v=1797666347"></script><script src="engine.js?v=1797666347"></script>
+<script src="data.js?v=1797666467"></script><script src="engine.js?v=1797666467"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -352,12 +352,11 @@ function selR(id){const t=TYPES.find(x=>x.id===id),me=done?pickType(ans).id:'',b
  :`<div><p class="en">Start your journey</p><p>${done?'':'진단을 마치면 나와 닮은 호리타우너의 가게에서 길이 시작돼요. '}지도에서 주민 가게를 눌러 보세요.</p>${done?'':'<div class="row"><button class="btn" data-go="start">나와 닮은 호리타우너 찾기</button></div>'}</div>`}
 const mcard=m=>`<article class="card mcard" style="--tc:${m.c}"><div class="cin"><header><span class="brand">HORI MASTER</span><span class="no">M. ${m.no}</span></header><figure class="art" style="margin-bottom:0">${badge(m)}<img src="${mimg(m)}" alt="${m.ko} ${m.nm}, ${m.an} 일러스트"></figure><div class="plate"><p class="en">${m.en}</p><h1>${m.nm}</h1><p class="theme">${m.ko} · ${m.an}</p></div>${RULE}<p class="desc" style="text-align:center">“${m.line}”</p><dl class="mv" style="grid-template-columns:3.4em minmax(0,1fr)"><dt>공간</dt><dd>${m.sp}</dd><dt>가치</dt><dd>${m.val}</dd></dl><footer><span></span><span>Quest ${p2q(m.q)}</span></footer></div></article>`;
 function master(no){const i=MASTERS.findIndex(m=>m.no===no);if(i<0)return world();const m=MASTERS[i],pv=MASTERS[(i+9)%10],nx=MASTERS[(i+1)%10];
- app.innerHTML=`<div class="wrap wide">${mast('world','안내서로')}<section class="reshead pg">${mcard(m)}<div class="side"><p class="it" style="font-size:20px;color:var(--gd2)">Master No. ${m.no} · Quest ${p2q(m.q)}</p><h2>${m.ko} ${m.nm}</h2>${m.bd?`<div class="bdgp">${badge(m)}<p><b>${m.bd.en}</b><br>${m.bd.d}</p></div>`:''}<p class="shop">호리타운에서 <b>${JS(m.sp,'</b>을','</b>를')} 운영해요.</p>${m.guide?`<p><a class="btn alt" href="#${m.guide==='FIND YOUR SOOL'?'find':'make'}">${m.guide} 여정의 안내자 · 가이드 보기</a></p>`:''}
+ app.innerHTML=`<div class="wrap wide">${mast('world','안내서로')}<section class="reshead pg">${mcard(m)}<div class="side"><p class="it" style="font-size:20px;color:var(--gd2)">Master No. ${m.no} · Quest ${p2q(m.q)}</p><h2>${m.ko} ${m.nm}</h2>${m.bd?`<div class="bdgp">${badge(m)}<p><b>${m.bd.en}</b><br>${m.bd.d}</p></div>`:''}<p class="shop">호리타운에서 <b>${JS(m.sp,'</b>을','</b>를')} 운영해요.</p>
  <p class="quote">“${m.line}”</p>
  <div class="panel"><h2>이런 마스터예요</h2><p>${m.per}</p><p style="margin-top:10px" class="small">${m.why}</p></div>
  <div class="panel"><h2>${m.sp}에서</h2><dl class="spec"><dt>하는 일</dt><dd>${m.role}</dd><dt>상징</dt><dd>${m.val}</dd><dt>도구</dt><dd>${m.tool}</dd></dl></div>
  <div class="panel"><h2>QUEST ${p2q(m.q)} · ${m.cv}</h2><p>${m.qd}</p></div>${m.no==='02'?`<div class="atlcta"><div class="atlh">${mthumb(m)}<div><p class="it">Quest 01 · Taste Reading</p><h3>“카드를 보여 주세요. 함께 더 깊이 읽어 볼게요.”</h3></div></div><p class="small">향, 맛, 여운, 주종, 도수, 원재료. 여섯 가지 항목으로 내 술 취향을 더 깊고 넓게 찾아요. 2~3분이면 돼요.</p><a class="btn" href="#atlas">${atl.fin?'내 취향 진단서 보기':'내 술 취향 분석하기'}</a></div>`:''}
- <div class="row"><a class="btn alt" href="#m-${pv.no}">← M. ${pv.no}</a><a class="btn alt" href="#m-${nx.no}">M. ${nx.no} →</a></div>
  <div class="row"><button class="btn" data-go="world">호리타운 안내서로</button><button class="btn alt" data-go="start">나와 닮은 주민 찾기</button></div></div></section>${COPYR}</div>`;scrollTo(0,0)}
 /* 표지 */
 function start(){const ok=!!ls('soolok1');app.innerHTML=`<div class="cover pg"><div class="book"><div class="in">
@@ -717,6 +716,6 @@ const _atlBegin=A.begin;A.begin=function(m){_atlBegin(m);if(!done&&!Object.keys(
 
 function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h),r=/^r-(\d{2})$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='world'||/^map(-\d{2})?$/.test(h))world();else if(h==='masters')masters();else if(h==='find'||h==='make')journey(h);else if(/^m-\d{2}$/.test(h))master(h.slice(2));else if(r)resident(r[1]);else if(h==='stats')stats();else if(h==='atlas')atlasHome();else if(h==='atlas-report')atlasReport();else if(/^atlas-\d+$/.test(h))atlasQ(+h.slice(6));else if(h.startsWith('p-'))product(h.slice(2));else start()}
 addEventListener('hashchange',route);
-fetch('products.json?v=1797666347').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
+fetch('products.json?v=1797666467').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
 }
 </script></body></html>
