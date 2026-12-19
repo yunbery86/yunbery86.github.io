@@ -86,6 +86,7 @@ function typeScores(a){
   for(const[k,x]of[['fruit',.3],['scent',.3],['dessert',.2],['coffee',.2],['weather',.12]])if(has(a,k))for(const m of pickV(VIBES[k],a[k]))for(const c of m.a||[])w[c]=Math.max(w[c]||0,x);
   return TYPES.map(t=>{
     if(t.id==='t20')return{t,s:-1};
+    if(t.r.sparkle>=2&&v.sparkle===0)return{t,s:-9}; // 탄산이 없는 게 좋다면 탄산 유형(톡 쏘는 수달)은 나오지 않는다
     let s=0,top=0;for(const c in t.a){const x=(w[c]||0)*t.a[c];top=Math.max(top,x);s+=x*.35}
     s+=top*2.2;
     let n=0,r=0;for(const k in t.r){n++;if(v[k]!=null)r+=(near(v[k],t.r[k],k==='sparkle'?2:4)-.6)}
