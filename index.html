@@ -192,7 +192,7 @@ dialog img.out{width:100%;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}.
 </style></head><body>
 <main id="app"><div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><p>불러오는 중이에요…</p></div></div></div></main>
 <dialog id="dlg"></dialog>
-<script src="data.js?v=1797654502"></script><script src="engine.js?v=1797654502"></script>
+<script src="data.js?v=1797654726"></script><script src="engine.js?v=1797654726"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -235,7 +235,7 @@ function world(){const T=TYPES,MS=MASTERS;
   <p class="lead">호리타운은 세상의 다양한 술과 풍미, 그리고 저마다 다른 취향을 가진 동물 주민들이 사는 마을이에요.</p>
   <p>이곳에서 나와 닮은 주민을 만나 내 술 취향을 발견하고, 여러 술과 풍미를 탐험하고, 특별한 기술을 가진 마스터들의 도움을 받아 나만의 술을 만들 수 있어요. 마을에는 술이 태어나는 모든 과정이 함께 있어요.</p>
   <div class="chips">${['원재료','발효','양조','증류','숙성','침출','블렌딩','칵테일','병 제작'].map(x=>`<span>${x}</span>`).join('')}</div>
-  <p class="small">한 편의 RPG처럼 탐험하고, 발견하고, 모으고, 나누고, 자라고, 만들어 가는 마을이에요. 모든 주민이 자기 일을 하며 서로 이어져 있어요.</p></section>
+  <p class="small">탐험하고, 발견하고, 모으고, 나누고, 자라고, 만들어 가는 마을이에요. 모든 주민이 자기 일을 하며 서로 이어져 있어요.</p></section>
  <section class="gsec"><header><span class="gsn">02</span><p class="en">HORITOWNER</p><h2>호리타운에 사는 사람들</h2></header>
   <p>호리타우너는 저마다 성격과 취향, 직업을 가진 동물 주민들이에요. 일반 주민 20명과 마스터 10명, 모두 서른 명이 살고 있어요.</p>
   <div class="two"><div class="panel tw"><p class="en">Hori Towners · 20</p><h2>일반 주민</h2><p class="q">“나는 어떤 취향을 가진 사람일까?”</p><p>취향 설문으로 만나는 스무 명의 주민이에요. 주류 카드의 주인공이자, 호리타운에서 나를 대신하는 또 하나의 나예요.</p><div class="thumbs">${T.map(t=>`<img src="${timg(t)}" alt="" loading="lazy">`).join('')}</div><button class="btn alt" data-go="types">주민 도감 보기</button></div>
@@ -362,7 +362,7 @@ const sure=()=>{const Q=qs();const n=Q.filter(q=>ans[q.id]&&ans[q.id].length).le
 function KW(t){if(t.id==='t20')return['처음 보는 술','모든 향','열린 입맛'];const a=Object.entries(t.a).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>AROMA[x[0]]).filter(Boolean),r=t.r,s=[];
  if((r.sparkle||0)>=2)s.push('톡 쏘는 기포');if((r.sweet||0)>=3)s.push('진한 단맛');if((r.acid||0)>=3)s.push('산뜻한 산미');if((r.bitter||0)>=3)s.push('쌉쌀함');if((r.heat||0)>=3.4)s.push('높은 도수');if((r.umami||0)>=3)s.push('감칠맛');if((r.finish||0)>=3.4)s.push('긴 여운');if((r.body||0)>=3&&s.length<1)s.push('묵직함');if(t.id==='t17')s.push('깔끔한 끝맛');
  return[...a,...s].slice(0,4)}
-const card=(t,cls='')=>`<article class="card ${cls}" style="${tcol(t)}"><div class="cin"><header><span class="brand">HORIMIO</span><span class="no">No. ${NO(t)}</span></header><figure class="art" style="margin-bottom:0"><img src="${timg(t)}" alt="${t.n} 판화 일러스트"></figure><div class="plate"><p class="en">${RS(t).en}</p><h1>${t.n}</h1><p class="theme">${t.t}</p></div>${RULE}<p class="desc">${t.d}</p><ul class="kw" aria-label="맛과 향 키워드">${KW(t).map(k=>`<li>${k}</li>`).join('')}</ul><dl class="mv"><dt>특기</dt><dd><b>${t.m[0]}</b>${t.m[1]}</dd><dt>약점</dt><dd>${t.w}</dd></dl><footer><span>A Universe in a Bottle</span><span>${NO(t)} / 20</span></footer></div></article>`;
+const card=(t,cls='')=>`<article class="card ${cls}" style="${tcol(t)}"><div class="cin"><header><span class="brand">HORITOWN</span><span class="no">No. ${NO(t)}</span></header><figure class="art" style="margin-bottom:0"><img src="${timg(t)}" alt="${t.n} 판화 일러스트"></figure><div class="plate"><p class="en">${RS(t).en}</p><h1>${t.n}</h1><p class="theme">${t.t}</p></div>${RULE}<p class="desc">${t.d}</p><ul class="kw" aria-label="맛과 향 키워드">${KW(t).map(k=>`<li>${k}</li>`).join('')}</ul><dl class="mv"><dt>특기</dt><dd><b>${t.m[0]}</b>${t.m[1]}</dd><dt>약점</dt><dd>${t.w}</dd></dl><footer><span>A Universe in a Bottle</span><span>${NO(t)} / 20</span></footer></div></article>`;
 const LB={cat:'주종',price:'가격',ml:'용량',abv:'도수',aroma:'향',sweet:'단맛',acid:'신맛',bitter:'쓴맛',umami:'끝맛',body:'바디감',sparkle:'탄산',heat:'알코올감',finish:'여운',mood:'기분',who:'자리',crave:'당기는 맛',menu:'음식',place:'장소',weather:'계절',why:'이유',role:'술자리',serve:'마시는 법',coffee:'커피 취향',dessert:'디저트 취향',fruit:'과일 취향',scent:'좋아하는 냄새',origin:'나라'};const SOFT=['mood','who','crave','menu',...Object.keys(VIBES)];
 function why(r,n=4){const g=r.parts.filter(x=>x.s>=(SOFT.includes(x.k)?.66:.8)).sort((x,y)=>y.w*y.s-x.w*x.s).slice(0,n).map(x=>`<span>${LB[x.k]} ${SOFT.includes(x.k)?'궁합':'일치'}</span>`);
  const miss=r.parts.filter(x=>x.s<.55&&['cat','price','abv','ml','sparkle'].includes(x.k)||x.k==='aroma'&&x.s<.3).map(x=>`<span class="no">${LB[x.k]} 다름</span>`);return(r.wild?'<span>모험 추천</span>':'')+g.join('')+miss.join('')}
@@ -416,7 +416,7 @@ async function makeImg(kind){const t=pickType(ans),R=recommend(ans,DB),rs=RS(t),
  const fit=(s,f,mw)=>{x.font=f;while(x.measureText(s).width>mw&&s.length>3)s=s.slice(0,-2)+'…';return s};
  const dia=(a,b,r)=>{x.save();x.translate(a,b);x.rotate(Math.PI/4);x.fillStyle=GD;x.fillRect(-r,-r,2*r,2*r);x.restore()};
  x.fillStyle=FG;x.fillRect(0,0,W,H);x.fillStyle=PP;x.fillRect(26,26,W-52,H-52);x.strokeStyle=GD;x.lineWidth=2;x.strokeRect(40,40,W-80,H-80);x.lineWidth=1;x.strokeRect(48,48,W-96,H-96);for(const[a,b]of[[40,40],[W-40,40],[40,H-40],[W-40,H-40]])dia(a,b,7);
- ctr('HORIMIO','600 44px '+EN,124,FG,15);ctr('A Universe in a Bottle','500 26px '+EN,162,WN);
+ ctr('HORITOWN','600 44px '+EN,124,FG,15);ctr('나만의 술을 찾고 만드는 마을','500 24px '+SR,162,WN);
  const wrap=(s,f,mw)=>{x.font=f;let l='';const L=[];for(const w of s.split(' ')){const n=l?l+' '+w:w;if(x.measureText(n).width>mw&&l){L.push(l);l=w}else l=n}L.push(l);return L};
  const art=async(ax,ay,aw,ah)=>{x.fillStyle=rs.c;x.fillRect(ax,ay,aw,ah);
   try{const i=await load(timg(t)),k=Math.max(aw/i.width,ah/i.height);x.save();x.beginPath();x.rect(ax,ay,aw,ah);x.clip();x.drawImage(i,ax+(aw-i.width*k)/2,ay+(ah-i.height*k)/2,i.width*k,i.height*k);x.restore()}catch(e){}
@@ -443,25 +443,25 @@ async function makeImg(kind){const t=pickType(ans),R=recommend(ans,DB),rs=RS(t),
    x.fillStyle=GD;x.fillRect(a+18,y+ch-84,cw-36,1);
    x.fillStyle=INK;x.fillText(fit(p.name,'600 23px '+SS,cw-36),a+18,y+ch-50);x.font='400 21px '+SS;x.fillStyle=WN;x.fillText(won(p.price),a+18,y+ch-20);
    x.fillStyle=FG;x.fillRect(a,y,96,40);x.fillStyle=GD;sp(1);x.font='800 21px '+SR;x.fillText((j+1)+'순위',a+14,y+28);sp(0)}}
- ctr(`HORIMIO · 나의 술 취향 카드 · ${location.host||'horimio'}`,'500 20px '+SS,H-70,WN,1);
+ ctr(`HORITOWN · 나의 술 취향 카드 · ${location.host||'horitown'}`,'500 20px '+SS,H-70,WN,1);
  return c.toDataURL('image/jpeg',.92)}
 let imgKind='feed',imgURL='';
 async function showImg(kind){imgKind=kind||imgKind;if(!dlg.open)dlg.showModal();const seg=`<div class="seg" role="group" aria-label="이미지 비율"><button class="btn" data-go="feed" aria-pressed="${imgKind==='feed'}">피드용 4:5</button><button class="btn" data-go="story" aria-pressed="${imgKind==='story'}">스토리용 9:16</button></div>`;
  dlg.innerHTML=`<div class="dl">${seg}<p>카드를 인쇄하는 중…</p></div>`;
- try{imgURL=await makeImg(imgKind);const t=pickType(ans);dlg.innerHTML=`<div class="dl">${seg}<img class="out" src="${imgURL}" alt="나의 HORIMIO 취향 카드 이미지"><p>이미지를 길게 누르거나 아래 버튼으로 저장하세요.</p><div class="row"><a class="btn red" href="${imgURL}" download="HORIMIO-No${NO(t)}-${imgKind==='story'?'9x16':'4x5'}.jpg">이미지 저장</a>${navigator.canShare?'<button class="btn alt" data-go="shareimg">이미지 공유</button>':''}</div><button class="btn alt" data-go="close">닫기</button></div>`}
+ try{imgURL=await makeImg(imgKind);const t=pickType(ans);dlg.innerHTML=`<div class="dl">${seg}<img class="out" src="${imgURL}" alt="나의 HORITOWN 취향 카드 이미지"><p>이미지를 길게 누르거나 아래 버튼으로 저장하세요.</p><div class="row"><a class="btn red" href="${imgURL}" download="HORITOWN-No${NO(t)}-${imgKind==='story'?'9x16':'4x5'}.jpg">이미지 저장</a>${navigator.canShare?'<button class="btn alt" data-go="shareimg">이미지 공유</button>':''}</div><button class="btn alt" data-go="close">닫기</button></div>`}
  catch(e){dlg.innerHTML=`<div class="dl">${seg}<p>이미지를 만들지 못했어요. 화면을 캡처해 주세요.</p><button class="btn alt" data-go="close">닫기</button></div>`}}
 const say=m=>{const e=$('#cp');if(e)e.textContent=m};
-async function shareLink(t,text){const u=location.href.split('#')[0]+(t?'#r-'+NO(t):'');try{if(navigator.share){await navigator.share({title:'HORIMIO · 나의 술 취향 카드',text,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
+async function shareLink(t,text){const u=location.href.split('#')[0]+(t?'#r-'+NO(t):'');try{if(navigator.share){await navigator.share({title:'HORITOWN · 나의 술 취향 카드',text,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(u);say('링크를 복사했어요. 친구에게 보내 보세요.')}catch(e){say(u)}}
 const A={begin(m){if(!$('#agree')||!$('#agree').checked){const l=$('#agl');if(l){l.classList.add('need');$('#agm').hidden=false;l.scrollIntoView({block:'center',behavior:'smooth'});$('#agree').focus({preventScroll:true})}return}mode=COURSES.some(c=>c.k===m)?m:'full';cont=false;try{localStorage.setItem('soolt0',Date.now())}catch(e){}ans={};done=false;save();go('q1')},resume(){const i=qs().findIndex(q=>!ans[q.id]);go('q'+((i<0?qs().length-1:i)+1))},quick(){A.begin('quick')},mid(){A.begin('mid')},full(){A.begin('full')},more(){cont=true;mode='full';done=false;save();A.resume()},again(){go('start')},back,next,start:()=>go('start'),result:()=>go('result'),types:()=>go('types'),world:()=>go('world'),stats:()=>go('stats'),restat:()=>stats(),mine(){mine=!mine;draw()},async csv(){try{await navigator.clipboard.writeText(tsv());say('복사했어요. 엑셀이나 구글 시트의 빈 시트에 붙여 넣으세요.')}catch(e){say('복사하지 못했어요. 다시 눌러 주세요.')}},
  img:()=>showImg('feed'),feed:()=>showImg('feed'),story:()=>showImg('story'),close:()=>dlg.close(),
- async shareimg(){try{const b=await (await fetch(imgURL)).blob(),f=new File([b],'HORIMIO.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'HORIMIO · 나의 술 취향 카드'})}catch(e){}},
+ async shareimg(){try{const b=await (await fetch(imgURL)).blob(),f=new File([b],'HORITOWN.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'HORITOWN · 나의 술 취향 카드'})}catch(e){}},
  share(){const t=pickType(ans);shareLink(t,`호리타운에서 나와 가장 닮은 주민은 No.${NO(t)} ‘${t.n}’${JS(t.n,'이래요','래요').slice(t.n.length)}. 당신의 주민은 누구일까요?`)},
  sharer(){const n=/^#r-(\d+)/.exec(location.hash),t=n&&TYPES[+n[1]-1];if(t)shareLink(t,`호리타운 주민 No.${NO(t)} ‘${t.n}’`)},copy(){A.share()}};
 document.addEventListener('click',e=>{const bl=e.target.closest('.buy a');if(bl&&rec&&done&&location.hash.startsWith('#p-')){const id=decodeURIComponent(location.hash.slice(3));if(!rec.clicks.includes(id)){rec.clicks.push(id);queue()}}
  const b=e.target.closest('[data-go],[data-v]');if(e.target===dlg){dlg.close();return}if(!b)return;if(b.dataset.go)A[b.dataset.go]&&A[b.dataset.go]();else if(b.dataset.v)pickOpt(b.dataset.v)});
 function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h),r=/^r-(\d{2})$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='world'||h==='masters')world();else if(h==='find'||h==='make')journey(h);else if(/^m-\d{2}$/.test(h))master(h.slice(2));else if(r)resident(r[1]);else if(h==='stats')stats();else if(h.startsWith('p-'))product(h.slice(2));else start()}
 addEventListener('hashchange',route);
-fetch('products.json?v=1797654502').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
+fetch('products.json?v=1797654726').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm">HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
 }
 </script></body></html>
