@@ -168,6 +168,10 @@ dl.spec{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:8px 10px;marg
 .jr{display:grid;gap:12px;align-content:start;background:var(--iv2);border:1px solid var(--ln);border-radius:3px;padding:20px}.jr .hd{display:flex;gap:14px;align-items:center}.jr .hd img{width:72px;height:72px;object-fit:cover;border-radius:50%;border:1px solid var(--gd);flex:none}
 .jr h3{font:700 22px/1.25 var(--en);letter-spacing:.06em;color:var(--fg)}.jr ol{margin:0;padding-left:1.3em;display:grid;gap:3px;font-size:15px}
 .gend{display:grid;gap:12px;text-align:center;justify-items:center;padding:28px 18px;border:1px solid var(--gd);background:var(--fg);color:var(--iv)}.gend .wm{color:var(--iv);font-size:clamp(36px,10vw,54px)}.gend .it{color:var(--gd);font-size:20px}.gend p{color:#e6dcc4}.gend .btn{background:var(--gd);border-color:var(--gd);color:var(--fg)}
+.door{text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}.door:hover{border-color:var(--gd);transform:translateY(-2px)}.door .go{margin-top:4px}
+.seqline .sep{color:var(--gd);margin:0 .3em}
+.jface{margin:4px auto;width:150px;height:150px;border-radius:50%;overflow:hidden;border:1px solid var(--ink);box-shadow:0 0 0 5px var(--iv),0 0 0 6px var(--gd)}.jface img{width:100%;height:100%;object-fit:cover;display:block}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:0;border-top:1px solid var(--ln)}.steps li{counter-increment:s;display:grid;grid-template-columns:2.6em minmax(0,1fr);align-items:center;padding:12px 0;border-bottom:1px solid var(--ln);font:600 16.5px/1.45 var(--sr);color:var(--fg)}.steps li::before{content:counter(s,decimal-leading-zero);font:600 18px/1 var(--en);color:var(--gd)}
 .mcard{background:var(--wn)}.mcard .art{aspect-ratio:1}
 .quote{font:600 18px/1.6 var(--sr);color:var(--fg);border-left:3px solid var(--gd);padding:4px 0 4px 14px}
 /* 대화상자 */
@@ -182,7 +186,7 @@ dialog img.out{width:100%;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}.
 </style></head><body>
 <main id="app"><div class="cover"><div class="book"><div class="in"><p class="wm">HORIMIO</p><p>불러오는 중이에요…</p></div></div></div></main>
 <dialog id="dlg"></dialog>
-<script src="data.js?v=1797652567"></script><script src="engine.js?v=1797652567"></script>
+<script src="data.js?v=1797653672"></script><script src="engine.js?v=1797653672"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -233,23 +237,33 @@ function world(){const T=TYPES.slice(0,10),MS=MASTERS;
   <div class="panel tw"><p class="en">Hori Masters · 10</p><h2>마스터</h2><p class="q">“나는 어떤 술을 찾고 만들 수 있을까?”</p><p>술을 키우고, 빚고, 다듬고, 담는 장인과 농부, 상인이에요. 저마다 공방과 농장, 가게를 꾸리며 내 술을 찾고 만드는 길을 도와줘요.</p><div class="thumbs">${MS.map(mthumb).join('')}</div><a class="btn alt" href="#masters">마스터 10인 보기</a></div></div></section>
  <section class="gsec" id="masters"><header><span class="gsn">04</span><p class="en">Hori Masters</p><h2>호리타운의 마스터 10인</h2><p>술을 탄생시키고, 다듬고, 완성하는 기술을 가진 전문가들이에요. 눌러서 자세히 만나 보세요.</p></header>
   <div class="mgrid">${MS.map(m=>`<a class="mx" href="#m-${m.no}" style="--tc:${m.c}"><span class="art"><img src="${mimg(m)}" alt="" loading="lazy"></span><span class="no">MASTER ${m.no}</span><span class="ex">${m.en}</span><b>${m.ko}</b><span class="small">${m.nm} · ${m.an}</span><span class="small">${m.val}</span></a>`).join('')}</div></section>
- <section class="gsec"><header><span class="gsn">05</span><p class="en">Quest Sequence</p><h2>나만의 술을 완성하는 10단계 여정</h2><p>블렌딩 공방에서 나만의 술을 설계하며 시작해, 술병 공방에서 그 술을 병에 담으며 끝나요. 머릿속에만 있던 술이 여러 마스터를 거치며 한 병의 술로 완성돼요.</p></header>
-  <p class="seqline" aria-label="마스터 번호 순서">10 → 6 → 2 → 7 → 8 → 4 → 3 → 5 → 9 → 1</p>
-  <ol class="qlist">${QSTAGE.map(g=>`<li class="qst">${g.k}</li>`+g.q.map(q=>{const m=MQ(q);return `<li><a class="qi" href="#m-${m.no}"><span class="n">${p2q(q)}</span>${mthumb(m)}<span><b>${m.sp}</b><span class="small">${m.ko} ${m.nm} · <em>${m.cv}</em></span><span class="small">${m.qd}</span></span></a></li>`}).join('')).join('')}</ol>
+ <section class="gsec" id="journeys"><header><span class="gsn">05</span><p class="en">Two Journeys</p><h2>호리타운의 두 가지 여정</h2><p>호리타운의 여정은 나만의 술을 찾는 데서 시작해, 나만의 술을 만들어 한 병에 담는 데서 끝나요. 두 여정은 이어져 있어요. 취향을 발견하면 나만의 술을 만들 수 있고, 술을 만들며 내 취향을 더 깊이 알게 돼요.</p></header>
+  <p class="seqline" aria-label="퀘스트 순서, 마스터 번호">9 <span class="sep">|</span> 6 → 2 → 7 → 8 → 4 → 3 → 10 → 5 → 1</p>
+  <div class="two">${door('find')}${door('make')}</div>
   <p class="small">퀘스트는 호리타운에서 떠나는 이야기 속 여정이에요. 모든 술이 실제로 이 순서대로 만들어진다는 뜻은 아니에요.</p></section>
- <section class="gsec"><header><span class="gsn">06</span><p class="en">Two Journeys</p><h2>호리타운의 두 가지 여정</h2><p>두 여정은 이어져 있어요. 취향을 발견하면 나만의 술을 만들 수 있고, 술을 만들며 내 취향을 더 깊이 알게 돼요.</p></header>
-  <div class="two"><div class="jr"><div class="hd">${mthumb(MS[8])}<div><p class="en">with ${MS[8].nm}, The Curator</p><h3>FIND YOUR SOOL</h3><p class="small">나만의 술을 찾는 여정</p></div></div>
-   <ol><li>호리타운에 들어서요</li><li>술 취향 설문에 답해요</li><li>스무 주민 중 나와 닮은 주민을 만나요</li><li>내 취향에 맞는 술을 추천받아요</li><li>마스터와 마을 곳곳을 탐험해요</li><li>새로운 술과 풍미를 맛봐요</li><li>내 취향을 기록하고 취향 지도를 완성해요</li></ol>
-   <button class="btn" data-go="start">나와 닮은 주민 찾기</button></div>
-  <div class="jr"><div class="hd">${mthumb(MS[9])}<div><p class="en">with ${MS[9].nm}, The Master Blender</p><h3>MAKE YOUR OWN</h3><p class="small">나만의 술을 만드는 여정</p></div></div>
-   <ol><li>블렌딩 장인 파보를 만나요</li><li>나만의 술의 목표와 콘셉트를 정해요</li><li>10단계 퀘스트를 따라 마을을 탐험해요</li><li>좋아하는 원재료와 풍미를 찾아요</li><li>발효·증류·숙성·침출을 알아 가요</li><li>나만의 향미 조합과 블렌딩을 설계해요</li><li>나만의 병과 라벨을 디자인해요</li></ol>
-   <p class="small">블렌딩 공방은 지금 문을 열 준비를 하고 있어요.</p><a class="btn alt" href="#m-10">파보 만나 보기</a></div></div></section>
- <section class="gend"><p class="wm">HORIMIO</p><p class="it">A Universe in a Bottle</p><p>한 병의 술에 담긴 나만의 세계</p>${RULE}<p style="font:700 20px/1.4 var(--en);letter-spacing:.08em;color:var(--iv)">FIND YOUR SOOL. MAKE YOUR OWN.</p><p>나만의 술을 찾고, 나만의 술을 만들다.</p><button class="btn" data-go="start">호리타운에서 나의 주민 찾기</button></section>
+ <section class="gend"><p class="wm">HORIMIO</p><p class="it">A Universe in a Bottle</p><p>한 병의 술에 담긴 나만의 세계</p>${RULE}<p style="font:700 20px/1.4 var(--en);letter-spacing:.08em;color:var(--iv)">FIND YOUR SOOL. MAKE YOUR OWN.</p><p>나만의 술을 찾고, 나만의 술을 만들다.</p><button class="btn" data-go="start">호리타운에서 나와 닮은 주민 찾기</button></section>
  </div>${COPYR}</div>`;
  if(location.hash==='#masters')setTimeout(()=>$('#masters').scrollIntoView(),0);else scrollTo(0,0)}
+const JR={find:{m:8,t:'FIND YOUR SOOL',k:'나만의 술을 찾는 여정',who:'The Curator',lead:'주류 큐레이터 아틀라스와 함께 내 술 취향과, 내가 어떤 사람인지를 발견하는 여정이에요.',
+  steps:['호리타운에 들어서요','술 취향 설문에 답해요','스무 주민 중 나와 닮은 주민을 만나요','내 취향에 맞는 술을 추천받아요','마스터와 마을 곳곳을 탐험해요','새로운 술과 풍미를 맛봐요','내 취향을 기록하고 취향 지도를 완성해요'],
+  biz:'주류 취향 진단, 큐레이션, 그리고 나에게 맞는 술을 만나는 일로 이어져요.'},
+ make:{m:9,t:'MAKE YOUR OWN',k:'나만의 술을 만드는 여정',who:'The Master Blender',lead:'블렌딩 장인 파보와 함께 여러 마스터의 도움을 받아 나만의 술을 만들어 가는 여정이에요. 파보는 여정 내내 곁에 있다가, 8번째 퀘스트에서 직접 블렌딩을 함께해요.',
+  steps:['찾아낸 취향을 들고 파보를 만나요','원재료와 발효, 양조, 증류를 알아 가요','보태니컬과 숙성으로 향과 깊이를 더해요','나만의 향미 조합과 블렌딩을 설계해요','칵테일 재료로 새로운 가능성을 더해요','나만의 병과 라벨을 디자인해요','나만의 술을 한 병에 담아 완성해요'],
+  biz:'맞춤 블렌딩, 주류 개발과 제조 서비스로 이어져요.'}};
+const door=k=>{const j=JR[k],m=MASTERS[j.m],qs=QSTAGE.filter(g=>g.j===k).flatMap(g=>g.q);return `<a class="jr door" href="#${k}"><div class="hd">${mthumb(m)}<div><p class="en">with ${m.nm}, ${j.who}</p><h3>${j.t}</h3><p class="small">${j.k}</p></div></div><p>${j.lead}</p><p class="small">QUEST ${qs.length>1?`${p2q(qs[0])} ~ ${p2q(qs[qs.length-1])}`:p2q(qs[0])} · ${qs.map(q=>MQ(q).sp).join(' → ')}</p><span class="go">${k==='find'?'FIND YOUR SOOL 가이드 펼치기':'MAKE YOUR OWN 가이드 펼치기'} →</span></a>`};
+const qrow=q=>{const m=MQ(q);return `<li><a class="qi" href="#m-${m.no}"><span class="n">${p2q(q)}</span>${mthumb(m)}<span><b>${m.sp}</b><span class="small">${m.ko} ${m.nm} · <em>${m.cv}</em></span><span class="small">${m.qd}</span></span></a></li>`};
+function journey(k){const j=JR[k],m=MASTERS[j.m],o=k==='find'?'make':'find',G=QSTAGE.filter(g=>g.j===k);
+ app.innerHTML=`<div class="wrap wide">${mast('world','안내서로')}<div class="gw pg">
+ <section class="ghead"><p class="en" style="color:var(--gd2)">HORITOWN Guide · Journey ${k==='find'?'I':'II'}</p><figure class="jface"><img src="${mimg(m)}" alt="${m.ko} ${m.nm}"></figure><h1>${j.t}</h1><p class="tg">${j.k}</p><p class="lead">${j.lead}</p>${RULE}</section>
+ <section class="gsec"><header><span class="gsn">01</span><p class="en">Your Guide</p><h2>안내자 · ${m.ko} ${m.nm}</h2></header><a class="qi" href="#m-${m.no}" style="border-top:1px solid var(--ln)"><span class="n">M.${m.no}</span>${mthumb(m)}<span><b>“${m.line}”</b><span class="small">${m.per}</span></span></a></section>
+ <section class="gsec"><header><span class="gsn">02</span><p class="en">The Journey</p><h2>이렇게 진행돼요</h2></header><ol class="steps">${j.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p class="small">${j.biz}</p></section>
+ <section class="gsec"><header><span class="gsn">03</span><p class="en">Quests</p><h2>${k==='find'?'첫 번째 퀘스트':'두 번째부터 열 번째 퀘스트'}</h2></header><ol class="qlist">${G.map(g=>`<li class="qst">${g.k}</li>`+g.q.map(qrow).join('')).join('')}</ol>${k==='make'?'<p class="small">퀘스트는 이야기 속 여정이에요. 모든 술이 실제로 이 순서대로 만들어진다는 뜻은 아니에요.</p>':''}</section>
+ ${k==='find'?`<section class="gend"><p class="it">Find Your Sool</p><h2 style="color:var(--iv)">지금 바로 첫 퀘스트를 시작해 보세요</h2><p>30초면 나와 닮은 주민을 만날 수 있어요.</p><button class="btn" data-go="start">호리타운에서 나와 닮은 주민 찾기</button></section>`:`<section class="gend"><p class="it">Make Your Own</p><h2 style="color:var(--iv)">블렌딩 공방은 문을 열 준비를 하고 있어요</h2><p>먼저 첫 퀘스트에서 나의 술 취향부터 찾아 두세요.</p><button class="btn" data-go="start">호리타운에서 나와 닮은 주민 찾기</button></section>`}
+ <div class="row"><a class="btn alt" href="#${o}">${JR[o].t} 가이드 보기</a><button class="btn alt" data-go="world">호리타운 안내서로</button></div>
+ </div>${COPYR}</div>`;scrollTo(0,0)}
 const mcard=m=>`<article class="card mcard" style="--tc:${m.c}"><div class="cin"><header><span class="brand">HORI MASTER</span><span class="no">M. ${m.no}</span></header><figure class="art" style="margin-bottom:0"><img src="${mimg(m)}" alt="${m.ko} ${m.nm}, ${m.an} 일러스트"></figure><div class="plate"><p class="en">${m.en}</p><h1>${m.nm}</h1><p class="theme">${m.ko} · ${m.an}</p></div>${RULE}<p class="desc" style="text-align:center">“${m.line}”</p><dl class="mv" style="grid-template-columns:3.4em minmax(0,1fr)"><dt>공간</dt><dd>${m.sp}</dd><dt>가치</dt><dd>${m.val}</dd></dl><footer><span>A Universe in a Bottle</span><span>Quest ${p2q(m.q)}</span></footer></div></article>`;
 function master(no){const i=MASTERS.findIndex(m=>m.no===no);if(i<0)return world();const m=MASTERS[i],pv=MASTERS[(i+9)%10],nx=MASTERS[(i+1)%10];
- app.innerHTML=`<div class="wrap wide">${mast('world','안내서로')}<section class="reshead pg">${mcard(m)}<div class="side"><p class="it" style="font-size:20px;color:var(--gd2)">Master No. ${m.no} · Quest ${p2q(m.q)}</p><h2>${m.ko} ${m.nm}</h2><p class="shop">호리타운에서 <b>${JS(m.sp,'</b>을','</b>를')} 운영해요.</p>${m.guide?`<p class="tags"><span>${m.guide} 여정의 안내자</span></p>`:''}
+ app.innerHTML=`<div class="wrap wide">${mast('world','안내서로')}<section class="reshead pg">${mcard(m)}<div class="side"><p class="it" style="font-size:20px;color:var(--gd2)">Master No. ${m.no} · Quest ${p2q(m.q)}</p><h2>${m.ko} ${m.nm}</h2><p class="shop">호리타운에서 <b>${JS(m.sp,'</b>을','</b>를')} 운영해요.</p>${m.guide?`<p><a class="btn alt" href="#${m.guide==='FIND YOUR SOOL'?'find':'make'}">${m.guide} 여정의 안내자 · 가이드 보기</a></p>`:''}
  <p class="quote">“${m.line}”</p>
  <div class="panel"><h2>이런 마스터예요</h2><p>${m.per}</p><p style="margin-top:10px" class="small">${m.why}</p></div>
  <div class="panel"><h2>${m.sp}에서</h2><dl class="spec"><dt>하는 일</dt><dd>${m.role}</dd><dt>상징</dt><dd>${m.val}</dd><dt>도구</dt><dd>${m.tool}</dd></dl></div>
@@ -442,8 +456,8 @@ const A={begin(m){if(!$('#agree')||!$('#agree').checked){const l=$('#agl');if(l)
  sharer(){const n=/^#r-(\d+)/.exec(location.hash),t=n&&TYPES[+n[1]-1];if(t)shareLink(t,`호리타운 주민 No.${NO(t)} ‘${t.n}’`)},copy(){A.share()}};
 document.addEventListener('click',e=>{const bl=e.target.closest('.buy a');if(bl&&rec&&done&&location.hash.startsWith('#p-')){const id=decodeURIComponent(location.hash.slice(3));if(!rec.clicks.includes(id)){rec.clicks.push(id);queue()}}
  const b=e.target.closest('[data-go],[data-v]');if(e.target===dlg){dlg.close();return}if(!b)return;if(b.dataset.go)A[b.dataset.go]&&A[b.dataset.go]();else if(b.dataset.v)pickOpt(b.dataset.v)});
-function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h),r=/^r-(\d{2})$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='world'||h==='masters')world();else if(/^m-\d{2}$/.test(h))master(h.slice(2));else if(r)resident(r[1]);else if(h==='stats')stats();else if(h.startsWith('p-'))product(h.slice(2));else start()}
+function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h),r=/^r-(\d{2})$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='world'||h==='masters')world();else if(h==='find'||h==='make')journey(h);else if(/^m-\d{2}$/.test(h))master(h.slice(2));else if(r)resident(r[1]);else if(h==='stats')stats();else if(h.startsWith('p-'))product(h.slice(2));else start()}
 addEventListener('hashchange',route);
-fetch('products.json?v=1797652567').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm">HORIMIO</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
+fetch('products.json?v=1797653672').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm">HORIMIO</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
 }
 </script></body></html>
