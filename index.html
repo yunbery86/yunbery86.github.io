@@ -3,6 +3,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Crect x='17' y='1.5' width='6' height='5' rx='1.2' fill='%238E733F'/%3E%3Cpath d='M20 6.5c-4.2 0-7.2 2.8-7.2 6.6 0 2.3 1 4 2.4 5.1C10.1 20.4 6 25.1 6 31c0 8.3 6.3 14.5 14 14.5S34 39.3 34 31c0-5.9-4.1-10.6-9.2-12.8 1.4-1.1 2.4-2.8 2.4-5.1 0-3.8-3-6.6-7.2-6.6z' fill='%23B89A60'/%3E%3Cpath d='M14.6 18.6c3.6 1.3 7.2 1.3 10.8 0' fill='none' stroke='%23F1EBDB' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>HORITOWN · 나만의 술을 찾고 만드는 마을</title>
 <meta name="claude:search" content="HORIMIO(호리미오) 주류 취향 진단. 나만의 술을 찾고 만드는 마을 호리타운(HORITOWN)의 동물 주민 20명 중 나와 닮은 주민을 찾는 객관식 설문(30초·1분·2분 코스). 그림책풍 취향 카드, 마스터 10인과 호리타운 안내서, 실제 판매 중인 술 1·2·3순위 추천과 음용 방법, 구매처, 주민 도감 포함. 술 추천 테스트, 전통주·위스키 추천.">
+<meta property="og:site_name" content="HORITOWN"><meta property="og:title" content="HORITOWN · 나만의 술을 찾고 만드는 마을"><meta property="og:image" content="https://yunbery86.github.io/img/og5.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://yunbery86.github.io/?s=6"><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#182820">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -261,7 +262,7 @@ dialog img.out{width:100%;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}.
 </style></head><body>
 <main id="app"><div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><p>불러오는 중이에요…</p></div></div></div></main>
 <dialog id="dlg"></dialog>
-<script src="data.js"></script><script src="engine.js"></script>
+<script src="data.js?v=1797666948"></script><script src="engine.js?v=1797666948"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -399,7 +400,7 @@ const cap=(async()=>{try{if(!window.claude)return{};const[db,u]=await Promise.al
 let pend=ls('soolpend1');if(!Array.isArray(pend))pend=[];let rec=ls('soolrec1'),syncing=Promise.resolve();
 const wait=n=>new Promise(y=>setTimeout(y,n));
 function queue(){pend=pend.filter(x=>x.rid!==rec.rid).concat(rec).slice(-30);ls('soolpend1',pend);ls('soolrec1',rec);syncing=syncing.then(sync)}
-const ENDPOINT=''; // 외부 공개용: 구글 시트 수집 주소(collect/Code.gs 배포 주소)
+const ENDPOINT='https://script.google.com/macros/s/AKfycbzUBs9lpC9jitbrK75f08CuNVbWX8uVS61h2xB8ivOtFfgTyj9K2eHe5le9SqBJxtTv/exec'; // 외부 공개용: 구글 시트 수집 주소(collect/Code.gs 배포 주소)
 async function sendSheet(){for(const x of pend.slice()){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const R=rowOf(x),post=async row=>{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({rid:x.rid,row}),signal:c.signal,keepalive:true});return r.ok?r.text():''};let z=await post(R);if(z==='no')z=await post(R.slice(0,26));if(z!=='ok')return; /* 시트 코드가 예전 것이면 처음 20문항까지만 보낸다 */ pend=pend.filter(y=>y!==x);ls('soolpend1',pend)}catch(e){return}finally{clearTimeout(t)}}}
 async function sync(){if(ENDPOINT&&!window.claude)return sendSheet();const{db,uid}=await cap;if(!db||!uid||!pend.length)return;const ref=db.doc('responses/'+uid);
  for(let n=0;n<3;n++){try{const s=await ref.get();if(s.metadata&&s.metadata.fromCache){await wait(1500);continue}
@@ -714,6 +715,6 @@ const _atlBegin=A.begin;A.begin=function(m){_atlBegin(m);if(!done&&!Object.keys(
 
 function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h),r=/^r-(\d{2})$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='world'||/^map(-\d{2})?$/.test(h))world();else if(h==='masters')masters();else if(h==='find'||h==='make')journey(h);else if(/^m-\d{2}$/.test(h))master(h.slice(2));else if(r)resident(r[1]);else if(h==='stats')stats();else if(h==='atlas')atlasHome();else if(h==='atlas-report')atlasReport();else if(/^atlas-\d+$/.test(h))atlasQ(+h.slice(6));else if(h.startsWith('p-'))product(h.slice(2));else start()}
 addEventListener('hashchange',route);
-fetch('products.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
+fetch('products.json?v=1797666948').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
 }
 </script></body></html>
