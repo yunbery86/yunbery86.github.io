@@ -265,7 +265,7 @@ h1,h2,h3{letter-spacing:-.02em}
 </style></head><body>
 <main id="app"><div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><p>불러오는 중이에요…</p></div></div></div></main>
 <dialog id="dlg"></dialog>
-<script src="data.js?v=1797739951"></script><script src="engine.js?v=1797739951"></script>
+<script src="data.js?v=1797740754"></script><script src="engine.js?v=1797740754"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -501,34 +501,34 @@ async function makeImg(kind){const t=pickType(ans),R=recommend(ans,DB).slice(0,3
  const fit=(s,f,mw)=>{x.font=f;while(x.measureText(s).width>mw&&s.length>3)s=s.slice(0,-2)+'…';return s};
  const dia=(a,b,r)=>{x.save();x.translate(a,b);x.rotate(Math.PI/4);x.fillStyle=GD;x.fillRect(-r,-r,2*r,2*r);x.restore()};
  x.fillStyle=FG;x.fillRect(0,0,W,H);x.fillStyle=PP;x.fillRect(26,26,W-52,H-52);x.strokeStyle=GD;x.lineWidth=2;x.strokeRect(40,40,W-80,H-80);x.lineWidth=1;x.strokeRect(48,48,W-96,H-96);for(const[a,b]of[[40,40],[W-40,40],[40,H-40],[W-40,H-40]])dia(a,b,7);
- try{await GI.decode()}catch(e){}ctrI('HORITOWN','600 44px '+EN,124,FG,15,44);ctr('나만의 술을 찾고 만드는 마을','500 24px '+SR,162,WN);
+ try{await GI.decode()}catch(e){}ctrI('HORITOWN','600 44px '+EN,124,FG,15,44);ctr('나만의 술을 찾고 만드는 마을','400 22px '+SR,164,WN);
  const wrap=(s,f,mw)=>{x.font=f;let l='';const L=[];for(const w of s.split(' ')){const n=l?l+' '+w:w;if(x.measureText(n).width>mw&&l){L.push(l);l=w}else l=n}L.push(l);return L};
  const art=async(ax,ay,aw,ah)=>{x.fillStyle=rs.c;x.fillRect(ax,ay,aw,ah);
   try{const i=await load(timg(t)),k=Math.max(aw/i.width,ah/i.height);x.save();x.beginPath();x.rect(ax,ay,aw,ah);x.clip();x.drawImage(i,ax+(aw-i.width*k)/2,ay+(ah-i.height*k)/2,i.width*k,i.height*k);x.restore()}catch(e){}
-  x.strokeStyle=INK;x.lineWidth=2;x.strokeRect(ax,ay,aw,ah);x.fillStyle=FG;x.fillRect(ax,ay,138,54);x.fillStyle=GD;x.font='600 31px '+EN;x.fillText('No. '+NO(t),ax+20,ay+37)};
+  x.strokeStyle=INK;x.lineWidth=2;x.strokeRect(ax,ay,aw,ah);x.fillStyle=FG;x.fillRect(ax,ay,138,54);x.fillStyle=GD;x.font='700 30px '+EN;x.fillText('No. '+NO(t),ax+20,ay+37)};
  const kw=KW(t);let y;
  if(st){const ay=196,ah=820;await art(112,ay,W-224,ah);
-  y=ay+ah+54;ctr(rs.en.toUpperCase(),'600 22px '+EN,y,WN,5);y+=64;ctr(t.n,'800 58px '+SR,y,FG);y+=48;ctr(fit(t.t,'800 28px '+SR,W-240),'800 28px '+SR,y,WN);y+=36;
+  y=ay+ah+54;ctr(rs.en.toUpperCase(),'700 20px '+EN,y,WN,4);y+=64;ctr(t.n,'800 56px '+SR,y,FG);y+=48;ctr(fit(t.t,'800 28px '+SR,W-240),'800 28px '+SR,y,WN);y+=36;
   x.fillStyle=GD;x.fillRect(W/2-190,y,160,1.5);x.fillRect(W/2+30,y,160,1.5);dia(W/2,y+1,5);y+=34;
-  x.font='400 28px '+SS;x.fillStyle=INK;x.textAlign='center';const L=wrap(t.d,'400 28px '+SS,W-260);L.forEach((s,j)=>x.fillText(s,W/2,y+26+j*44));x.textAlign='left';y+=26+L.length*44+4;
-  x.font='500 24px '+SS;const pw=kw.map(s=>x.measureText(s).width+38),tw=pw.reduce((a,b)=>a+b,0)+12*(kw.length-1);let kx=(W-tw)/2;
+  x.font='400 26px '+SS;x.fillStyle=INK;x.textAlign='center';const L=wrap(t.d,'400 26px '+SS,W-260);L.forEach((s,j)=>x.fillText(s,W/2,y+26+j*42));x.textAlign='left';y+=26+L.length*42+4;
+  x.font='400 22px '+SS;const pw=kw.map(s=>x.measureText(s).width+38),tw=pw.reduce((a,b)=>a+b,0)+12*(kw.length-1);let kx=(W-tw)/2;
   for(let j=0;j<kw.length;j++){x.strokeStyle=GD;x.lineWidth=1.5;x.beginPath();x.roundRect(kx,y,pw[j],46,23);x.stroke();x.fillStyle=FG;x.fillText(kw[j],kx+19,y+31);kx+=pw[j]+12}y+=86}
  else{/* 4:5 — 왼쪽 그림(4:5 전체), 오른쪽 이름·테마·키워드 */
   const ax=112,ay=200,aw=352,ah=440,rx=ax+aw+44,rw=W-112-rx;await art(ax,ay,aw,ah);
-  let ry=ay+34;x.fillStyle=WN;sp(3);for(const s of wrap(rs.en.toUpperCase(),'600 20px '+EN,rw-30)){x.font='600 20px '+EN;x.fillText(s,rx,ry);ry+=28}sp(0);ry+=36;
-  x.fillStyle=FG;for(const s of wrap(t.n,'800 50px '+SR,rw)){x.font='800 50px '+SR;x.fillText(s,rx,ry);ry+=62}ry-=12;
-  x.fillStyle=WN;for(const s of wrap(t.t,'800 26px '+SR,rw)){x.font='800 26px '+SR;x.fillText(s,rx,ry);ry+=38}ry+=4;
+  let ry=ay+34;x.fillStyle=WN;sp(4);for(const s of wrap(rs.en.toUpperCase(),'700 20px '+EN,rw-30)){x.font='700 20px '+EN;x.fillText(s,rx,ry);ry+=28}sp(0);ry+=36;
+  x.fillStyle=FG;for(const s of wrap(t.n,'800 56px '+SR,rw)){x.font='800 56px '+SR;x.fillText(s,rx,ry);ry+=68}ry-=12;
+  x.fillStyle=WN;for(const s of wrap(t.t,'800 28px '+SR,rw)){x.font='800 28px '+SR;x.fillText(s,rx,ry);ry+=40}ry+=4;
   x.fillStyle=GD;x.fillRect(rx,ry,rw-24,1.5);dia(rx+rw-12,ry+1,5);ry+=28;
-  x.font='500 22px '+SS;let kx=rx;for(const k of kw){const w=x.measureText(k).width+34;if(kx+w>rx+rw){kx=rx;ry+=54}x.strokeStyle=GD;x.lineWidth=1.5;x.beginPath();x.roundRect(kx,ry,w,42,21);x.stroke();x.fillStyle=FG;x.fillText(k,kx+17,ry+29);kx+=w+10}
-  ry+=42+44;x.fillStyle=INK;for(const s of wrap(t.d,'400 23px '+SS,rw)){if(ry>ay+ah-4)break;x.font='400 23px '+SS;x.fillText(s,rx,ry);ry+=36}
+  x.font='400 22px '+SS;let kx=rx;for(const k of kw){const w=x.measureText(k).width+34;if(kx+w>rx+rw){kx=rx;ry+=54}x.strokeStyle=GD;x.lineWidth=1.5;x.beginPath();x.roundRect(kx,ry,w,42,21);x.stroke();x.fillStyle=FG;x.fillText(k,kx+17,ry+29);kx+=w+10}
+  ry+=42+44;x.fillStyle=INK;for(const s of wrap(t.d,'400 26px '+SS,rw)){if(ry>ay+ah-4)break;x.font='400 26px '+SS;x.fillText(s,rx,ry);ry+=40}
   y=ay+ah+70}
- ctr('나를 위한 술 세 병','600 24px '+SS,y,WN,3);y+=22;
+ ctr('나를 위한 술 세 병','800 28px '+SS,y,FG,0);y+=22;
  {const cw=(W-224-32)/3,ch=H-120-y,BX='#EDE4D1';for(let j=0;j<R.length;j++){const p=R[j].p,a=112+j*(cw+16);x.fillStyle=BX;x.fillRect(a,y,cw,ch);x.strokeStyle=GD;x.lineWidth=1.5;x.strokeRect(a,y,cw,ch);x.lineWidth=.8;x.strokeRect(a+6,y+6,cw-12,ch-12);
    try{const i=await load('img/s/s'+String(p.img[0]).padStart(2,'0')+'.webp'),sz=Math.min(cw-40,ch-120),cc=i.width/5;x.save();x.globalCompositeOperation='multiply';x.drawImage(i,p.img[1]*cc,p.img[2]*cc,cc,cc,a+(cw-sz)/2,y+30+(ch-120-sz)/2,sz,sz);x.restore()}catch(e){}
    x.fillStyle=GD;x.fillRect(a+18,y+ch-84,cw-36,1);
-   x.fillStyle=INK;x.fillText(fit(p.name,'600 23px '+SS,cw-36),a+18,y+ch-50);x.font='400 21px '+SS;x.fillStyle=WN;x.fillText(won(p.price),a+18,y+ch-20);
-   x.fillStyle=FG;x.fillRect(a,y,96,40);x.fillStyle=GD;sp(1);x.font='800 21px '+SR;x.fillText((j+1)+'순위',a+14,y+28);sp(0)}}
- ctrI(`HORITOWN · 나의 술 취향 카드 · ${location.host||'horitown'}`,'500 20px '+SS,H-70,WN,1,24);
+   x.fillStyle=INK;x.fillText(fit(p.name,'700 26px '+SS,cw-36),a+18,y+ch-50);x.font='400 22px '+SS;x.fillStyle=WN;x.fillText(won(p.price),a+18,y+ch-20);
+   x.fillStyle=FG;x.fillRect(a,y,96,40);x.fillStyle=GD;sp(1);x.font='800 22px '+SR;x.fillText((j+1)+'순위',a+14,y+28);sp(0)}}
+ ctrI(`HORITOWN · 나의 술 취향 카드 · ${location.host||'horitown'}`,'400 20px '+SS,H-70,WN,0,24);
  return c.toDataURL('image/jpeg',.92)}
 let imgKind='feed',imgURL='';
 async function showImg(kind){imgKind=kind||imgKind;if(!dlg.open)dlg.showModal();const seg=`<div class="seg" role="group" aria-label="이미지 비율"><button class="btn" data-go="feed" aria-pressed="${imgKind==='feed'}">피드용 4:5</button><button class="btn" data-go="story" aria-pressed="${imgKind==='story'}">스토리용 9:16</button></div>`;
@@ -680,27 +680,27 @@ async function atlMakeImg(){const t=pickType(ans),o=AA(),R=atlasRec(),nm=atlName
  x.fillStyle=FG;x.fillRect(0,0,W,H);x.fillStyle=PP;x.fillRect(26,26,W-52,H-52);x.strokeStyle=GD;x.lineWidth=2;x.strokeRect(40,40,W-80,H-80);x.lineWidth=1;
  // 머리
  x.font='600 38px '+EN;sp(13);const tw=x.measureText('HORITOWN').width-13;sp(0);const l=W/2-(32+14+tw)/2;if(GI.naturalWidth)x.drawImage(GI,l,80,32,38);x.fillStyle=FG;sp(13);x.fillText('HORITOWN',l+46,114);sp(0);
- ctr("ATLAS'S TASTE REPORT",'600 18px '+EN,158,GD,5);ctr('아틀라스의 취향 진단서','800 42px '+SR,212,FG);ctr(`${t.n}의 카드  ·  취향 선명도 ${atlSure()}%`,'400 20px '+SR,250,MU);
+ ctr("ATLAS'S TASTE REPORT",'700 20px '+EN,154,GD,4);ctr('아틀라스의 취향 진단서','800 40px '+SR,204,FG);ctr(`${t.n}의 카드  ·  취향 선명도 ${atlSure()}%`,'400 22px '+SR,240,MU);
  // 취향 이름
- x.fillStyle=BX;x.fillRect(80,278,W-160,92);x.strokeStyle=GD;line(80,278,W-80,278);line(80,370,W-80,370);
- ctr('당신의 취향 이름','700 16px '+SR,308,GD);ctr(fit(nm,'800 28px '+SR,W-220),'800 28px '+SR,348,FG);
+ x.fillStyle=BX;x.fillRect(80,262,W-160,96);x.strokeStyle=GD;line(80,262,W-80,262);line(80,358,W-80,358);
+ ctr('당신의 취향 이름','700 20px '+SR,294,GD);ctr(fit(nm,'800 28px '+SR,W-200),'800 28px '+SR,336,FG);
  // 6칸
- const gx=80,gw=W-160,gap=18,cw=(gw-gap*2)/3,ch=238,gy=394;
+ const gx=80,gw=W-160,gap=16,cw=(gw-gap*2)/3,ch=256,gy=374;
  C.forEach((cl,i)=>{const X=gx+(i%3)*(cw+gap),Y=gy+Math.floor(i/3)*(ch+gap);x.fillStyle=BX;x.fillRect(X,Y,cw,ch);x.strokeStyle=TR;x.strokeRect(X+.5,Y+.5,cw-1,ch-1);
-  txt(p2q(i+1),X+20,Y+38,'700 16px '+EN,GD);txt(cl.t,X+50,Y+38,'800 21px '+SR,FG);x.font='500 12px '+EN;x.fillStyle=MU;x.textAlign='right';sp(2);x.fillText(cl.en.toUpperCase(),X+cw-20,Y+37);sp(0);x.textAlign='left';
-  x.strokeStyle=TR;line(X+20,Y+54,X+cw-20,Y+54);let yy=Y+86;
+  txt(p2q(i+1),X+20,Y+40,'700 20px '+EN,GD);txt(cl.t,X+56,Y+40,'800 28px '+SR,FG);x.font='700 18px '+EN;x.fillStyle=MU;x.textAlign='right';sp(3);x.fillText(cl.en.toUpperCase(),X+cw-20,Y+38);sp(0);x.textAlign='left';
+  x.strokeStyle=TR;line(X+20,Y+58,X+cw-20,Y+58);let yy=Y+92;
   if(cl.band){const bx=X+20,bw=cw-40,b=(r,col,inset)=>{const[a,z]=rng(r);x.fillStyle=col;x.fillRect(bx+a/60*bw,yy-10+inset,Math.max(4,(Math.min(z,60)-a)/60*bw),12-inset*2)};x.fillStyle=TR;x.fillRect(bx,yy-10,bw,12);b(cl.band[0],FG,0);if(cl.band[1])b(cl.band[1],GD,3);
-   x.font='400 12px '+SR;x.fillStyle=MU;['0','20','40','60도'].forEach((s,k)=>{x.textAlign=k===0?'left':k===3?'right':'center';x.fillText(s,bx+bw*k/3,yy+16)});x.textAlign='left';yy+=46}
-  const lw=96;cl.bars.slice(0,5).forEach(([lb,v])=>{if(yy>Y+ch-16)return;txt(fit(lb,'400 16px '+SR,lw-6),X+20,yy,'400 16px '+SR,WN);const bx=X+20+lw,bw=cw-40-lw-44;x.fillStyle=TR;x.fillRect(bx,yy-9,bw,8);x.fillStyle=FG;x.fillRect(bx,yy-9,bw*Math.max(.04,v/100),8);x.font='400 13px '+SR;x.fillStyle=MU;x.textAlign='right';x.fillText(v+'%',X+cw-20,yy-1);x.textAlign='left';yy+=30});
+   x.font='400 18px '+SR;x.fillStyle=MU;['0','20','40','60도'].forEach((s,k)=>{x.textAlign=k===0?'left':k===3?'right':'center';x.fillText(s,bx+bw*k/3,yy+22)});x.textAlign='left';yy+=52}
+  const lw=86;cl.bars.slice(0,5).forEach(([lb,v])=>{if(yy>Y+ch-16)return;txt(fit(lb,'400 20px '+SR,lw-6),X+20,yy,'400 20px '+SR,WN);const bx=X+20+lw,bw=cw-40-lw-64;x.fillStyle=TR;x.fillRect(bx,yy-9,bw,8);x.fillStyle=FG;x.fillRect(bx,yy-9,bw*Math.max(.04,v/100),8);x.font='400 18px '+SR;x.fillStyle=MU;x.textAlign='right';x.fillText(v+'%',X+cw-20,yy-1);x.textAlign='left';yy+=30});
   if(cl.bars.length)yy+=6;
-  cl.facts.forEach(([k,v])=>{if(yy>Y+ch-14)return;txt(k,X+20,yy,'400 15px '+SR,MU);txt(v,X+20+lw,yy,'700 15px '+SR,FG,cw-40-lw);yy+=28});
-  if(!cl.bars.length&&!cl.facts.length&&!cl.band)txt('아직 비어 있어요',X+20,yy,'400 15px '+SR,MU)});
+  const fw=118;cl.facts.forEach(([k,v])=>{if(yy>Y+ch-8)return;txt(k,X+20,yy,'400 20px '+SR,MU);txt(v,X+20+fw,yy,'700 20px '+SR,FG,cw-40-fw);yy+=32});
+  if(!cl.bars.length&&!cl.facts.length&&!cl.band)txt('아직 비어 있어요',X+20,yy,'400 20px '+SR,MU)});
  // 추천
- let y=gy+ch*2+gap+52;ctr('아틀라스의 추천','800 26px '+SR,y,FG);y+=22;
- const sw=(gw-gap*2)/3,sh=H-110-y;TIER.forEach((T,k)=>{const L=R.out.filter(r=>r.tier===k),X=gx+k*(sw+gap);x.fillStyle=BX;x.fillRect(X,y,sw,sh);x.strokeStyle=GD;x.strokeRect(X+.5,y+.5,sw-1,sh-1);
-  txt(T[0],X+20,y+36,'800 19px '+SR,FG);txt(T[1],X+20,y+60,'400 13px '+SR,MU,sw-40);x.strokeStyle=TR;line(X+20,y+74,X+sw-20,y+74);
-  L.forEach((r,i)=>{const yy=y+104+i*52;txt(r.p.name,X+20,yy,'700 17px '+SR,FG,sw-40);txt(`${CATS[r.p.cat]} · ${r.p.abv}도`,X+20,yy+22,'400 13px '+SR,MU,sw-40)})});
- ctr(`HORITOWN  ·  아틀라스의 취향 진단서  ·  ${location.host||'horitown'}`,'500 16px '+SR,H-66,WN,1);
+ let y=gy+ch*2+gap+50;ctr('아틀라스의 추천','800 28px '+SR,y,FG);y+=20;
+ const sw=(gw-gap*2)/3,sh=H-96-y;TIER.forEach((T,k)=>{const L=R.out.filter(r=>r.tier===k),X=gx+k*(sw+gap);x.fillStyle=BX;x.fillRect(X,y,sw,sh);x.strokeStyle=GD;x.strokeRect(X+.5,y+.5,sw-1,sh-1);
+  txt(T[0],X+20,y+38,'800 22px '+SR,FG);txt(T[1],X+20,y+64,'400 18px '+SR,MU,sw-40);x.strokeStyle=TR;line(X+20,y+80,X+sw-20,y+80);
+  L.forEach((r,i)=>{const yy=y+112+i*54;txt(r.p.name,X+20,yy,'700 20px '+SR,FG,sw-40);txt(`${CATS[r.p.cat]} · ${r.p.abv}도`,X+20,yy+24,'400 18px '+SR,MU,sw-40)})});
+ ctr(`HORITOWN  ·  아틀라스의 취향 진단서  ·  ${location.host||'horitown'}`,'400 18px '+SR,H-58,WN,0);
  return c.toDataURL('image/jpeg',.9)}
 async function atlImg(){if(!dlg.open)dlg.showModal();dlg.innerHTML='<div class="dl"><p>진단서를 인쇄하는 중…</p></div>';
  try{imgURL=await atlMakeImg();dlg.innerHTML=`<div class="dl"><img class="out" src="${imgURL}" alt="아틀라스의 취향 진단서 이미지"><p>이미지를 길게 누르거나 아래 버튼으로 저장하세요.</p><div class="row"><a class="btn red" href="${imgURL}" download="HORITOWN-Atlas-Report.jpg">이미지 저장</a>${navigator.canShare?'<button class="btn alt" data-go="shareimg">이미지 공유</button>':''}</div><button class="btn alt" data-go="close">닫기</button></div>`}
@@ -716,6 +716,6 @@ const _atlBegin=A.begin;A.begin=function(m){_atlBegin(m);if(!done&&!Object.keys(
 
 function route(){if(dlg.open)dlg.close();const h=decodeURIComponent(location.hash.slice(1));clearTimeout(timer);lock=false;const m=/^q(\d+)$/.exec(h),r=/^r-(\d{2})$/.exec(h);if(m){step=m[1]-1;const i=qs().findIndex(q=>!ans[q.id]);if(i>=0&&step>i)step=i;quiz(1)}else if(h==='result')result();else if(h==='types')types();else if(h==='world'||/^map(-\d{2})?$/.test(h))world();else if(h==='masters')masters();else if(h==='find'||h==='make')journey(h);else if(/^m-\d{2}$/.test(h))master(h.slice(2));else if(r)resident(r[1]);else if(h==='stats')stats();else if(h==='atlas')atlasHome();else if(h==='atlas-report')atlasReport();else if(/^atlas-\d+$/.test(h))atlasQ(+h.slice(6));else if(h.startsWith('p-'))product(h.slice(2));else start()}
 addEventListener('hashchange',route);
-fetch('products.json?v=1797739951').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
+fetch('products.json?v=1797740754').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d.filter(p=>p&&p.id&&p.name)}).then(()=>{syncing=syncing.then(sync);try{route()}catch(e){ans={};done=false;save();go('start')}},()=>{app.innerHTML='<div class="cover"><div class="book"><div class="in"><p class="wm"><i class="hs" aria-hidden="true"></i>HORITOWN</p><h1>잠시 후 다시 열어 주세요</h1><p>술 목록을 불러오지 못했어요.</p></div></div></div>'});
 }
 </script></body></html>
