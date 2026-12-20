@@ -181,7 +181,12 @@ const QUESTIONS_RAW=[
  {id:'dessert',q:'디저트를 하나 고른다면요?',o:oo(VIBES.dessert)},
  {id:'coffee',q:'커피나 차는 어떻게 즐기세요?',o:oo(VIBES.coffee)}];
 // 모든 문항은 '잘 모르겠음'을 빼고 5개 이상 선택지, 최대 3개까지 고른다
-const QUESTIONS=QUESTIONS_RAW.map(q=>({...q,max:3,h:'최대 3개'+(q.h?' · '+q.h:'')}));
+// 1개만 고르는 문항: 한 가지 정도·범위·상황을 재는 질문(여러 개를 고르면 기준이 흐려짐)
+//  - 맛의 세기: 단맛·신맛·쓴맛·질감·탄산·알코올감·여운 / 범위: 도수·가격·용량 / 그날의 상황: 기분·누구와·장소·계절·이유·메뉴 앞 태도·디저트·커피
+// 여러 개(최대 3개) 고르는 문항: 좋아하는 것이 여럿일 수 있는 목록형 질문
+//  - 주원료·주종·나라·음식·메뉴·당기는 맛·끝맛·향 계열·세부 향·마시는 방식·좋아하는 냄새·과일
+const SINGLE=['sweet','abv','price','ml','sparkle','acid','bitter','body','heat','finish','mood','who','place','weather','why','brave','dessert','coffee'];
+const QUESTIONS=QUESTIONS_RAW.map(q=>SINGLE.includes(q.id)?{...q,max:undefined,h:'하나만 골라 주세요'+(q.h?' · '+q.h:'')}:{...q,max:3,h:'최대 3개'+(q.h?' · '+q.h:'')});
 // 향 그룹이 작아 세부 향이 5개보다 적으면 이웃 그룹 향을 더 보여 준다
 const GNEAR={fruit:['flower'],flower:['fruit','green'],green:['flower','spice'],spice:['sweet','green'],sweet:['nutty','fruit'],wood:['sweet','nutty','fire'],nutty:['sweet','fire','wood'],fire:['wood','nutty','sweet'],ferment:['nutty','sweet'],aged:['wood','fire']};
 function detailCodes(gs){const out=[];const add=k=>{const G=GROUPS.find(x=>x.k===k);if(G)for(const c of G.a)if(!out.includes(c))out.push(c)};gs.forEach(add);for(const g of gs)for(const k of GNEAR[g]||[]){if(out.length>=5)break;add(k)}return out}
