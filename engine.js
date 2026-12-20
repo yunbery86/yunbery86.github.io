@@ -72,19 +72,20 @@ function scoreProduct(p,a){
   if(!okOrigin)pen+=.12;
   if(has(a,'price')){const hi=Math.max(...a.price.map(x=>rng(x)[1]));if(p.price>hi*1.03)pen+=.2+Math.min(.4,(p.price/hi-1)*.4)}
   else if(p.price>70000&&!(has(a,'who')&&a.who.includes('gift')))pen+=Math.min(.2,Math.log(p.price/70000)*.1); // 예산을 안 골랐으면 지나치게 비싼 술은 뒤로
-  if(spD!=null&&spD>.6)pen+=.3; // 고른 탄산 단계에서 멀면(스틸↔탄산) 뒤로
-  if(abvS!=null&&abvS<.3)pen+=.24;else if(abvS!=null&&abvS<.6)pen+=.08;
+  let hard=false; // 최우선 조건(탄산·단맛·도수)을 어겼는지. 모험파 자리에도 쓰지 않는다
+  if(spD!=null&&spD>.6){pen+=.5;hard=true} // 고른 탄산 단계에서 멀면(스틸↔탄산) 크게 뒤로
+  if(abvS!=null&&abvS<.3){pen+=.24;hard=true}else if(abvS!=null&&abvS<.6)pen+=.08;
   if(has(a,'ml')){const mS=best(a.ml,x=>rangeSim(p.ml,rng(x),.4,.4));if(mS<.3)pen+=.1;else if(mS<.6)pen+=.03}
   // 단맛: 고른 단계보다 확실히 달거나(드라이를 골랐는데 단 술) 확실히 덜 단 술은 뒤로
-  if(has(a,'sweet')&&f.sweet!=null){const sv=a.sweet.map(Number),hi=Math.max(...sv)+1,lo=Math.min(...sv)-1.4;
-    if(f.sweet>hi)pen+=Math.min(.35,.18*(f.sweet-hi)+.06);else if(f.sweet<lo)pen+=Math.min(.25,.12*(lo-f.sweet)+.04)}
+  if(has(a,'sweet')&&f.sweet!=null){const sv=a.sweet.map(Number),hi=Math.max(...sv)+.7,lo=Math.min(...sv)-1.2;
+    if(f.sweet>hi){pen+=Math.min(.6,.25*(f.sweet-hi)+.2);if(f.sweet-hi>=.8)hard=true}else if(f.sweet<lo)pen+=Math.min(.3,.14*(lo-f.sweet)+.05)}
   // 신맛·쓴맛도 고른 단계에서 크게 벗어나면 뒤로
   const gap=(id,x)=>has(a,id)&&x!=null?Math.min(...a[id].map(v=>Math.abs(+v-x))):0;
   {const g=gap('acid',f.acid);if(g>1.6)pen+=Math.min(.15,.1*(g-1.6)+.03)}
   {const g=gap('bitter',Math.max(f.bitter||0,f.tannin||0));if(g>1.8)pen+=Math.min(.12,.08*(g-1.8)+.03)}
   // 짠맛: 짭짤함·감칠맛을 고른 사람에게 그 맛이 전혀 없는 술은 뒤로, 깨끗함만 고른 사람에게 감칠맛이 진한 술은 뒤로
   if(has(a,'umami')&&!a.umami.some(v=>['sweet','spice','roast'].includes(v))){const sc=best(a.umami,v=>finSim(v,f));if(sc<.2)pen+=.04}
-  return{p,s,parts,W,pen}}
+  return{p,s,parts,W,pen,hard}}
 const SUP={takju:'ferm',yakju:'ferm',pyakju:'ferm',cheongju:'ferm',soju:'dist',spirit:'dist',whisky:'dist',brandy:'dist',fruit:'fruit',liqueur:'fruit',etc:'etc'};
 function recommend(a,db,n=5){
   const key=QUESTIONS.map(q=>(a[q.id]||[]).join(',')).join('|')+(a.salt||'');
@@ -99,7 +100,7 @@ function recommend(a,db,n=5){
         if(!has(a,'cat')&&SUP[o.p.cat]===SUP[r.p.cat])v-=.02}
       if(v>bv){bv=v;bi=i}}
         // 모험파: 마지막 자리는 고른 주종 밖에서 예산·탄산 조건을 지키는 술 하나를 소개
-    if(out.length===n-1&&has(a,'brave')&&a.brave.includes('new')&&has(a,'cat')){const j=rest.findIndex(r=>!a.cat.includes(r.p.cat)&&r.pen<.4&&!out.some(o=>o.p.cat===r.p.cat));if(j>=0){const x=rest.splice(j,1)[0];x.wild=true;out.push(x);break}}
+    if(out.length===n-1&&has(a,'brave')&&a.brave.includes('new')&&has(a,'cat')){const j=rest.findIndex(r=>!a.cat.includes(r.p.cat)&&!r.hard&&r.pen<.3&&!out.some(o=>o.p.cat===r.p.cat));if(j>=0){const x=rest.splice(j,1)[0];x.wild=true;out.push(x);break}}
     out.push(rest.splice(bi,1)[0])}
   return out.sort((x,y)=>!!x.wild-!!y.wild||(y.s-y.pen)-(x.s-x.pen))}
 function typeScores(a){
