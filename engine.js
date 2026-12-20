@@ -37,37 +37,47 @@ const menus=a=>has(a,'menu')?a.menu.map(MENU).filter(Boolean):[];
 function scoreProduct(p,a){
   const f=p.flavor||{},parts=[];const conf=/추정/.test(p.flavor_basis||'')?.8:1;
   const add=(k,w,s,soft)=>parts.push({k,w,s:soft?.45+(s-.45)*conf:s});
+  // 점수 비중 3단계: ①기본 맛(단·짠·신·쓴)·도수·탄산 ②향·질감·여운 ③기분·음식·생활 취향. 주종·가격은 고른 조건
   if(has(a,'cat'))add('cat',30,Math.max(...a.cat.map(c=>c===p.cat?1:((REL[c]||{})[p.cat]||0))));
   if(has(a,'price'))add('price',18,best(a.price,x=>rangeSim(p.price,rng(x),.18,.5)));
   if(has(a,'ml'))add('ml',6,best(a.ml,x=>rangeSim(p.ml,rng(x),.4,.4)));
   const abvS=has(a,'abv')?best(a.abv,x=>rangeSim(p.abv,rng(x),.3,.4)):null;
-  if(abvS!=null)add('abv',16,abvS);
-  const as=aromaSim(p,a);if(as!=null)add('aroma',26,as,1);
+  if(abvS!=null)add('abv',22,abvS);
+  const as=aromaSim(p,a);if(as!=null)add('aroma',14,as,1);
   const num=(id,key,w)=>{if(has(a,id))add(id,w,f[key]==null?.4:best(a[id],x=>near(+x,f[key],3.2)),1)};
-  num('sweet','sweet',10);num('acid','acid',6);num('heat','heat',4);
-  if(has(a,'bitter')){const b=Math.max(f.bitter||0,f.tannin||0);add('bitter',5,best(a.bitter,x=>near(+x,b,3.2)),1)}
-  if(has(a,'umami'))add('umami',3,best(a.umami,v=>finSim(v,f)),1);
-  if(has(a,'body'))add('body',8,best(a.body,x=>{const[b,t]=x.split('|');return(f.body==null?.4:near(+b,f.body,3))*.65+(f.texture===t?.35:0)}),1);
+  num('sweet','sweet',22);num('acid','acid',16);num('heat','heat',5);
+  if(has(a,'bitter')){const b=Math.max(f.bitter||0,f.tannin||0);add('bitter',14,best(a.bitter,x=>near(+x,b,3.2)),1)}
+  if(has(a,'umami'))add('umami',12,best(a.umami,v=>finSim(v,f)),1);
+  if(has(a,'body'))add('body',7,best(a.body,x=>{const[b,t]=x.split('|');return(f.body==null?.4:near(+b,f.body,3))*.65+(f.texture===t?.35:0)}),1);
   const spx=f.sparkle||0,spD=has(a,'sparkle')?Math.min(...a.sparkle.map(v=>Math.abs(+v-spx))):null;
-  if(spD!=null)add('sparkle',9,best(a.sparkle,v=>{const c=spk(+v);return c===spx?1:Math.abs(c-spx)===1&&c>0&&spx>0?.7:0}));
-  if(has(a,'finish'))add('finish',4,f.finish==null?.4:best(a.finish,x=>near(+x,(f.finish+(f.complexity==null?f.finish:f.complexity))/2,3.2)),1);
+  if(spD!=null)add('sparkle',18,best(a.sparkle,v=>{const c=spk(+v);return c===spx?1:Math.abs(c-spx)===1&&c>0&&spx>0?.7:0}));
+  if(has(a,'finish'))add('finish',6,f.finish==null?.4:best(a.finish,x=>near(+x,(f.finish+(f.complexity==null?f.finish:f.complexity))/2,3.2)),1);
   const ctx=(id,w,L)=>{if(has(a,id)){const vs=pickV(L,a[id]);if(vs.length)add(id,w,vs.reduce((t,v)=>t+fit(p,v),0)/vs.length,1)}};
-  ctx('mood',8,MOODS);ctx('who',6,WHOS);ctx('crave',6,CRAVES);
-  for(const k in VIBES)ctx(k,{serve:6,dessert:5,fruit:5,scent:5,role:3}[k]||4,VIBES[k]);
+  ctx('mood',3,MOODS);ctx('who',3,WHOS);ctx('crave',3,CRAVES);
+  for(const k in VIBES)ctx(k,{serve:3,dessert:2.5,fruit:2.5,scent:2.5,role:1.5}[k]||2,VIBES[k]);
   const okOrigin=!has(a,'origin')||a.origin.some(k=>k==='etc'?!Object.values(REGION).flat().includes(p.country):REGION[k].includes(p.country));
   if(has(a,'origin'))add('origin',14,+okOrigin);
-  const ms=menus(a);if(ms.length)add('menu',14,ms.reduce((t,v)=>t+fit(p,v),0)/ms.length,1);
-  else if(has(a,'food')){const Fs=pickV(FOODS,a.food);if(Fs.length)add('menu',7,Math.min(1,best(Fs,F=>F.m.reduce((t,v)=>t+fit(p,v),0)/F.m.length*1.2)),1)}
+  const ms=menus(a);if(ms.length)add('menu',5,ms.reduce((t,v)=>t+fit(p,v),0)/ms.length,1);
+  else if(has(a,'food')){const Fs=pickV(FOODS,a.food);if(Fs.length)add('menu',3,Math.min(1,best(Fs,F=>F.m.reduce((t,v)=>t+fit(p,v),0)/F.m.length*1.2)),1)}
   const W=parts.reduce((n,x)=>n+x.w,0);
   const s=W?parts.reduce((n,x)=>n+x.w*x.s,0)/W:.5;
   // 꼭 지켜야 할 조건(주종·예산 상한·탄산)을 어기면 순위를 크게 낮춘다. 조건에 맞는 술이 모자랄 때만 올라온다
   let pen=0;
-  if(has(a,'cat')&&!a.cat.includes(p.cat))pen+=.35;
+  if(has(a,'cat')&&!a.cat.includes(p.cat))pen+=.45;
   if(!okOrigin)pen+=.12;
   if(has(a,'price')){const hi=Math.max(...a.price.map(x=>rng(x)[1]));if(p.price>hi*1.03)pen+=.2+Math.min(.4,(p.price/hi-1)*.4)}
   else if(p.price>70000&&!(has(a,'who')&&a.who.includes('gift')))pen+=Math.min(.2,Math.log(p.price/70000)*.1); // 예산을 안 골랐으면 지나치게 비싼 술은 뒤로
-  if(spD!=null&&spD>.6)pen+=.2; // 고른 탄산 단계에서 멀면(스틸↔탄산) 뒤로
-  if(abvS!=null&&abvS<.3)pen+=.12;
+  if(spD!=null&&spD>.6)pen+=.3; // 고른 탄산 단계에서 멀면(스틸↔탄산) 뒤로
+  if(abvS!=null&&abvS<.3)pen+=.22;else if(abvS!=null&&abvS<.6)pen+=.08;
+  // 단맛: 고른 단계보다 확실히 달거나(드라이를 골랐는데 단 술) 확실히 덜 단 술은 뒤로
+  if(has(a,'sweet')&&f.sweet!=null){const sv=a.sweet.map(Number),hi=Math.max(...sv)+1,lo=Math.min(...sv)-1.4;
+    if(f.sweet>hi)pen+=Math.min(.35,.18*(f.sweet-hi)+.06);else if(f.sweet<lo)pen+=Math.min(.25,.12*(lo-f.sweet)+.04)}
+  // 신맛·쓴맛도 고른 단계에서 크게 벗어나면 뒤로
+  const gap=(id,x)=>has(a,id)&&x!=null?Math.min(...a[id].map(v=>Math.abs(+v-x))):0;
+  {const g=gap('acid',f.acid);if(g>1.4)pen+=Math.min(.25,.14*(g-1.4)+.04)}
+  {const g=gap('bitter',Math.max(f.bitter||0,f.tannin||0));if(g>1.5)pen+=Math.min(.22,.12*(g-1.5)+.04)}
+  // 짠맛: 짭짤함·감칠맛을 고른 사람에게 그 맛이 전혀 없는 술은 뒤로, 깨끗함만 고른 사람에게 감칠맛이 진한 술은 뒤로
+  if(has(a,'umami')&&!a.umami.some(v=>['sweet','spice','roast'].includes(v))){const sc=best(a.umami,v=>finSim(v,f));if(sc<.2)pen+=.08}
   return{p,s,parts,W,pen}}
 const SUP={takju:'ferm',yakju:'ferm',pyakju:'ferm',cheongju:'ferm',soju:'dist',spirit:'dist',whisky:'dist',brandy:'dist',fruit:'fruit',liqueur:'fruit',etc:'etc'};
 function recommend(a,db,n=5){
@@ -102,9 +112,9 @@ function typeScores(a){
     if(t.id==='t20')return{t,s:-1};
     if(t.r.sparkle>=2&&v.still)return{t,s:-9}; // 탄산이 없는 게 좋다면 탄산 유형(톡 쏘는 수달)은 나오지 않는다
     let s=0,top=0;for(const c in t.a){const x=(w[c]||0)*t.a[c];top=Math.max(top,x);s+=x*.35}
-    s+=top*2.2;
+    s+=top*1.6;
     let n=0,r=0;for(const k in t.r){n++;if(v[k]!=null)r+=(near(v[k],t.r[k],k==='sparkle'?2:4)-.6)}
-    s+=r/Math.max(n,3)*3.2;
+    s+=r/Math.max(n,3)*4.6;
     if(has(a,'cat')){const b=Math.max(...a.cat.map(c=>t.c[c]||0));s+=b*1.1/Math.sqrt(a.cat.length)}
     if(t.id==='t18'&&v.abv===4&&v.heat>3)s+=.7;
     if(!has(a,'detail'))s+=hash(JSON.stringify(a.mood||0)+(a.food||'')+(a.group||'')+(a.abv||'')+(a.cat||'')+t.id)*.4; // 상세 향을 모르면 비슷한 유형 중 하나를 고른다
